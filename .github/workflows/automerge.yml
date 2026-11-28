@@ -260,5 +260,18 @@ jobs:
             fi
             exit 0
           fi
+          # Green but conflicting with main: update.yml left the release PR alone while its
+          # tests ran (its hold step), main moved, and the nightly rebuild failed on repo1, so
+          # the merge failed (#364, 2026-11-28). update.yml rebuilds a bot branch from main;
+          # ask it to now instead of failing. Its new commit runs the checks again.
+          pull=$(gh api "repos/$GH_REPO/pulls/$pr")
+          if [ "$(jq -r '.mergeable_state? // ""' <<<"$pull")" = dirty ]; then
+            case "$BRANCH" in
+              bot/bigbang-*|bot/builds-*)
+                echo "::notice::#$pr conflicts with main: dispatching update.yml to rebuild it from main"
+                gh workflow run update.yml -R "$GH_REPO" --ref main
+                exit 0 ;;
+            esac
+          fi
           GH_TOKEN="$MERGE_TOKEN" gh pr merge "$pr" --squash --delete-branch --match-head-commit "$SHA"
           echo "merged #$pr at $SHA"

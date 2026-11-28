@@ -223,6 +223,16 @@ def test_a_green_bot_pr_merges(tmp_path):
     assert "pr merge 7 --squash" in log
 
 
+def test_a_green_bot_pr_that_conflicts_with_main_is_rebuilt_not_merged(tmp_path):
+    # #364: left alone while its tests ran, then behind a moved main; the merge failed.
+    p, log = run_merge(tmp_path, green(**{"pulls/7": {"mergeable_state": "dirty"}}))
+    assert p.returncode == 0, p.stderr
+    assert "workflow run update.yml" in log and "pr merge" not in log
+    (tmp_path / "clean").mkdir()
+    p, log = run_merge(tmp_path / "clean", green(**{"pulls/7": {"mergeable_state": "clean"}}))
+    assert p.returncode == 0 and "pr merge 7 --squash" in log and "workflow run" not in log
+
+
 def test_a_failed_read_stops_the_run_instead_of_merging(tmp_path):
     p, log = run_merge(tmp_path, green(**{"issues/7/labels": "FAIL"}))
     assert p.returncode != 0
