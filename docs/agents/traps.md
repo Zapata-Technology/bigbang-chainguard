@@ -173,6 +173,8 @@ The five that stop the expensive mistakes are at the bottom of [AGENTS.md](../..
   Each routine bot merge used to force-push `bot/bigbang-release` and cancel its ~90-minute
   run. update.yml's `hold` step skips it for push and workflow_run events; record-release's
   dispatch or the nightly run rebuilds it. A release PR behind main for a few hours is that.
+  If the nightly run fails (repo1) and the PR conflicts with main once green, `automerge.yml`
+  dispatches `update.yml` instead of failing the merge (#364, 2026-11-28).
 - **A job that pushes or dispatches never runs with `always()`.** It runs on a cancelled
   run too. compat.yml's `record-release` did, on the release PR: each push cancelled the
   kind run, whose `record-release` dispatched update.yml, whose push cancelled the next
