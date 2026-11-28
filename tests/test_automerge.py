@@ -223,11 +223,21 @@ def test_a_green_bot_pr_merges(tmp_path):
     assert "pr merge 7 --squash" in log
 
 
-def test_a_green_bot_pr_that_conflicts_with_main_is_rebuilt_not_merged(tmp_path):
-    # #364: left alone while its tests ran, then behind a moved main; the merge failed.
-    p, log = run_merge(tmp_path, green(**{"pulls/7": {"mergeable_state": "dirty"}}))
-    assert p.returncode == 0, p.stderr
-    assert "workflow run update.yml" in log and "pr merge" not in log
+def test_a_bot_pr_that_conflicts_with_main_is_rebuilt_not_merged(tmp_path):
+    # #364: left alone while its tests ran, then behind a moved main; the merge failed, and
+    # later a cancelled kind run asked for a person instead.
+    idle = {"actions/workflows/update.yml/runs?per_page=20": {"workflow_runs": [{"status": "completed"}]}}
+    for name, conclusion in (("green", "success"), ("cancelled", "cancelled")):
+        (tmp_path / name).mkdir()
+        p, log = run_merge(tmp_path / name, green(**{"pulls/7": {"mergeable_state": "dirty"}}, **idle),
+                           conclusion=conclusion)
+        assert p.returncode == 0, p.stderr
+        assert "workflow run update.yml" in log and "pr merge" not in log and "triage" not in log
+    # An update run already queued rebuilds it: no second dispatch.
+    (tmp_path / "busy").mkdir()
+    busy = {"actions/workflows/update.yml/runs?per_page=20": {"workflow_runs": [{"status": "queued"}]}}
+    p, log = run_merge(tmp_path / "busy", green(**{"pulls/7": {"mergeable_state": "dirty"}}, **busy))
+    assert p.returncode == 0 and "workflow run" not in log and "pr merge" not in log
     (tmp_path / "clean").mkdir()
     p, log = run_merge(tmp_path / "clean", green(**{"pulls/7": {"mergeable_state": "clean"}}))
     assert p.returncode == 0 and "pr merge 7 --squash" in log and "workflow run" not in log

@@ -1302,6 +1302,25 @@ def test_the_release_is_recorded_only_after_the_install_succeeds(monkeypatch):
     assert 'creds.values["release"]' not in src
     assert src.rindex("record_release(co)") > src.index("wait_ready(") > src.index("creds.save(")
 
+def test_installing_flux_gives_up_on_a_fetch_that_never_answers(monkeypatch, tmp_path):
+    # A repo1 that accepted the connection and never answered hung `kubectl apply -k` for 44
+    # minutes, until the kind job's limit cancelled it with no evidence (4.2.0's kiali test).
+    import bbcluster
+    url = "https://repo1.dso.mil/big-bang/bigbang.git//base/flux?ref=4.2.0"
+    (tmp_path / "kustomization.yaml").write_text(f"resources:\n- {url}\n- gotk.yaml\n", encoding="utf-8")
+    calls = []
+
+    def run(cmd, **k):
+        calls.append(k["timeout"])
+        raise subprocess.TimeoutExpired(cmd, k["timeout"])
+    monkeypatch.setattr(bbcluster.subprocess, "run", run)
+    monkeypatch.setattr(bbcluster.time, "sleep", lambda s: None)
+    with pytest.raises(SystemExit) as e:
+        bbcluster.install_flux(str(tmp_path), apply_timeout=7)
+    assert calls == [7, 7, 7]
+    assert str(e.value) == f"installing Flux failed:\nfetching {url}: timed out after 7 s"
+
+
 def test_reconcile_helmreleases_waits_until_flux_handled_the_request(monkeypatch):
     import bbcluster
     calls = []

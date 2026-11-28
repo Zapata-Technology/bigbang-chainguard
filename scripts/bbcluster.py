@@ -10,6 +10,8 @@ import subprocess
 import threading
 import time
 
+import yaml
+
 
 def sh(*cmd, check=True, capture=False, stdin=None):
     p = subprocess.run(cmd, input=stdin, text=True, capture_output=capture)
@@ -44,16 +46,23 @@ def read_secret(namespace, name):
     return {k: base64.b64decode(v).decode() for k, v in (json.loads(out).get("data") or {}).items()}
 
 
-def install_flux(flux_dir, small_cluster=False, attempts=3):
+def install_flux(flux_dir, small_cluster=False, attempts=3, apply_timeout=300):
     """Apply a flux/ kustomization (server-side; it pulls Flux's release manifest from
     github.com, so retry) and wait for the controllers. Returns True when ready."""
     for i in range(attempts):
-        p = subprocess.run(["kubectl", "apply", "--server-side", "--force-conflicts", "-k", flux_dir],
-                           capture_output=True, text=True)
-        if not p.returncode:
+        # kustomize fetches base/flux from repo1.dso.mil; a repo1 that accepts the connection
+        # and never answers hung this for 44 minutes, until the kind job's time limit cancelled
+        # it with no evidence (Big Bang 4.2.0's kiali test, 2026-11-28). Bound each attempt.
+        try:
+            p = subprocess.run(["kubectl", "apply", "--server-side", "--force-conflicts", "-k", flux_dir],
+                               capture_output=True, text=True, timeout=apply_timeout)
+            err = p.stderr
+        except subprocess.TimeoutExpired:
+            p, err = None, f"fetching {remote_resources(flux_dir) or flux_dir}: timed out after {apply_timeout} s"
+        if p and not p.returncode:
             break
         if i == attempts - 1:
-            raise SystemExit(f"installing Flux failed:\n{p.stderr[-2000:]}")
+            raise SystemExit(f"installing Flux failed:\n{err[-2000:]}")
         time.sleep(30)
     if small_cluster:
         # Big Bang asks for up to 1.8 CPUs per Flux controller; a small test cluster
@@ -62,6 +71,16 @@ def install_flux(flux_dir, small_cluster=False, attempts=3):
                 check=False)
     kubectl("-n", "flux-system", "rollout", "status", "deploy", "--timeout=600s", check=False)
     return flux_ready()
+
+
+
+def remote_resources(kustomize_dir):
+    """The URLs a kustomization's resources name (base/flux on repo1, Flux's release manifest)."""
+    try:
+        k = yaml.safe_load(open(os.path.join(kustomize_dir, "kustomization.yaml"), encoding="utf-8")) or {}
+    except OSError:
+        return ""
+    return ", ".join(r for r in k.get("resources", []) if "://" in str(r))
 
 
 def flux_ready():
