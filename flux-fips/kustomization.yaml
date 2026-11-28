@@ -6,19 +6,19 @@
 # kubectl apply --server-side -k flux-fips/   (needs the private-registry pull secret in flux-system)
 apiVersion: kustomize.config.k8s.io/v1beta1
 images:
-- digest: sha256:bbbd4a789375c4ce01d1527a3859fee33609c6a2fb71967ec7b0ed6ee1f3c655
+- digest: sha256:921ae336491058da9b4d8b0346205d5fdc4f1baf87fc8ae2d8c8ba8943d71b88
   name: ghcr.io/fluxcd/helm-controller
   newName: cgr.dev/zapatatechnology.com/flux-helm-controller-fips
   newTag: 1.7.2
-- digest: sha256:1c5c026967aee641b5b9a2c817b496364359b7f8f7f0c447a24027a8d08b792d
+- digest: sha256:7da6f5cfddff6319095a9ef06ed89b43df114065c6fc640d7d21a1a6eec6f5fb
   name: ghcr.io/fluxcd/kustomize-controller
   newName: cgr.dev/zapatatechnology.com/flux-kustomize-controller-fips
   newTag: 1.10.2
-- digest: sha256:f156258d4d7f4f3875a3bb95d700cc36f56b3ab6801b610aee5a7e7a86c98018
+- digest: sha256:6845d32c87355a9e2a6475d185e976997948f72f6240e7e59b73769106e13ee1
   name: ghcr.io/fluxcd/notification-controller
   newName: cgr.dev/zapatatechnology.com/flux-notification-controller-fips
   newTag: 1.10.1
-- digest: sha256:07175a91114acfa517fe60c234d79506d25e4f0b18a9bd9f5f2bddbebb4fca37
+- digest: sha256:94c768f135dcc918a8c2b2615a9eb3d5ef6a205e9d890424c2de24baa1d947b1
   name: ghcr.io/fluxcd/source-controller
   newName: cgr.dev/zapatatechnology.com/flux-source-controller-fips
   newTag: 1.10.2
