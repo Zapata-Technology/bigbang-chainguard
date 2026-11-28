@@ -14,11 +14,11 @@ image:
   standard:
     name: bigbang-jmx-exporter
     tag: 1.7.0-busybox1.38.0
-    dev: cgr.dev/zapatatechnology.com/busybox:v1.38.0-dev@sha256:ad1a3f61517456ee986ac467de0103d57819755d472d02a2683237df4f5af7a5
+    dev: cgr.dev/zapatatechnology.com/busybox:v1.38.0-dev@sha256:925ab13cbfbd4d57503f75b53019aaa408060474f02e4378f911531ed642e8dd
   fips:
     name: bigbang-jmx-exporter-fips
     tag: 1.7.0-busybox1.38.0
-    dev: cgr.dev/zapatatechnology.com/busybox-fips:v1.38.0-dev@sha256:c13552eefcf8410a119b0aaa4548799aae3f0e0a789b3acdf8d604eb94350bb5
+    dev: cgr.dev/zapatatechnology.com/busybox-fips:v1.38.0-dev@sha256:bf3fd4a63f082a4d5f5cfbb7b0425cf4f68d97d4efe4622af0833d376b10cd54
 jar:
   url: https://github.com/prometheus/jmx_exporter/releases/download/1.7.0/jmx_prometheus_javaagent-1.7.0.jar
   sha256: 0ad843261c567d1924a017d542e14c40f2afff523d940c25ee000742fde4b3a9

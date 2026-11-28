@@ -6,11 +6,11 @@ image:
   standard:
     name: bigbang-installer
     tag: 4.1.1-kubectl1.36.7
-    dev: cgr.dev/zapatatechnology.com/kubectl:1.36.7-dev@sha256:9d37dccb9588d02a979650dee72fd9efaff037a82159833802e08ac6f12752da
+    dev: cgr.dev/zapatatechnology.com/kubectl:1.36.7-dev@sha256:77baa0a1e341a85211761d329eca0a1ff4daa2e89e342957013f5b0267d220d9
   fips:
     name: bigbang-installer-fips
     tag: 4.1.1-kubectl1.36.7
-    dev: cgr.dev/zapatatechnology.com/kubectl-fips:1.36.7-dev@sha256:8f3e85f8641301ae80576d404c229a56fa5bd01613fd9bb516984b8d9dc4a774
+    dev: cgr.dev/zapatatechnology.com/kubectl-fips:1.36.7-dev@sha256:b5c8d2d06902cf42af45c3511157f754bd54f0ad4fd6c885a4a9fa3e395fe727
 packages:
 - bash
 - cosign

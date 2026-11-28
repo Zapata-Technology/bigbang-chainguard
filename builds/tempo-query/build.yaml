@@ -14,13 +14,13 @@ image:
   standard:
     name: bigbang-tempo-query
     tag: 3.1.1
-    dev: cgr.dev/zapatatechnology.com/go:1.27.4-dev@sha256:438e3df09e0bc4491c797b93a427e9ade44b784fe652bda0d1df92704e885865
+    dev: cgr.dev/zapatatechnology.com/go:1.27.4-dev@sha256:59286ac6ba1abf644afa9f19a0edae0da7080ef950deee5c9cbfb48f15daa4ac
     base: cgr.dev/zapatatechnology.com/glibc-openssl:v16.2.0@sha256:3e81e10e1d5918b432a890bfd5007e28e53b745503bedb2318e1069d9f865072
     go_package: ''
   fips:
     name: bigbang-tempo-query-fips
     tag: 3.1.1
-    dev: cgr.dev/zapatatechnology.com/go-fips:1.27.4-dev@sha256:347e9f8d2110a6ab4e823f0ad1c27f42d2df77980b04468fd6bda1dc89230b21
+    dev: cgr.dev/zapatatechnology.com/go-fips:1.27.4-dev@sha256:ca6102f9eb86b719c6759cc9f47ba3c1464a836036f2faedf93ff11d7c6220e0
     base: cgr.dev/zapatatechnology.com/glibc-openssl-fips:v16.2.0@sha256:e82483ffb13ba17ead09e7d694b469688dd4d791ef3f495a2e3ddf995a924542
     go_package: ''
     fips: toolchain

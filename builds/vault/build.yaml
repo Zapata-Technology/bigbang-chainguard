@@ -7,11 +7,11 @@ image:
   standard:
     name: bigbang-vault
     tag: v2.2.2
-    dev: cgr.dev/zapatatechnology.com/vault:v2.2.2-dev@sha256:2e8a3c560ae4abcf32bbae7a12e118273318cd8a9bdd1f361e617a3af5ef343f
+    dev: cgr.dev/zapatatechnology.com/vault:v2.2.2-dev@sha256:09e490038c5bad0a89a892582189249b85e364a0c58412b29418ab0488670987
   fips:
     name: bigbang-vault-fips
     tag: v2.2.2
-    dev: cgr.dev/zapatatechnology.com/vault-fips:v2.2.2-dev@sha256:2da6f8444dd7afc5dcbbcb8465c4e0c7fb93040ab616a2046d6f6b5f02f9535d
+    dev: cgr.dev/zapatatechnology.com/vault-fips:v2.2.2-dev@sha256:9aec98913411db5d0001b6d4aa191870b019f1a3b2ff9d14c7813d38a2fd4eca
 packages:
 - curl
 notes:

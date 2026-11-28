@@ -7,13 +7,13 @@ packages:
     postRenderers:
     - kustomize:
         images:
-        - digest: sha256:b8123ff4b2e6fd4a29b95d71cc1d39f3467044be4ae5a3ad376d4a3c186685c2
+        - digest: sha256:95aabb797da9c37f35fe1b664d7f06800b878e8bf02a083418858bf4d82d64d4
           name: cgr.dev/zapatatechnology.com/grafana-alloy-fips
-        - digest: sha256:397554e7bb58ce3ddc4116d388c78af9adb432ad6bec9d91f1adad3d6f455dbc
+        - digest: sha256:ab7e442659161553176710b8bd0d99496b4c5c2330ab0c614c9e51f12d26c197
           name: cgr.dev/zapatatechnology.com/grafana-alloy-operator-fips
-        - digest: sha256:bd4a47c0a6cb7d4f632cedd40dccc2888de500d027cf61cc6a55126d73c6e45b
+        - digest: sha256:0f092df66c9d985b012074e0fb9a2242e89e7fe5d1d7b199d53491f3ab6a1b86
           name: cgr.dev/zapatatechnology.com/kubectl-fips
-        - digest: sha256:ef35a0ab520c589f91bb89e75b27586e5ec224008e4f29c7331ba82e4a7757ee
+        - digest: sha256:e99cc1a21ae19ad60079a48106e8956dd75f1bb3005b7aa85691bd3c0f242cc8
           name: cgr.dev/zapatatechnology.com/prometheus-config-reloader-fips
         - digest: sha256:e3e0f54a4fc445fc6ee84592a1294a5d7e9114ebaa4abbb2a868bce453f9155b
           name: ghcr.io/zapata-technology/bigbang-base-fips
@@ -41,12 +41,12 @@ packages:
           alloy:
             configReloader:
               image:
-                digest: sha256:ef35a0ab520c589f91bb89e75b27586e5ec224008e4f29c7331ba82e4a7757ee
+                digest: sha256:e99cc1a21ae19ad60079a48106e8956dd75f1bb3005b7aa85691bd3c0f242cc8
                 registry: cgr.dev/zapatatechnology.com
                 repository: prometheus-config-reloader-fips
                 tag: 0.95.2
             image:
-              digest: sha256:b8123ff4b2e6fd4a29b95d71cc1d39f3467044be4ae5a3ad376d4a3c186685c2
+              digest: sha256:95aabb797da9c37f35fe1b664d7f06800b878e8bf02a083418858bf4d82d64d4
               registry: cgr.dev/zapatatechnology.com
               repository: grafana-alloy-fips
               tag: v1.22.0
@@ -54,9 +54,9 @@ packages:
     postRenderers:
     - kustomize:
         images:
-        - digest: sha256:43d8b6f524fee42371797d6f85c279c39a13432a143cbe8e621c33a472ecabaf
+        - digest: sha256:ebd7160ca979f5316fe3626757644bc9ef4a2d24b78dca03394a7556653019c1
           name: cgr.dev/zapatatechnology.com/kubectl-fips
-        - digest: sha256:30cce44689e6e08efd5be2eda9c93fff498efef146ca203b5420517102b8a1bd
+        - digest: sha256:07294e1f087df62ecabbaae048fc1e2fac05801195153278baf34b49ba992943
           name: cgr.dev/zapatatechnology.com/prometheus-redis-exporter-iamguarded-fips
         - digest: sha256:71b33439838a83fd1393457627a078266bb116962c4efa21dca7f83236a9fe1c
           name: cgr.dev/zapatatechnology.com/redis-fips
@@ -86,13 +86,13 @@ packages:
     postRenderers:
     - kustomize:
         images:
-        - digest: sha256:ac143032c1d94df53fdc1b8ed0f96a1f21c92d02480a0efbf267468df9f16e33
+        - digest: sha256:1cde8509baeebc80721ae21799321df77a1cee205f530707d5e1e17b3a91e71a
           name: cgr.dev/zapatatechnology.com/argocd-fips
         - digest: sha256:96f2c8588bd646d1df81c2dad4facbb2e388294a194bfcc0e1842cb7db41e46c
           name: cgr.dev/zapatatechnology.com/busybox-fips
-        - digest: sha256:32baadad65b02d25815248b5c82f12ac6421318edafb5653d3e5c36023022248
+        - digest: sha256:c1539f3559cecf945a060a87668325c68e647a9b3410eff63465eb88db2f3aa0
           name: cgr.dev/zapatatechnology.com/dex-fips
-        - digest: sha256:7f040568a35aeb3fa9e06fd24e09cc0f0e4293d497b3a4d071f6ed50bb2c09f9
+        - digest: sha256:ec787313aaff4351d27a3e754cdb70fe730d990ace73bbf418121ee3b40bd1ea
           name: cgr.dev/zapatatechnology.com/haproxy
         - digest: sha256:e3e0f54a4fc445fc6ee84592a1294a5d7e9114ebaa4abbb2a868bce453f9155b
           name: ghcr.io/zapata-technology/bigbang-base-fips
@@ -155,9 +155,9 @@ packages:
     postRenderers:
     - kustomize:
         images:
-        - digest: sha256:0686349dd33be0cdfe15bc0dcf20d753b067c049a1b7dcefbb569593735e6e42
+        - digest: sha256:9cf1b56504bd703244c551777e814f4e51c7502987e68efab1f46c262230ee59
           name: cgr.dev/zapatatechnology.com/authservice-fips
-        - digest: sha256:30cce44689e6e08efd5be2eda9c93fff498efef146ca203b5420517102b8a1bd
+        - digest: sha256:07294e1f087df62ecabbaae048fc1e2fac05801195153278baf34b49ba992943
           name: cgr.dev/zapatatechnology.com/prometheus-redis-exporter-iamguarded-fips
         - digest: sha256:71b33439838a83fd1393457627a078266bb116962c4efa21dca7f83236a9fe1c
           name: cgr.dev/zapatatechnology.com/redis-fips
@@ -190,11 +190,11 @@ packages:
           name: cgr.dev/zapatatechnology.com/cert-manager-cainjector-fips
         - digest: sha256:14fcb4bb6227f74abd7a09a5b16b9e682134730227b0768b6a13ad36d1c9110d
           name: cgr.dev/zapatatechnology.com/cert-manager-controller-fips
-        - digest: sha256:4e8aae0e2f6798d2127b19a744cfbfb22773ceae6826035ba351850a33c9f080
+        - digest: sha256:2f70b8d82c7bb2672b86daacf85a42a6cde76f3de36762900a3bf1a144871b63
           name: cgr.dev/zapatatechnology.com/cert-manager-startupapicheck-fips
         - digest: sha256:8672ee91b498a990aebb7363a045786c54742accb470c4d4666030c0fc9e0691
           name: cgr.dev/zapatatechnology.com/cert-manager-webhook-fips
-        - digest: sha256:43d8b6f524fee42371797d6f85c279c39a13432a143cbe8e621c33a472ecabaf
+        - digest: sha256:ebd7160ca979f5316fe3626757644bc9ef4a2d24b78dca03394a7556653019c1
           name: cgr.dev/zapatatechnology.com/kubectl-fips
     values:
       bbtests:
@@ -225,7 +225,7 @@ packages:
     postRenderers:
     - kustomize:
         images:
-        - digest: sha256:ce531f4ddfcbf6ab87c04413c037c62c15de85f56c0f79551c98609ba5fd3a1b
+        - digest: sha256:422b54adf6dd0272b214b50d6b856bf64653adc18b62b9475e44f823d3643a07
           name: cgr.dev/zapatatechnology.com/eck-operator-fips
         - digest: sha256:e3e0f54a4fc445fc6ee84592a1294a5d7e9114ebaa4abbb2a868bce453f9155b
           name: ghcr.io/zapata-technology/bigbang-base-fips
@@ -242,21 +242,21 @@ packages:
     postRenderers:
     - kustomize:
         images:
-        - digest: sha256:b4c17b24ed1a839f22e7e8af2a9b80d6c55fe93ad0bd19e98ba8b52c91962076
+        - digest: sha256:00f87217560fd1af122f11c7725c7f44d5011d47caf0f1b3e9af3e82611c7d82
           name: cgr.dev/zapatatechnology.com/elasticsearch-fips
-        - digest: sha256:17570262e02bdfb4cc54354266fd354facf280a14386eb5eb9cf8634b38060f5
+        - digest: sha256:3383f82fd3d92d532c21d90677749138e03efde56b8b4720792ef13b1cf4dbe2
           name: cgr.dev/zapatatechnology.com/kibana-fips
-        - digest: sha256:43d8b6f524fee42371797d6f85c279c39a13432a143cbe8e621c33a472ecabaf
+        - digest: sha256:ebd7160ca979f5316fe3626757644bc9ef4a2d24b78dca03394a7556653019c1
           name: cgr.dev/zapatatechnology.com/kubectl-fips
         - digest: sha256:79c31d73c05eedb7ea412f25426568424b67c21e93c958504c07df56c11f8108
           name: cgr.dev/zapatatechnology.com/prometheus-elasticsearch-exporter-fips
         - digest: sha256:e3e0f54a4fc445fc6ee84592a1294a5d7e9114ebaa4abbb2a868bce453f9155b
           name: ghcr.io/zapata-technology/bigbang-base-fips
         patches:
-        - patch: '[{"op": "replace", "path": "/spec/image", "value": "cgr.dev/zapatatechnology.com/elasticsearch-fips:9.5.7@sha256:b4c17b24ed1a839f22e7e8af2a9b80d6c55fe93ad0bd19e98ba8b52c91962076"}]'
+        - patch: '[{"op": "replace", "path": "/spec/image", "value": "cgr.dev/zapatatechnology.com/elasticsearch-fips:9.5.7@sha256:00f87217560fd1af122f11c7725c7f44d5011d47caf0f1b3e9af3e82611c7d82"}]'
           target:
             kind: Elasticsearch
-        - patch: '[{"op": "replace", "path": "/spec/image", "value": "cgr.dev/zapatatechnology.com/kibana-fips:9.5.6@sha256:17570262e02bdfb4cc54354266fd354facf280a14386eb5eb9cf8634b38060f5"}]'
+        - patch: '[{"op": "replace", "path": "/spec/image", "value": "cgr.dev/zapatatechnology.com/kibana-fips:9.5.6@sha256:3383f82fd3d92d532c21d90677749138e03efde56b8b4720792ef13b1cf4dbe2"}]'
           target:
             kind: Kibana
     values:
@@ -288,7 +288,7 @@ packages:
     postRenderers:
     - kustomize:
         images:
-        - digest: sha256:ffcd2529ca4e36937e96a0cf39208ab8976c4b12862fa759d467223c1f0f1cb2
+        - digest: sha256:dd8d8808fb340299c00f54c337712e715431aeb3c0b56084b4834af8052c82bb
           name: cgr.dev/zapatatechnology.com/external-secrets-fips
         - digest: sha256:e3e0f54a4fc445fc6ee84592a1294a5d7e9114ebaa4abbb2a868bce453f9155b
           name: ghcr.io/zapata-technology/bigbang-base-fips
@@ -326,19 +326,19 @@ packages:
     postRenderers:
     - kustomize:
         images:
-        - digest: sha256:43d8b6f524fee42371797d6f85c279c39a13432a143cbe8e621c33a472ecabaf
+        - digest: sha256:ebd7160ca979f5316fe3626757644bc9ef4a2d24b78dca03394a7556653019c1
           name: registry1.dso.mil/ironbank/opensource/kubernetes/kubectl
           newName: cgr.dev/zapatatechnology.com/kubectl-fips
           newTag: 1.37-dev
-        - digest: sha256:bda535222bcc6f0adf69453514e7e4b8f40bf48837656c385e2bb03d0f53c1b7
+        - digest: sha256:51e1ad36d36cde03d4042951fe2680a287dc1aaacab1e9b8c06195ed8adc7ecf
           name: registry1.dso.mil/ironbank/opensource/mysql/mysql8
           newName: cgr.dev/zapatatechnology.com/mysql-fips
           newTag: 8.4.13
-        - digest: sha256:43d8b6f524fee42371797d6f85c279c39a13432a143cbe8e621c33a472ecabaf
+        - digest: sha256:ebd7160ca979f5316fe3626757644bc9ef4a2d24b78dca03394a7556653019c1
           name: cgr.dev/zapatatechnology.com/kubectl-fips
-        - digest: sha256:bda535222bcc6f0adf69453514e7e4b8f40bf48837656c385e2bb03d0f53c1b7
+        - digest: sha256:51e1ad36d36cde03d4042951fe2680a287dc1aaacab1e9b8c06195ed8adc7ecf
           name: cgr.dev/zapatatechnology.com/mysql-fips
-        - digest: sha256:45d29608c66b46db343bf09223e5cbf7a4fd6389b29d0db40f6028a9f6290800
+        - digest: sha256:7ad7aae5ff7d9021d16a60dc0ff451f3c88c73ca1bdba1aa2b6ff345c87fe07c
           name: cgr.dev/zapatatechnology.com/prometheus-mysqld-exporter-iamguarded-fips
         - digest: sha256:e3e0f54a4fc445fc6ee84592a1294a5d7e9114ebaa4abbb2a868bce453f9155b
           name: ghcr.io/zapata-technology/bigbang-base-fips
@@ -379,9 +379,9 @@ packages:
     postRenderers:
     - kustomize:
         images:
-        - digest: sha256:fb8638a02ed3b6fb6e543f9f5b3156dd57f2f61bbecab3992d20f33416b87d21
+        - digest: sha256:a9bdc06b1f8fc648dc0f416d136929c551bd21518ed37c3b5c274cdff957b494
           name: cgr.dev/zapatatechnology.com/gatekeeper-fips
-        - digest: sha256:43d8b6f524fee42371797d6f85c279c39a13432a143cbe8e621c33a472ecabaf
+        - digest: sha256:ebd7160ca979f5316fe3626757644bc9ef4a2d24b78dca03394a7556653019c1
           name: cgr.dev/zapatatechnology.com/kubectl-fips
         - digest: sha256:e3e0f54a4fc445fc6ee84592a1294a5d7e9114ebaa4abbb2a868bce453f9155b
           name: ghcr.io/zapata-technology/bigbang-base-fips
@@ -430,17 +430,17 @@ packages:
         images:
         - digest: sha256:96f2c8588bd646d1df81c2dad4facbb2e388294a194bfcc0e1842cb7db41e46c
           name: cgr.dev/zapatatechnology.com/busybox-fips
-        - digest: sha256:925e4e9b018ad7323c3d225022337c667b1b339561b4c31fddd224249aeb5bdd
+        - digest: sha256:7b353605399537969ee73d0c77ea79c07c536c7bb1bcc4a6f8acd58202dc512c
           name: cgr.dev/zapatatechnology.com/cfssl-self-sign-fips
-        - digest: sha256:ed63dd8ed4a6a71de59863c6ecb173f730f308365466fe1c0bcd72695989ccd4
+        - digest: sha256:6e1da8582392247a6d3d7e9146daf6cf0c71657b4552bc908254ebfa2b850b7f
           name: cgr.dev/zapatatechnology.com/commercial-gitlab-geo-logcursor-ee-fips
-        - digest: sha256:4e89c10010065ad9f701c0959d5cfff1a67b135e343530b9fca2afa3e2534392
+        - digest: sha256:9bd7b6111023f61f57e8493025d98918d685f9e6f9d7a79ff6653ee66a4aa495
           name: cgr.dev/zapatatechnology.com/commercial-gitlab-sidekiq-ee-fips
-        - digest: sha256:7663db518cddfc47d37780eea8d9d34a864873b97182a4979bbe898f56e9e122
+        - digest: sha256:dae796d5e0bb796014a7dea01fac1eaeb55a87e34a55cebab81407b77f638fe4
           name: cgr.dev/zapatatechnology.com/commercial-gitlab-toolbox-ee-fips
-        - digest: sha256:e3e6da6bcc0ef72922c1798504ecf1d9ef03afdec6d08a3c2c87c901118559da
+        - digest: sha256:00f69911614924b909f5fa9cf31e8abdb3dffb1bdf995c2fa64aa7c3f3be77d2
           name: cgr.dev/zapatatechnology.com/commercial-gitlab-webservice-ee-fips
-        - digest: sha256:cf92fe36c2df1420f27c60d94aa22b151c6d7c26e847790001385521b8670b8c
+        - digest: sha256:5c63658d38b06985bd719495b1f2143ed85500b031f4f1ce12ca56c5a6e639fe
           name: cgr.dev/zapatatechnology.com/commercial-gitlab-workhorse-ee-fips
         - digest: sha256:554498de564303e9dbcb9aab023aef808c044134bcbe80d0736d33124e86266d
           name: cgr.dev/zapatatechnology.com/gitaly-fips
@@ -448,23 +448,23 @@ packages:
           name: cgr.dev/zapatatechnology.com/gitaly-init-cgroups-fips
         - digest: sha256:9c0b3b4d5f8f45780d808c1fd18fa536b5fd3132ba60ff52b03c0ea932857d9b
           name: cgr.dev/zapatatechnology.com/gitlab-base-fips
-        - digest: sha256:ac7c2d75fccaee0cbeb5b785291b4ea0dd4d9474ce200239b5c5f9fbb94113de
+        - digest: sha256:07aa445bc3300eac6e862d0c62838b98f44b8728dc1af58fe946bb21fa659cd8
           name: cgr.dev/zapatatechnology.com/gitlab-certificates-fips
         - digest: sha256:e60c0a6b39696237caa214d132d06fd0e3b68e8c1e4df93072f57179a8650ffc
           name: cgr.dev/zapatatechnology.com/gitlab-container-registry-fips
-        - digest: sha256:8ee2657ad83ce818e9422babdbc75326712ad78885eb3a8e8db65563466fedaf
+        - digest: sha256:052b06150cf193ef82e18e4c4cc14ce731d15b9440633753c2034f2c46e2f3b9
           name: cgr.dev/zapatatechnology.com/gitlab-exporter-fips
         - digest: sha256:2d2a4cef5205b27e1773965662f0ab0a4c09bc0aa7dc3792588bc4197c43388f
           name: cgr.dev/zapatatechnology.com/gitlab-kas-fips
-        - digest: sha256:b801f2e7170cb9970434a02d7afe92839f8b8f519e2c54145df2c3079173a983
+        - digest: sha256:076719c3a24233a8b2d320c9eda53319c65a2c8bce994e6e8bdec7797599782e
           name: cgr.dev/zapatatechnology.com/gitlab-kubectl-fips
-        - digest: sha256:b6a7c335fd9892073ce5af915805094b35c49910dd66e04070aaae6cd7440d65
+        - digest: sha256:867f5fee167fd434075ffb14d997243ef1ed43167d258d83b79cf39f361b69c7
           name: cgr.dev/zapatatechnology.com/gitlab-mailroom-fips
         - digest: sha256:5eaf2b1ddea5f9575bab71b710fcacf93d5319eb8c6b3aab3b34a4ef1adc3255
           name: cgr.dev/zapatatechnology.com/gitlab-pages-fips
         - digest: sha256:e40ea519496f37b40ac691260eb44325c73956c9eedc23c74d044649057230fa
           name: cgr.dev/zapatatechnology.com/gitlab-shell-fips
-        - digest: sha256:dc6201ef8d1d11665f1c29e38b5d24092101f2117e75df270613f7df7b406254
+        - digest: sha256:8aec3c76c741694d2eddf7d58f7a4ba93c2acc8a64bf78c6604d5442dfa1b165
           name: cgr.dev/zapatatechnology.com/nginx-fips
         - digest: sha256:e3e0f54a4fc445fc6ee84592a1294a5d7e9114ebaa4abbb2a868bce453f9155b
           name: ghcr.io/zapata-technology/bigbang-base-fips
@@ -585,9 +585,9 @@ packages:
     postRenderers:
     - kustomize:
         images:
-        - digest: sha256:ab52006a94aa2019cee586dc45979e4ed7824e5144116807220f6308e1d384f4
+        - digest: sha256:30ccad315b2a30bb742581b3fe1e75ffecdb8b019ae4e23d13c7dea833701ce4
           name: cgr.dev/zapatatechnology.com/gitlab-runner-fips
-        - digest: sha256:9af1a0bddfb770fdd0077e80e2f113c096653454687b8ebb390be58a047fc472
+        - digest: sha256:24eef714d6c9c32a099bd0a95469e19d77dfad6490050da5d82eb351efc1b987
           name: cgr.dev/zapatatechnology.com/gitlab-runner-helper-fips
     values:
       upstream:
@@ -607,11 +607,11 @@ packages:
     postRenderers:
     - kustomize:
         images:
-        - digest: sha256:a8d6ed5e35e83deefedb63a361b53e6d93fb9c4c25d9bd3c3e7c79bda0c99aeb
+        - digest: sha256:6a9cf8f07bed816ff56fc01638ab1c553f834d9c2d72ca91fb18b04ddcb0f4fc
           name: cgr.dev/zapatatechnology.com/bats-fips
         - digest: sha256:96f2c8588bd646d1df81c2dad4facbb2e388294a194bfcc0e1842cb7db41e46c
           name: cgr.dev/zapatatechnology.com/busybox-fips
-        - digest: sha256:dfb3c56a590d7e199528df0d1af027e4c7dec52cd0e04f0df45a797803e3d35b
+        - digest: sha256:6c8210750a3b8f8f8964c8cafecddd799ddad40d52b07aadfb4b07dc5eb05b47
           name: cgr.dev/zapatatechnology.com/grafana-image-renderer
         - digest: sha256:7d8c85fc8c7e8ccc021e72dc0b72bf1a2b1d8aeadc67dddde3ba72088dde6940
           name: cgr.dev/zapatatechnology.com/k8s-sidecar-fips
@@ -668,25 +668,25 @@ packages:
     postRenderers:
     - kustomize:
         images:
-        - digest: sha256:2b95fcc99be96cb9422f573331cf7f1264751c6006e7b446c2f8c5e2ce37b9d4
+        - digest: sha256:fc57f35690351db6b03e0c3f6a2fc214ebf1d9dd975ca3ec87fc1fe5fc2998e7
           name: cgr.dev/zapatatechnology.com/harbor-core-fips
-        - digest: sha256:dbe012fae1f3e47d2b492dd62c43cdddec70396303dbd8b23a4cb96ecbbaec7c
+        - digest: sha256:009abe903a5dfe9f14b58f0700684e78dd4af00f6c7f0d19e956ca303f9a617a
           name: cgr.dev/zapatatechnology.com/harbor-exporter-fips
-        - digest: sha256:0de94d16cc2ac390c81b02d70573429f79717ff420c9644e0800aa95e17aeca1
+        - digest: sha256:089b7ef1ef58fcdf6154290e3eb85bc72bec74ca3759118aaa4259660b4fb932
           name: cgr.dev/zapatatechnology.com/harbor-jobservice-fips
-        - digest: sha256:becbedcebda1c574462640536679e77691563edaed8602daceed377de6fc8ef7
+        - digest: sha256:8bb3f6edbd85e7549d218c63a4dda7b40bbfaf5d7f50521ced08451bee856779
           name: cgr.dev/zapatatechnology.com/harbor-portal-fips
-        - digest: sha256:f6ecfccf5c180af8fe997184fbc1dd5b18b2fbb96d0fd21a6d8436b2ff622a6a
+        - digest: sha256:0b4296411ea74006d9cf11804b5e55cb99e233f4a1fe3deae1d5b13b6d333b48
           name: cgr.dev/zapatatechnology.com/harbor-registry-fips
-        - digest: sha256:52868aa03bbe26d1b8b6dc84cb27ef5578ba1b1fea79a7f8567fc657529d91ab
+        - digest: sha256:d0041e5c52173313bf6ec6ecb2a70c4ad4228d4108cc92a4a4245a18ad0fb6e1
           name: cgr.dev/zapatatechnology.com/harbor-registryctl-fips
-        - digest: sha256:02e8b4cb1277d6e071f946e0801daadc260c32157bb0c64c71c13c7180a898f7
+        - digest: sha256:e88dde301f066c96ca2392bbabe9583564c54205e84223ffcbe27c6199c86ce2
           name: cgr.dev/zapatatechnology.com/harbor-trivy-adapter-fips
-        - digest: sha256:dc6201ef8d1d11665f1c29e38b5d24092101f2117e75df270613f7df7b406254
+        - digest: sha256:8aec3c76c741694d2eddf7d58f7a4ba93c2acc8a64bf78c6604d5442dfa1b165
           name: cgr.dev/zapatatechnology.com/nginx-fips
-        - digest: sha256:96839c6719b2b97bc588920d925294f60d711dca6b8860232a2647583ffb125d
+        - digest: sha256:a36a293b26955181c685a81c1117ec3a006bca78bcb7824843a5a81422560a3d
           name: cgr.dev/zapatatechnology.com/postgres-fips
-        - digest: sha256:30cce44689e6e08efd5be2eda9c93fff498efef146ca203b5420517102b8a1bd
+        - digest: sha256:07294e1f087df62ecabbaae048fc1e2fac05801195153278baf34b49ba992943
           name: cgr.dev/zapatatechnology.com/prometheus-redis-exporter-iamguarded-fips
         - digest: sha256:71b33439838a83fd1393457627a078266bb116962c4efa21dca7f83236a9fe1c
           name: cgr.dev/zapatatechnology.com/redis-fips
@@ -754,9 +754,9 @@ packages:
     postRenderers:
     - kustomize:
         images:
-        - digest: sha256:f20bb935f1eb6f0cbe4702bd0834ce372ce26675963519b0e2527fa7a11daa83
+        - digest: sha256:e5b0b3378f1ead51ba712c2354e4f74ac7ac75f8e98dd8715c5ae1e2a6f6481b
           name: cgr.dev/zapatatechnology.com/headlamp-fips
-        - digest: sha256:43d8b6f524fee42371797d6f85c279c39a13432a143cbe8e621c33a472ecabaf
+        - digest: sha256:ebd7160ca979f5316fe3626757644bc9ef4a2d24b78dca03394a7556653019c1
           name: cgr.dev/zapatatechnology.com/kubectl-fips
     values:
       upstream:
@@ -781,7 +781,7 @@ packages:
     postRenderers:
     - kustomize:
         images:
-        - digest: sha256:3f50a5e5b3fb54f1616d1e968d1026dbc337115c944b1a7af18db74fcd821c41
+        - digest: sha256:36e11a2a21a8f4c92012897abfc8461c0edef1a5d98b1486a079f37ea3fdaf16
           name: cgr.dev/zapatatechnology.com/kubectl-fips
     values:
       bbtests:
@@ -791,9 +791,9 @@ packages:
     postRenderers:
     - kustomize:
         images:
-        - digest: sha256:43d8b6f524fee42371797d6f85c279c39a13432a143cbe8e621c33a472ecabaf
+        - digest: sha256:ebd7160ca979f5316fe3626757644bc9ef4a2d24b78dca03394a7556653019c1
           name: cgr.dev/zapatatechnology.com/kubectl-fips
-        - digest: sha256:43d8b6f524fee42371797d6f85c279c39a13432a143cbe8e621c33a472ecabaf
+        - digest: sha256:ebd7160ca979f5316fe3626757644bc9ef4a2d24b78dca03394a7556653019c1
           name: cgr.dev/zapatatechnology.com/kubectl-fips
         patches:
         - patch: '[{"op": "add", "path": "/spec/template/spec/securityContext/seccompProfile", "value": {"type": "RuntimeDefault"}}]'
@@ -840,13 +840,13 @@ packages:
         image: ghcr.io/zapata-technology/bigbang-base-fips:2.1.0-kubectl1.36.7
       postgresql:
         image:
-          digest: sha256:96839c6719b2b97bc588920d925294f60d711dca6b8860232a2647583ffb125d
+          digest: sha256:a36a293b26955181c685a81c1117ec3a006bca78bcb7824843a5a81422560a3d
           registry: cgr.dev/zapatatechnology.com
           repository: postgres-fips
           tag: '18.7'
       upstream:
         image:
-          digest: sha256:bfd9dff457340f90b4cd8f28b96d7d6dde1f2ea9da83d52a47bf86e679a800f3
+          digest: sha256:fc7b2c70b016913b2e91d27a0c6fceeff03da8e712865dc1ef9938c4d418df3a
           repository: cgr.dev/zapatatechnology.com/keycloak-fips
           tag: 26.8.2
         podSecurityContext:
@@ -861,9 +861,9 @@ packages:
         images:
         - digest: sha256:9c2010ff7237274ead76bb0a6b4e3f738aee47b3d1fc741f83db8cf792e4f59a
           name: cgr.dev/zapatatechnology.com/kiali-fips
-        - digest: sha256:6639a6a02da15b31efd66a735f40da2db58ca202db12c032a5e6d40004cf8063
+        - digest: sha256:d11aabf8b295a793b4767896bd98d5cde582411c06ec6eba360c57afb2556f90
           name: cgr.dev/zapatatechnology.com/kiali-operator-fips
-        - digest: sha256:43d8b6f524fee42371797d6f85c279c39a13432a143cbe8e621c33a472ecabaf
+        - digest: sha256:ebd7160ca979f5316fe3626757644bc9ef4a2d24b78dca03394a7556653019c1
           name: cgr.dev/zapatatechnology.com/kubectl-fips
         patches:
         - patch: '[{"op": "add", "path": "/spec/deployment/image_version", "value": "9c2010ff7237274ead76bb0a6b4e3f738aee47b3d1fc741f83db8cf792e4f59a"},
@@ -895,21 +895,21 @@ packages:
     postRenderers:
     - kustomize:
         images:
-        - digest: sha256:43d8b6f524fee42371797d6f85c279c39a13432a143cbe8e621c33a472ecabaf
+        - digest: sha256:ebd7160ca979f5316fe3626757644bc9ef4a2d24b78dca03394a7556653019c1
           name: cgr.dev/zapatatechnology.com/kubectl-fips
-        - digest: sha256:57864e532c2567f5d77d70dc787631fc55244251290fd4c91dcaeccee646ad74
+        - digest: sha256:f1146b5a351c863240d3e16525d56b13a4ed2ccca146ed8ddb882fd198cb5443
           name: cgr.dev/zapatatechnology.com/kyverno-background-controller-fips
-        - digest: sha256:6dc1c6667895cff8b646ee1afc6e5086e3376c73fe385bb314e6750bb2eedf7d
+        - digest: sha256:592f701c2a7df02be359df85b5b9d4cbb00653151ba2b375f7f45278ebbcdce6
           name: cgr.dev/zapatatechnology.com/kyverno-cleanup-controller-fips
-        - digest: sha256:46bc41ae931bd31678c415b9fc50863440a2beb405b1c6adaff683d7ca1a28ed
+        - digest: sha256:f912e1307b6c4d386b9997d746c62d91b94c9b721aa6601a9afeb718e739959e
           name: cgr.dev/zapatatechnology.com/kyverno-cli-fips
-        - digest: sha256:c6ac3aa16ea14fcb73d2336181331ac0260d3757531d437ea5017be3a7f1e939
+        - digest: sha256:cd745f52d7cc2272efb11061a8cf6aedb706a151af74c9f945ac09988bc5c2b9
           name: cgr.dev/zapatatechnology.com/kyverno-fips
-        - digest: sha256:52bc9a56228582d7f98991c476d587a6f9dcc28651a5a88a4a4ff3b11af37c1e
+        - digest: sha256:c9f459fddb5bc33186635cee4432f1c6d7066900fe77de4f8db1d06bf85cf41f
           name: cgr.dev/zapatatechnology.com/kyverno-readiness-checker-fips
-        - digest: sha256:566dee374244d88c389b0d36f993d64fd970f749b064617c28de5bed31998ff2
+        - digest: sha256:cc741e782f7a32cdea24920f3bb7dbf06575b7e541b887c2bb8cd011af817024
           name: cgr.dev/zapatatechnology.com/kyverno-reports-controller-fips
-        - digest: sha256:ea48f9ddab64037a62f4b03dc05e0db663a637aa64a1d60204c5030ce441d433
+        - digest: sha256:35278967ded3cd17196e16079da4c04bb16d699e76b44a095ee0d78d4cf7a9a5
           name: cgr.dev/zapatatechnology.com/kyvernopre
     values:
       bbtests:
@@ -972,7 +972,7 @@ packages:
     postRenderers:
     - kustomize:
         images:
-        - digest: sha256:43d8b6f524fee42371797d6f85c279c39a13432a143cbe8e621c33a472ecabaf
+        - digest: sha256:ebd7160ca979f5316fe3626757644bc9ef4a2d24b78dca03394a7556653019c1
           name: cgr.dev/zapatatechnology.com/kubectl-fips
         - digest: sha256:518515e6990472469ad592914f63a8c022151b22284d368e139a18fbcfbfb8f7
           name: ghcr.io/zapata-technology/bigbang-devops-tester-fips
@@ -995,11 +995,11 @@ packages:
     postRenderers:
     - kustomize:
         images:
-        - digest: sha256:46879e2ed95dd7a6905e83d3970dcd8c9f1c87bad6cf1faa0f9a8d283b007537
+        - digest: sha256:1395ab6707037392b28ee70f9e22ce330654c7fd74d1af3654105fdf55b43694
           name: cgr.dev/zapatatechnology.com/kyverno-policy-reporter-fips
         - digest: sha256:32f2f85bcc03c49b2e45d1d9578caf1a5db97c9a118aa173f148318c7fe79fc7
           name: cgr.dev/zapatatechnology.com/kyverno-policy-reporter-plugin-kyverno-fips
-        - digest: sha256:a99b399625c3d54b68e93fc12f0640100685760eab8a36eb11f15ef874a65648
+        - digest: sha256:212a79d1abd98a287651f4adfad9f2eddd76b1b288a5f502530d86d63a450e0f
           name: cgr.dev/zapatatechnology.com/kyverno-policy-reporter-ui-fips
     values:
       upstream:
@@ -1022,21 +1022,21 @@ packages:
     postRenderers:
     - kustomize:
         images:
-        - digest: sha256:3516783490e3d1d98cd98b856c34edd37dfff98993b09d10b9d41b23c1121aaa
+        - digest: sha256:0795625c0bb1c3cdcb1eae76c66ebe8d1b58204f6ee1a5156dec16c3c57d12f6
           name: cgr.dev/zapatatechnology.com/grafana-rollout-operator-fips
         - digest: sha256:7d8c85fc8c7e8ccc021e72dc0b72bf1a2b1d8aeadc67dddde3ba72088dde6940
           name: cgr.dev/zapatatechnology.com/k8s-sidecar-fips
-        - digest: sha256:43d8b6f524fee42371797d6f85c279c39a13432a143cbe8e621c33a472ecabaf
+        - digest: sha256:ebd7160ca979f5316fe3626757644bc9ef4a2d24b78dca03394a7556653019c1
           name: cgr.dev/zapatatechnology.com/kubectl-fips
-        - digest: sha256:69f9415e9dc75f96ba302eb3e6991e5ed81da84cadf887d10c8b094dc2ae41c1
+        - digest: sha256:d26892079cc1069e80d8e663017a5f3f388ea1a58613e0f55dd0ab02ba2aee7c
           name: cgr.dev/zapatatechnology.com/loki-canary-fips
-        - digest: sha256:49eb91d9eb856fbfe6b6a92062d45e87d3adb0bd1db5e2d0780f3d1650e4f7e5
+        - digest: sha256:b252c08f78367f53567a93921a9b24ad8076bac44107458e8328b953bca92cd1
           name: cgr.dev/zapatatechnology.com/loki-fips
-        - digest: sha256:af1ad5edff0794efe902b3eb0d918516002c9ee514cb5c6ee0dc424eada5c18a
+        - digest: sha256:43c979c809c6816f50d9aaf52cee6982643fbec3449280764229480c58877a33
           name: cgr.dev/zapatatechnology.com/memcached-exporter-fips
-        - digest: sha256:8bf610c6f40484639d741cf60ee363063e020d6a9e01c2dd4b9215acc01d49c7
+        - digest: sha256:d200fa9149d4a5b1eb3d7353909805de6ff4cf2ae3c9f1a078846b523476c4a0
           name: cgr.dev/zapatatechnology.com/memcached-fips
-        - digest: sha256:dc6201ef8d1d11665f1c29e38b5d24092101f2117e75df270613f7df7b406254
+        - digest: sha256:8aec3c76c741694d2eddf7d58f7a4ba93c2acc8a64bf78c6604d5442dfa1b165
           name: cgr.dev/zapatatechnology.com/nginx-fips
         - digest: sha256:e3e0f54a4fc445fc6ee84592a1294a5d7e9114ebaa4abbb2a868bce453f9155b
           name: ghcr.io/zapata-technology/bigbang-base-fips
@@ -1069,7 +1069,7 @@ packages:
         image:
           registry: cgr.dev/zapatatechnology.com
           repository: loki-canary-fips
-          tag: 3.7.10
+          tag: 3.7.11
       memcached:
         image:
           repository: cgr.dev/zapatatechnology.com/memcached-fips
@@ -1104,7 +1104,7 @@ packages:
         images:
         - digest: sha256:0638046c88434263d06d5bdc978de3cb32983378df21a730a772003a65e2bdda
           name: cgr.dev/zapatatechnology.com/mattermost-fips
-        - digest: sha256:96839c6719b2b97bc588920d925294f60d711dca6b8860232a2647583ffb125d
+        - digest: sha256:a36a293b26955181c685a81c1117ec3a006bca78bcb7824843a5a81422560a3d
           name: cgr.dev/zapatatechnology.com/postgres-fips
         patches:
         - patch: '[{"op": "replace", "path": "/spec/version", "value": "sha256:0638046c88434263d06d5bdc978de3cb32983378df21a730a772003a65e2bdda"}]'
@@ -1143,7 +1143,7 @@ packages:
     postRenderers:
     - kustomize:
         images:
-        - digest: sha256:a6f9b94a24e0ea9ea5bc80c75b631cc89943f09258e9bc10c762a0c47fb1d057
+        - digest: sha256:9b13eb38cb47b3586363dac99dd00dcaac55a52d18500db99a6d09f0f144a2ac
           name: cgr.dev/zapatatechnology.com/metrics-server-fips
     values:
       upstream:
@@ -1154,17 +1154,17 @@ packages:
     postRenderers:
     - kustomize:
         images:
-        - digest: sha256:357021ad947fdf38e8eb7d953c1e24fb2e9c445c15cc5f85b46cbabfde443423
+        - digest: sha256:0db1a8eead5146a2d89636897b263c75f3099390d0a65b3a4344e4d0aa3dfa1e
           name: cgr.dev/zapatatechnology.com/grafana-mimir-fips
-        - digest: sha256:3516783490e3d1d98cd98b856c34edd37dfff98993b09d10b9d41b23c1121aaa
+        - digest: sha256:0795625c0bb1c3cdcb1eae76c66ebe8d1b58204f6ee1a5156dec16c3c57d12f6
           name: cgr.dev/zapatatechnology.com/grafana-rollout-operator-fips
         - digest: sha256:9746644cc2e8756a75a5cdda59d8ef52c9fe3daada30a79c729acbb66cba02df
           name: cgr.dev/zapatatechnology.com/kafka-native
-        - digest: sha256:af1ad5edff0794efe902b3eb0d918516002c9ee514cb5c6ee0dc424eada5c18a
+        - digest: sha256:43c979c809c6816f50d9aaf52cee6982643fbec3449280764229480c58877a33
           name: cgr.dev/zapatatechnology.com/memcached-exporter-fips
-        - digest: sha256:8bf610c6f40484639d741cf60ee363063e020d6a9e01c2dd4b9215acc01d49c7
+        - digest: sha256:d200fa9149d4a5b1eb3d7353909805de6ff4cf2ae3c9f1a078846b523476c4a0
           name: cgr.dev/zapatatechnology.com/memcached-fips
-        - digest: sha256:dc6201ef8d1d11665f1c29e38b5d24092101f2117e75df270613f7df7b406254
+        - digest: sha256:8aec3c76c741694d2eddf7d58f7a4ba93c2acc8a64bf78c6604d5442dfa1b165
           name: cgr.dev/zapatatechnology.com/nginx-fips
         - digest: sha256:e3e0f54a4fc445fc6ee84592a1294a5d7e9114ebaa4abbb2a868bce453f9155b
           name: ghcr.io/zapata-technology/bigbang-base-fips
@@ -1205,7 +1205,7 @@ packages:
     postRenderers:
     - kustomize:
         images:
-        - digest: sha256:43d8b6f524fee42371797d6f85c279c39a13432a143cbe8e621c33a472ecabaf
+        - digest: sha256:ebd7160ca979f5316fe3626757644bc9ef4a2d24b78dca03394a7556653019c1
           name: cgr.dev/zapatatechnology.com/kubectl-fips
         - digest: sha256:e3e0f54a4fc445fc6ee84592a1294a5d7e9114ebaa4abbb2a868bce453f9155b
           name: ghcr.io/zapata-technology/bigbang-base-fips
@@ -1254,31 +1254,31 @@ packages:
     postRenderers:
     - kustomize:
         images:
-        - digest: sha256:a8d6ed5e35e83deefedb63a361b53e6d93fb9c4c25d9bd3c3e7c79bda0c99aeb
+        - digest: sha256:6a9cf8f07bed816ff56fc01638ab1c553f834d9c2d72ca91fb18b04ddcb0f4fc
           name: cgr.dev/zapatatechnology.com/bats-fips
         - digest: sha256:96f2c8588bd646d1df81c2dad4facbb2e388294a194bfcc0e1842cb7db41e46c
           name: cgr.dev/zapatatechnology.com/busybox-fips
         - digest: sha256:7d8c85fc8c7e8ccc021e72dc0b72bf1a2b1d8aeadc67dddde3ba72088dde6940
           name: cgr.dev/zapatatechnology.com/k8s-sidecar-fips
-        - digest: sha256:972f51d1beaf858bf3afe86b38a6399c09be4cc7d1097b476caa6bb5bcda307c
+        - digest: sha256:e608d28d298756054b056dcd65e481425053b85474ddffd9a859586cf122b7e6
           name: cgr.dev/zapatatechnology.com/kube-state-metrics-fips
-        - digest: sha256:43d8b6f524fee42371797d6f85c279c39a13432a143cbe8e621c33a472ecabaf
+        - digest: sha256:ebd7160ca979f5316fe3626757644bc9ef4a2d24b78dca03394a7556653019c1
           name: cgr.dev/zapatatechnology.com/kubectl-fips
-        - digest: sha256:cd1fdac668fdb6205f8e8ad648c4d6237aa447ecc7af8a488c1ee4d24ba6d1ca
+        - digest: sha256:568a44b4ab7fd8bd1ae2138269e4d3f2e4254f6a28a5776016493e4f0d6b0aeb
           name: cgr.dev/zapatatechnology.com/prometheus-alertmanager-fips
         - digest: sha256:d589bb8f6bee58e07e818083750e4a95517e5588b766b94792381c82b8668f1f
           name: cgr.dev/zapatatechnology.com/prometheus-blackbox-exporter-fips
-        - digest: sha256:ef35a0ab520c589f91bb89e75b27586e5ec224008e4f29c7331ba82e4a7757ee
+        - digest: sha256:e99cc1a21ae19ad60079a48106e8956dd75f1bb3005b7aa85691bd3c0f242cc8
           name: cgr.dev/zapatatechnology.com/prometheus-config-reloader-fips
         - digest: sha256:adaa8de804af262550b578ea0d437bec7be359a410d089d5bc05280eceb4372a
           name: cgr.dev/zapatatechnology.com/prometheus-fips
         - digest: sha256:f9e14a2880c21dc52e1897274a0a98ccc2248d2b4f921d914bb9dca895e97767
           name: cgr.dev/zapatatechnology.com/prometheus-node-exporter-fips
-        - digest: sha256:7a79fcdafc0d451626df134ced7a982b6710788df05688f77479f501d62e9ac1
+        - digest: sha256:247d21d49da25d8f648b482a55cf037c05d3d0aa17c37b8debf316600c6c89ee
           name: cgr.dev/zapatatechnology.com/prometheus-operator-fips
-        - digest: sha256:befec3a59d6bfa857387f49df05cc9c6940fa1300f21e74cd4f978620e3786bc
+        - digest: sha256:52fc0e6c43e0690a365317c41ea33fb4f5af13b451308a14a9f909e67d30af1d
           name: cgr.dev/zapatatechnology.com/prometheus-snmp-exporter
-        - digest: sha256:5f98a0ad836e522539fe49b500f61371cd9924466d962da281b491d967674a37
+        - digest: sha256:bbf77b734311823996b158de79de329943a6d2c850ae25f0756798c39ebec8cd
           name: cgr.dev/zapatatechnology.com/thanos-fips
         - digest: sha256:e3e0f54a4fc445fc6ee84592a1294a5d7e9114ebaa4abbb2a868bce453f9155b
           name: ghcr.io/zapata-technology/bigbang-base-fips
@@ -1321,7 +1321,7 @@ packages:
             image:
               registry: cgr.dev/zapatatechnology.com
               repository: prometheus-alertmanager-fips
-              sha: cd1fdac668fdb6205f8e8ad648c4d6237aa447ecc7af8a488c1ee4d24ba6d1ca
+              sha: 568a44b4ab7fd8bd1ae2138269e4d3f2e4254f6a28a5776016493e4f0d6b0aeb
               tag: v0.35.1
         crds:
           upgradeJob:
@@ -1385,35 +1385,35 @@ packages:
             image:
               registry: cgr.dev/zapatatechnology.com
               repository: prometheus-config-reloader-fips
-              sha: ef35a0ab520c589f91bb89e75b27586e5ec224008e4f29c7331ba82e4a7757ee
+              sha: e99cc1a21ae19ad60079a48106e8956dd75f1bb3005b7aa85691bd3c0f242cc8
               tag: 0.95.2
           thanosImage:
             registry: cgr.dev/zapatatechnology.com
             repository: thanos-fips
-            sha: 5f98a0ad836e522539fe49b500f61371cd9924466d962da281b491d967674a37
+            sha: bbf77b734311823996b158de79de329943a6d2c850ae25f0756798c39ebec8cd
             tag: 0.42.5
         thanosRuler:
           thanosRulerSpec:
             image:
               registry: cgr.dev/zapatatechnology.com
               repository: thanos-fips
-              sha: 5f98a0ad836e522539fe49b500f61371cd9924466d962da281b491d967674a37
+              sha: bbf77b734311823996b158de79de329943a6d2c850ae25f0756798c39ebec8cd
               tag: 0.42.5
   neuvector:
     postRenderers:
     - kustomize:
         images:
-        - digest: sha256:9f59681bb0cb872212c9751d53c23dbc2b8f9a3ecad5ca5bbf17f6112724c1ce
+        - digest: sha256:297de71f3388cb2e65abff848817af908653562532ee93cb4c1013a5c7c2d67d
           name: cgr.dev/zapatatechnology.com/neuvector-controller-fips
-        - digest: sha256:5ae6598f48605c391f008cf624a13cfe549187c3ba50359d2914ed9700b3fa12
+        - digest: sha256:a6cd8352133e0fb1ae50ab4850b15918394d50e42c33bf31f8f06cb4a47e9c9d
           name: cgr.dev/zapatatechnology.com/neuvector-enforcer-fips
-        - digest: sha256:dbf01b8acc3e30c45b514f5f2295a87a815b4e92e205aac07542be9a4261d62f
+        - digest: sha256:8bde7d7802e9bba19cc712eb6076b1e9b1df9b76efb870b0839dc7dfaf602871
           name: cgr.dev/zapatatechnology.com/neuvector-manager
-        - digest: sha256:b2a9007c6bd031addd547f1cb3e73cd21350abe6e7a3637b39ec8b17c5404b81
+        - digest: sha256:36dad3bd60347dc4e65ffbbfecbc2086f6a0b596a098c0ee110f22e9d4ff30c9
           name: cgr.dev/zapatatechnology.com/neuvector-prometheus-exporter-fips
-        - digest: sha256:55c1bd89dfb13625b4342e3e41af74d25b264ce3844eefedd18c8773d128daf2
+        - digest: sha256:ee23aca142d649021fd7b910a9d48d60543a68392eb81d0f1cad372f152eb846
           name: cgr.dev/zapatatechnology.com/neuvector-registry-adapter-fips
-        - digest: sha256:94739be954f93f843d498289da4c2baf272290431026f95e609576234ec3908e
+        - digest: sha256:f5e088bc08fe9899e72d2b3c608bd1c84f819243715f245b4dc8f6af347eb458
           name: cgr.dev/zapatatechnology.com/neuvector-scanner-fips
         - digest: sha256:e3e0f54a4fc445fc6ee84592a1294a5d7e9114ebaa4abbb2a868bce453f9155b
           name: ghcr.io/zapata-technology/bigbang-base-fips
@@ -1468,7 +1468,7 @@ packages:
         images:
         - digest: sha256:12bb8c26f69f35bc558c396445ce9b8614f2e823432a97632f271bb2820fb96b
           name: cgr.dev/zapatatechnology.com/gitea-fips
-        - digest: sha256:43d8b6f524fee42371797d6f85c279c39a13432a143cbe8e621c33a472ecabaf
+        - digest: sha256:ebd7160ca979f5316fe3626757644bc9ef4a2d24b78dca03394a7556653019c1
           name: cgr.dev/zapatatechnology.com/kubectl-fips
         - digest: sha256:b5f2cb3aff1a6a597c65d1ecf7cd48b95814a2246d8dfb616b524f7198df718b
           name: cgr.dev/zapatatechnology.com/renovate-fips
@@ -1491,7 +1491,7 @@ packages:
     postRenderers:
     - kustomize:
         images:
-        - digest: sha256:d3c68df9704bd77f0afc591448fdd951621efc7d47afbb9d2d60427fc74f22e6
+        - digest: sha256:555477849ac1330281e5a1157c40169d92dae25b67eb9cfc6c95dbb0fdb21153
           name: cgr.dev/zapatatechnology.com/sonarqube
         - digest: sha256:e3e0f54a4fc445fc6ee84592a1294a5d7e9114ebaa4abbb2a868bce453f9155b
           name: ghcr.io/zapata-technology/bigbang-base-fips
@@ -1513,9 +1513,9 @@ packages:
     postRenderers:
     - kustomize:
         images:
-        - digest: sha256:43d8b6f524fee42371797d6f85c279c39a13432a143cbe8e621c33a472ecabaf
+        - digest: sha256:ebd7160ca979f5316fe3626757644bc9ef4a2d24b78dca03394a7556653019c1
           name: cgr.dev/zapatatechnology.com/kubectl-fips
-        - digest: sha256:fcc0df9b623904d1b9da2b048853bac780142feb30c73b7d3594125e678c6caf
+        - digest: sha256:a65ea19c0e31980637cdd890c1a3b64801f88e02e9433656661055ecbba9a818
           name: cgr.dev/zapatatechnology.com/tempo-fips
         - digest: sha256:e3e0f54a4fc445fc6ee84592a1294a5d7e9114ebaa4abbb2a868bce453f9155b
           name: ghcr.io/zapata-technology/bigbang-base-fips
@@ -1548,7 +1548,7 @@ packages:
     postRenderers:
     - kustomize:
         images:
-        - digest: sha256:5f98a0ad836e522539fe49b500f61371cd9924466d962da281b491d967674a37
+        - digest: sha256:bbf77b734311823996b158de79de329943a6d2c850ae25f0756798c39ebec8cd
           name: cgr.dev/zapatatechnology.com/thanos-fips
     values:
       upstream:
@@ -1563,7 +1563,7 @@ packages:
     postRenderers:
     - kustomize:
         images:
-        - digest: sha256:43d8b6f524fee42371797d6f85c279c39a13432a143cbe8e621c33a472ecabaf
+        - digest: sha256:ebd7160ca979f5316fe3626757644bc9ef4a2d24b78dca03394a7556653019c1
           name: cgr.dev/zapatatechnology.com/kubectl-fips
         - digest: sha256:e3e0f54a4fc445fc6ee84592a1294a5d7e9114ebaa4abbb2a868bce453f9155b
           name: ghcr.io/zapata-technology/bigbang-base-fips
