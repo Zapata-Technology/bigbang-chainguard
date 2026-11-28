@@ -56,6 +56,15 @@ def test_a_grype_download_504_is_a_flake():
     assert triage.classify(triage.errors(log)) == "a download's server answered 5xx"
 
 
+def test_a_flux_install_that_timed_out_fetching_is_a_flake():
+    job = "kiali (standard)\tUNKNOWN STEP\t2026-11-28T20:00:00.0Z "
+    for url, why in [("https://repo1.dso.mil/big-bang/bigbang.git//base/flux?ref=4.2.0", "repo1.dso.mil refused the runner"),
+                     ("https://github.com/fluxcd/flux2/releases/download/v2.10.1/install.yaml", "a network timeout")]:
+        log = (job + "installing Flux failed:\n" + job + f"fetching {url}: timed out after 300 s\n"
+               + job + "##[error]Process completed with exit code 1.\n")
+        assert triage.classify(triage.errors(log)) == why
+
+
 def test_cancelled_and_timed_out_jobs_count_as_failed(monkeypatch):
     checks = [{"name": "mimir (standard)", "bucket": "cancel", "link": "https://x/actions/runs/1/job/11"},
               {"name": "loki (fips)", "bucket": "fail", "link": "https://x/actions/runs/1/job/12"},

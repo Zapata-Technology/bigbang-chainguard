@@ -43,10 +43,11 @@ import ghrest  # noqa: E402
 # Known flakes: outside this repo, and a re-run fixes them.
 FLAKES = [
     (re.compile(r"repo1\.dso\.mil.*(can't fetch|unable to clone|Failed to connect|Could not resolve|"
-                r"returned error: 5\d\d|HTTP 5\d\d)", re.I), "repo1.dso.mil refused the runner"),
+                r"returned error: 5\d\d|HTTP 5\d\d|timed out)", re.I), "repo1.dso.mil refused the runner"),
     (re.compile(r"Could not load chart: failed to download archive", re.I), "Flux couldn't download a chart"),
     (re.compile(r"(urlopen error timed out|TimeoutError: timed out|Connection reset by peer|"
-                r"TLS handshake timeout|i/o timeout)", re.I), "a network timeout"),
+                r"TLS handshake timeout|i/o timeout|fetching https?://\S+: timed out after)", re.I),
+     "a network timeout"),
     (re.compile(r"(toomanyrequests|rate limit exceeded|secondary rate limit)", re.I), "a rate limit"),
     (re.compile(r"(curl: \(22\) The requested URL returned error: 5\d\d|HTTP/[\d.]+ 50[234]|"
                 r"received HTTP status=50[234])", re.I),   # the last: anchore's installer (grype)

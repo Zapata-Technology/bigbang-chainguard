@@ -46,6 +46,10 @@ def test_a_repo1_outage_while_installing_flux_is_an_error():
            "\"https://repo1.dso.mil/big-bang/bigbang.git//base/flux?ref=4.2.0\": dial tcp 15.205.173.153:443: "
            "i/o timeout': hit 27s timeout running '/usr/bin/git fetch --depth=1'\n")
     assert tr.outcome_result("failure", log) == "error"
+    # bbcluster.install_flux's own time limit on a repo1 that never answers (4.2.0's kiali test).
+    hung = ("installing Flux failed:\nfetching https://repo1.dso.mil/big-bang/bigbang.git//base/flux?ref=4.2.0: "
+            "timed out after 300 s\n")
+    assert tr.outcome_result("failure", hung) == "error"
     # Flux failing for a reason of its own is still a failure.
     assert tr.outcome_result("failure", "installing Flux failed:\nerror: no matches for kind \"GitRepository\"\n") == "fail"
 
