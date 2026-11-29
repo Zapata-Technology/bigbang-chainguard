@@ -458,7 +458,7 @@ packages:
           name: cgr.dev/zapatatechnology.com/gitlab-kas-fips
         - digest: sha256:076719c3a24233a8b2d320c9eda53319c65a2c8bce994e6e8bdec7797599782e
           name: cgr.dev/zapatatechnology.com/gitlab-kubectl-fips
-        - digest: sha256:867f5fee167fd434075ffb14d997243ef1ed43167d258d83b79cf39f361b69c7
+        - digest: sha256:87cb4dfe097591249f7d9a5351839ff8c15d3e66989371e9a902268de9bc5ce1
           name: cgr.dev/zapatatechnology.com/gitlab-mailroom-fips
         - digest: sha256:490fc7e79e77561d31972b309f1970692862a49cff66501c5c31dc965d3d9508
           name: cgr.dev/zapatatechnology.com/gitlab-pages-fips
@@ -1130,7 +1130,7 @@ packages:
     postRenderers:
     - kustomize:
         images:
-        - digest: sha256:9b13eb38cb47b3586363dac99dd00dcaac55a52d18500db99a6d09f0f144a2ac
+        - digest: sha256:db30bce5f3f8466dce4910d43d184dc6274da3115f5bb4ec26a38e8e8a74590b
           name: cgr.dev/zapatatechnology.com/metrics-server-fips
     values:
       upstream:
@@ -1263,7 +1263,7 @@ packages:
           name: cgr.dev/zapatatechnology.com/prometheus-node-exporter-fips
         - digest: sha256:c6b5b9128bd515741bf1e9e342695c385eb51a613db5b123862af8f1f9e7aae2
           name: cgr.dev/zapatatechnology.com/prometheus-operator-fips
-        - digest: sha256:52fc0e6c43e0690a365317c41ea33fb4f5af13b451308a14a9f909e67d30af1d
+        - digest: sha256:6ba6b046756b0fb14b66ccd15b411710f39d6cda8fa5962409e4b19500e8db70
           name: cgr.dev/zapatatechnology.com/prometheus-snmp-exporter
         - digest: sha256:bbf77b734311823996b158de79de329943a6d2c850ae25f0756798c39ebec8cd
           name: cgr.dev/zapatatechnology.com/thanos-fips
