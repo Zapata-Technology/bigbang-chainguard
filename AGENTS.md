@@ -212,9 +212,8 @@ agent hits before it finishes reading that file.
   backslashes (write a `.py` file and run it), and paths past 260 characters fail.
   Do not commit `.claude/`.
 
-Waiting on a person: REGISTRY1 credentials, the Helm provenance identity
-(`AZURE_PROVENANCE_CLIENT_ID` in helm-charts), and the LogIT `GH_REPO_TOKEN`.
-Do not open a pull request to rotate or invent them. A skipped `vault-upgrade`
+No REGISTRY1 (Iron Bank) credentials: the owner can't provide them, so the REGISTRY1 secrets stay
+unset; do not propose fixes that need them, and do not invent them. A skipped `vault-upgrade`
 or an empty Iron Bank column in the CVE report is that wait, not a code bug.
 
 ## Where to look
