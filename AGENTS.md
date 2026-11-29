@@ -69,6 +69,7 @@ python scripts/bb-install.py install --site my-site.yaml [--fips]   # what a use
 python scripts/bb-install.py upgrade --site my-site.yaml [--fips]   # a running cluster; converts a Big Bang 3 site file
 scripts/bb-docker.sh install                                       # the same, from the installer image
 python scripts/bb-install.py status                              # health of a deployed cluster
+python scripts/bb-fleet.py            # status for every kubeconfig context, one line per site (changes nothing)
 python scripts/repo-status.py         # branch, dirty files, version, results-gate, open PRs
 python scripts/bb-preview.py          # Big Bang's development branch against this repo: what would break
 python scripts/ci-triage.py <pr>      # why a PR's checks failed; FLAKE, FAILED, or EXPECTED

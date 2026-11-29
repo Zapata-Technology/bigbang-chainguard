@@ -145,9 +145,17 @@ def notes(old_version, new_version, old_values, new_values, old_images, new_imag
     lines += (["| Package | Image | " + old_version + " | " + new_version + " |", "|---|---|---|---|"] + rows
               if rows else ["No image moved."]) + [""]
     lines += ["## Upgrading a site", "",
-              "Re-run `python scripts/bb-install.py install` from a checkout of the release tag",
-              "(`" + new_version + "-cg.N`); `bb-install.py status` says when a cluster is behind.",
-              "Take a backup first where Velero is enabled (docs/install.md, \"Upgrading\").", ""]
+              "From any checkout of this repository, for each site:", "",
+              "```",
+              "python scripts/bb-install.py upgrade --site <site>.yaml --to " + new_version + " --plan",
+              "python scripts/bb-install.py upgrade --site <site>.yaml --to " + new_version,
+              "```", "",
+              "`--to " + new_version + "` picks this Big Bang version's newest release (`" + new_version
+              + "-cg.N`)", "and runs that release's own verified installer. `--plan` shows what moves and changes",
+              "nothing. The upgrade takes a Velero backup first where Velero runs",
+              "(docs/install.md, \"Upgrading\"), and replaces the image signature policy when Kyverno's",
+              "policy kind changed. `bb-install.py status` says when a cluster is behind;",
+              "`scripts/bb-fleet.py` checks every cluster in your kubeconfig at once.", ""]
     return "\n".join(lines)
 
 
