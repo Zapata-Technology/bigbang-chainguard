@@ -532,3 +532,27 @@ def test_oldest_supported_starts_two_released_minors_back():
     assert compat.release_start("3.34.0-cg.6", ls, "ff", "4.1.1") is None
     with pytest.raises(SystemExit):
         compat.release_start("oldest", ls, "ff", "4.1.1")
+
+
+def test_a_test_command_that_hangs_fails_with_a_timeout_not_the_job_limit():
+    import time
+    started = time.monotonic()
+    p = compat.shell(f'"{sys.executable}" -c "import time; time.sleep(60)"', dict(os.environ),
+                     capture=True, timeout=1)
+    assert p.returncode == 124
+    assert "timed out after 1 s" in p.stderr
+    assert time.monotonic() - started < 30
+
+
+def test_a_command_that_finishes_keeps_its_output_and_exit_code():
+    p = compat.shell(f'"{sys.executable}" -c "print(42); raise SystemExit(3)"', dict(os.environ), capture=True)
+    assert p.returncode == 3 and p.stdout.strip() == "42"
+
+
+@pytest.mark.skipif(os.name != "posix", reason="process groups")
+def test_a_timeout_kills_what_the_command_started_too():
+    import time
+    started = time.monotonic()
+    # The grandchild holds stdout open; killing only the shell would leave communicate() waiting.
+    p = compat.shell("sleep 60 & wait", dict(os.environ), capture=True, timeout=1)
+    assert p.returncode == 124 and time.monotonic() - started < 30

@@ -178,6 +178,10 @@ The five that stop the expensive mistakes are at the bottom of [AGENTS.md](../..
 - **A kind test cancelled at its time limit with nothing after `== flux`** was `kubectl apply -k`
   waiting on a repo1 that never answered. `bbcluster.install_flux` now bounds each attempt
   (300 s) and names the URL, so it is recorded as `error` and triaged as a flake.
+- **A test's own commands have a limit too.** Each `setup`, `check` and `upgrade` command
+  gets `STEP_TIMEOUT` (1800 s) and each `debug` command 300 s (`bb-compat.py` `shell`); at the
+  limit the command's whole process group is killed and the step fails with `TIMEOUT:`. A
+  check that really needs longer should wait less often, not raise the limit past the job's.
 - **A job that pushes or dispatches never runs with `always()`.** It runs on a cancelled
   run too. compat.yml's `record-release` did, on the release PR: each push cancelled the
   kind run, whose `record-release` dispatched update.yml, whose push cancelled the next

@@ -88,6 +88,7 @@ one fails.
 python scripts/bb-install.py status          # what's healthy, and the app URLs
 python scripts/bb-install.py upgrade --to latest   # move to a newer release (upgrade --list shows them)
 python scripts/bb-install.py rollback        # back to the previous revision
+python scripts/bb-fleet.py                   # every cluster in your kubeconfig: behind, unhealthy, signatures
 ```
 
 `upgrade --to` downloads the release (a tag, a Big Bang version or `latest`), verifies its

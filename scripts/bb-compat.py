@@ -61,6 +61,7 @@ import io
 import json
 import os
 import re
+import signal
 import subprocess
 import sys
 import tarfile
@@ -293,13 +294,42 @@ def convert(overlay, out, keys):
             print(ln.rstrip())
 
 
+# A test's own shell commands (setup, check, upgrade, debug) each get a limit. The longest
+# legitimate one waits on two 600 s steps (fs-backup's backup, then restore); a command that
+# hangs past this fails with its output, before compat.yml's job limit cancels the job and
+# takes the RESULT line and the diag/ evidence with it.
+STEP_TIMEOUT = 1800
+DEBUG_TIMEOUT = 300
+
+
+def shell(cmd, env, capture=False, timeout=STEP_TIMEOUT):
+    """Run one of a test's shell commands with a limit: a CompletedProcess, returncode 124
+    (as timeout(1)) and a message when it ran out of time. The command runs in its own
+    process group, killed whole at the limit: killing only the shell would leave a
+    `kubectl exec` holding the output pipe open, and the harness would hang on it anyway."""
+    pipe = subprocess.PIPE if capture else None
+    p = subprocess.Popen(cmd, shell=True, cwd=ROOT, env=env, stdout=pipe, stderr=pipe, text=True,
+                         start_new_session=(os.name == "posix"))
+    try:
+        out, err = p.communicate(timeout=timeout)
+        return subprocess.CompletedProcess(cmd, p.returncode, out, err)
+    except subprocess.TimeoutExpired:
+        if os.name == "posix":
+            os.killpg(p.pid, signal.SIGKILL)
+        else:   # Windows: the same, for cmd.exe's children
+            subprocess.run(["taskkill", "/F", "/T", "/PID", str(p.pid)], capture_output=True)
+        out, err = p.communicate()
+        msg = f"timed out after {timeout} s: {cmd}"
+        print(f"TIMEOUT: {msg}", flush=True)
+        return subprocess.CompletedProcess(cmd, 124, out or "", (err or "") + f"\n{msg}\n")
+
+
 def run_debug(test, out):
     """`debug`: shell commands whose output helps explain a result (e.g. the sidecar
     injector's config); run whatever the outcome."""
     for cmd in test.get("debug", []):
         print(f"\n== debug: {cmd}")
-        p = subprocess.run(cmd, shell=True, capture_output=True, text=True, cwd=ROOT,
-                           env=dict(os.environ, COMPAT_OUT=out))
+        p = shell(cmd, dict(os.environ, COMPAT_OUT=out), capture=True, timeout=DEBUG_TIMEOUT)
         print((p.stdout + p.stderr)[-4000:])
 
 
@@ -308,8 +338,7 @@ def run_checks(cmds, out, fips):
     ok = True
     for cmd in cmds:
         print(f"\n== check: {cmd}", flush=True)
-        p = subprocess.run(cmd, shell=True, capture_output=True, text=True, cwd=ROOT,
-                           env=dict(os.environ, COMPAT_OUT=out, COMPAT_FIPS="1" if fips else ""))
+        p = shell(cmd, dict(os.environ, COMPAT_OUT=out, COMPAT_FIPS="1" if fips else ""), capture=True)
         print((p.stdout + p.stderr)[-2000:])
         if p.returncode:
             ok = False
@@ -372,7 +401,7 @@ def upgrade(a, test, out, tv, creds, abort):
     env = dict(os.environ, COMPAT_OUT=out, COMPAT_FIPS="1" if a.fips else "")
     for cmd in frm.get("upgrade", []):
         print(f"\n== upgrade: {cmd}", flush=True)
-        if subprocess.run(cmd, shell=True, cwd=ROOT, env=env).returncode:
+        if shell(cmd, env).returncode:
             print(f"CHECK FAILED: upgrade step {cmd}")
             return False
     return True
@@ -592,7 +621,7 @@ def main():
             env = dict(os.environ, COMPAT_OUT=out, COMPAT_DOCKERCFG=dcj, COMPAT_FIPS="1" if a.fips else "")
             for cmd in test.get("setup", []):
                 print(f"\n== setup: {cmd}", flush=True)
-                if subprocess.run(cmd, shell=True, cwd=ROOT, env=env).returncode:
+                if shell(cmd, env).returncode:
                     raise SystemExit(f"\nRESULT {os.path.basename(a.compat)}: FAIL (setup failed: {cmd})")
 
             mirror = git_mirror(a)

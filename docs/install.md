@@ -232,6 +232,12 @@ Bang release this repo moves to has upgrade notes in [docs/upgrades/](upgrades/)
 package charts and Iron Bank images that change, new major versions first. Read them, and
 Big Bang's own release notes, before upgrading.
 
+**Several sites.** `python scripts/bb-fleet.py` runs `status` against every context in your
+kubeconfig (`--context a,b` for some, `--kubeconfig` per file) and prints one line per site:
+`OK`, `BEHIND` (a newer release, or signatures only audited), `ATTENTION` (not healthy, or
+the signature policy isn't Ready) or `UNREACHABLE`. Each site gets its own minified
+kubeconfig, so your current context doesn't change. It exits 1 when a site needs action.
+
 **Upgrading to a release.** `upgrade` on its own deploys the checkout (or release directory)
 you run it from. `upgrade --to <release>` moves the cluster to a published release without
 downloading it yourself: a tag (`--to 4.1.0-cg.3`), a Big Bang version (`--to 4.1.0`, its
