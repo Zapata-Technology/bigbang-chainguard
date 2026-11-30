@@ -32,7 +32,7 @@ REPO1 = "https://repo1.dso.mil"
 GO_PROXY = "https://proxy.golang.org"
 
 
-def fetch(url, attempts=4):
+def fetch(url, attempts=6):
     """GET with retries: repo1.dso.mil intermittently refuses connections."""
     for i in range(attempts):
         try:
