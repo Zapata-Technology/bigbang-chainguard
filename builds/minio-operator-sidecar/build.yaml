@@ -13,14 +13,14 @@ image:
   standard:
     name: bigbang-minio-operator-sidecar
     tag: v7.1.0
-    dev: cgr.dev/zapatatechnology.com/go:1.27.4-dev@sha256:59286ac6ba1abf644afa9f19a0edae0da7080ef950deee5c9cbfb48f15daa4ac
-    base: cgr.dev/zapatatechnology.com/glibc-openssl:v16.2.0@sha256:3e81e10e1d5918b432a890bfd5007e28e53b745503bedb2318e1069d9f865072
+    dev: cgr.dev/zapatatechnology.com/go:1.27.4-dev@sha256:5143b00d8e2025b5ce271f6de42400d306371428bf0032e54c220989ff24a309
+    base: cgr.dev/zapatatechnology.com/glibc-openssl:v16.2.0@sha256:6ad4e859387fa499661e535a9d9f593ac0715bbbef191a4f2f84616770f493c7
     go_package: ''
   fips:
     name: bigbang-minio-operator-sidecar-fips
     tag: v7.1.0
-    dev: cgr.dev/zapatatechnology.com/go-fips:1.27.4-dev@sha256:ca6102f9eb86b719c6759cc9f47ba3c1464a836036f2faedf93ff11d7c6220e0
-    base: cgr.dev/zapatatechnology.com/glibc-openssl-fips:v16.2.0@sha256:e82483ffb13ba17ead09e7d694b469688dd4d791ef3f495a2e3ddf995a924542
+    dev: cgr.dev/zapatatechnology.com/go-fips:1.27.4-dev@sha256:955313a77c87346463e46fa45e343693ef31198f6c133d7cbabf485bf018afd3
+    base: cgr.dev/zapatatechnology.com/glibc-openssl-fips:v16.2.0@sha256:62a4506bac28b4c8de191daa4e31bc27997632ddaee885bf69d5086c45bda7e9
     go_package: ''
     fips: toolchain
 minio:
