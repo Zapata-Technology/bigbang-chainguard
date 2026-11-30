@@ -1,0 +1,41 @@
+# `bb-install.py upgrade --to` on a site that enforces image signatures: the upgrade every
+# site with Kyverno on runs. The newest release of the Big Bang version before the newest
+# release's is installed with its own bb-install.py (Kyverno on, so signatures default to
+# enforce), then this tree's `upgrade --to` the newest release. Releases before Big Bang
+# 4.2.0 wrote a Kyverno ClusterPolicy, which Kyverno 1.20 marks not Ready and no longer
+# enforces; the newer installer must delete it and write the ImageValidatingPolicy, Ready
+# and refusing an unsigned image. installer-upgrade-to runs the same upgrade with Kyverno
+# off; installer-signatures checks only a fresh install. bb-fleet.py then reads the
+# upgraded cluster as a site would.
+images: {}
+test:
+  installer: true
+  installer_release: previous-bigbang
+  enable: [kyverno]
+  namespaces: [kyverno]
+  expect: [kyverno]
+  before_upgrade:
+    # The starting release wrote a signature policy, of either kind (a starting release on
+    # Big Bang 4.2.0 or later already writes the ImageValidatingPolicy).
+    - |
+      for r in clusterpolicies.kyverno.io imagevalidatingpolicies.policies.kyverno.io; do
+        if kubectl get "$r" bb-install-chainguard-signatures -o name 2>/dev/null; then exit 0; fi
+      done
+      echo "release $COMPAT_FROM_RELEASE wrote no signature policy"; exit 1
+  check:
+    - kubectl wait imagevalidatingpolicies.policies.kyverno.io/bb-install-chainguard-signatures --for=jsonpath='{.status.conditionStatus.ready}'=true --timeout=300s
+    # The old ClusterPolicy is gone (or Kyverno no longer serves the type at all).
+    - |
+      left=$(kubectl get clusterpolicies.kyverno.io bb-install-chainguard-signatures --ignore-not-found -o name 2>/dev/null)
+      [ -z "$left" ] || { echo "still there after the upgrade: $left"; exit 1; }
+    - sh compat/support/signature-check.sh
+    # bb-fleet.py on the upgraded cluster: OK (BEHIND only if a release was published
+    # meanwhile), never a signature problem.
+    - |
+      out=$(python3 scripts/bb-fleet.py --context "$(kubectl config current-context)" --verbose)
+      echo "$out" | tail -20
+      case "$(echo "$out" | head -1)" in OK*|BEHIND*) ;; *) echo "bb-fleet.py: not OK"; exit 1;; esac
+      if echo "$out" | grep -q "signature policy not ready\|signatures are only audited"; then exit 1; fi
+  debug:
+    - kubectl get clusterpolicies.kyverno.io,imagevalidatingpolicies.policies.kyverno.io 2>&1 | head -20
+    - kubectl get imagevalidatingpolicies.policies.kyverno.io bb-install-chainguard-signatures -o yaml | tail -60

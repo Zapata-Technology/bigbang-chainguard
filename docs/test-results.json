@@ -187,6 +187,11 @@
       "notes": "Policy Ready, a signed org image and a signed `bigbang-base` admitted, an unsigned tag refused"
     },
     {
+      "test": "installer-upgrade-signatures",
+      "runs": "`bb-install.py upgrade --to` from the previous Big Bang release's own installer to the newest release with Kyverno on and signatures enforced: the policy swap every such site runs",
+      "notes": "Check: the ImageValidatingPolicy Ready and the old ClusterPolicy gone, a signed org image and a signed `bigbang-base` admitted, an unsigned tag refused; `bb-fleet.py` reads the cluster as OK"
+    },
+    {
       "test": "installer-gitops",
       "runs": "`install --gitops`: Big Bang as a Flux HelmRelease from repo1 git and ConfigMaps",
       "notes": "The `bigbang` HelmRelease Ready; nothing secret in the directory"
