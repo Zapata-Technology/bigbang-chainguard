@@ -46,7 +46,7 @@ def read_secret(namespace, name):
     return {k: base64.b64decode(v).decode() for k, v in (json.loads(out).get("data") or {}).items()}
 
 
-def install_flux(flux_dir, small_cluster=False, attempts=3, apply_timeout=300):
+def install_flux(flux_dir, small_cluster=False, attempts=5, apply_timeout=300):
     """Apply a flux/ kustomization (server-side; it pulls Flux's release manifest from
     github.com, so retry) and wait for the controllers. Returns True when ready."""
     for i in range(attempts):
@@ -63,7 +63,8 @@ def install_flux(flux_dir, small_cluster=False, attempts=3, apply_timeout=300):
             break
         if i == attempts - 1:
             raise SystemExit(f"installing Flux failed:\n{err[-2000:]}")
-        time.sleep(30)
+        # Back off 30 s, 60 s, ...: repo1.dso.mil outages (FIPS-kernel run, 2026-11-29) outlast a flat 30 s.
+        time.sleep(30 * (i + 1))
     if small_cluster:
         # Big Bang asks for up to 1.8 CPUs per Flux controller; a small test cluster
         # (kind on a CI runner) can't schedule all four. Requests down, limits kept.

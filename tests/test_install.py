@@ -1317,7 +1317,7 @@ def test_installing_flux_gives_up_on_a_fetch_that_never_answers(monkeypatch, tmp
     monkeypatch.setattr(bbcluster.time, "sleep", lambda s: None)
     with pytest.raises(SystemExit) as e:
         bbcluster.install_flux(str(tmp_path), apply_timeout=7)
-    assert calls == [7, 7, 7]
+    assert calls == [7] * 5
     assert str(e.value) == f"installing Flux failed:\nfetching {url}: timed out after 7 s"
 
 
