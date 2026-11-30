@@ -13,14 +13,14 @@ image:
   standard:
     name: bigbang-mattermost-operator
     tag: v1.25.9
-    dev: cgr.dev/zapatatechnology.com/go:1.26.11-dev@sha256:b1d99d976b6b5b5d1ada32000b27fed6621b146176392c6a2b74599e14752984
-    base: cgr.dev/zapatatechnology.com/glibc-openssl:v16.2.0@sha256:3e81e10e1d5918b432a890bfd5007e28e53b745503bedb2318e1069d9f865072
+    dev: cgr.dev/zapatatechnology.com/go:1.26.11-dev@sha256:190ae46f3b86f09823acc96d57d1ffca36e5838b5cdac071c3363aa9e4d70b3d
+    base: cgr.dev/zapatatechnology.com/glibc-openssl:v16.2.0@sha256:6ad4e859387fa499661e535a9d9f593ac0715bbbef191a4f2f84616770f493c7
     go_package: ''
   fips:
     name: bigbang-mattermost-operator-fips
     tag: v1.25.9
-    dev: cgr.dev/zapatatechnology.com/go-fips:1.26.11.1-dev@sha256:cffb53696992ba423785a0f070815ff261561723d1b51748a9503c51c6dd4c24
-    base: cgr.dev/zapatatechnology.com/glibc-openssl-fips:v16.2.0@sha256:e82483ffb13ba17ead09e7d694b469688dd4d791ef3f495a2e3ddf995a924542
+    dev: cgr.dev/zapatatechnology.com/go-fips:1.26.11.1-dev@sha256:a884ad1a3b29bfcb6ace67c0fd680a975c2c826649c1443f18b792599bd69850
+    base: cgr.dev/zapatatechnology.com/glibc-openssl-fips:v16.2.0@sha256:62a4506bac28b4c8de191daa4e31bc27997632ddaee885bf69d5086c45bda7e9
     go_package: ''
     fips: toolchain
 operator:

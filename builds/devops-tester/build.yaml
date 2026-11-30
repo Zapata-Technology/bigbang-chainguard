@@ -16,15 +16,15 @@ image:
   standard:
     name: bigbang-devops-tester
     tag: 1.4-kubectl1.37.3
-    dev: cgr.dev/zapatatechnology.com/kubectl:1.37.3-dev@sha256:ec8503f502178bae056e6408cb0a98caace6d19a76e907ff9ab4eda8d562287a
+    dev: cgr.dev/zapatatechnology.com/kubectl:1.37.3-dev@sha256:a53a99e26dcb3b1103d7b1f5b67bf0af38262fd2a37afcaed5e70008f8666249
     velero: cgr.dev/zapatatechnology.com/velero:1.18.4@sha256:11814cce525b42599aea348aadbec69861beb405da0a537d649a538b1b18458e
-    kyverno: cgr.dev/zapatatechnology.com/kyverno-cli:1.19.2@sha256:b03d0cc0e9736ff466f4c1b8bfffd5c5ca8da33c336afe4395989c9b3777e252
+    kyverno: cgr.dev/zapatatechnology.com/kyverno-cli:1.19.2@sha256:81d38394ccdbf3e25c63550ee38013b73e169f5c0c23aa907bb0684f359c1a6c
   fips:
     name: bigbang-devops-tester-fips
     tag: 1.4-kubectl1.37.3
-    dev: cgr.dev/zapatatechnology.com/kubectl-fips:1.37.3-dev@sha256:a3904234de7570eea3200636a756c2cddffcc2240c8c167277de2ab5537c2ba6
+    dev: cgr.dev/zapatatechnology.com/kubectl-fips:1.37.3-dev@sha256:cbf0ac06989dd08654eefc6bce050998e5cd9e9d1989f837594d86ed135bae61
     velero: cgr.dev/zapatatechnology.com/velero-fips:1.18.4@sha256:af0f6aa7e51e0f1680f710515a26db6eda29e8f3284ed7a9de9d8d0b05d164d8
-    kyverno: cgr.dev/zapatatechnology.com/kyverno-cli-fips:1.19.2@sha256:f912e1307b6c4d386b9997d746c62d91b94c9b721aa6601a9afeb718e739959e
+    kyverno: cgr.dev/zapatatechnology.com/kyverno-cli-fips:1.19.2@sha256:fa6d5838916297b1529009677259f727064f1b2fc31479c1de000db8b30f6ac6
 chainsaw:
   version: 0.2.15
   source: https://codeload.github.com/kyverno/chainsaw/tar.gz/refs/tags/v0.2.15

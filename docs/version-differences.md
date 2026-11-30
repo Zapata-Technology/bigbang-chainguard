@@ -17,8 +17,8 @@ Counts are per Iron Bank image and tag: an image Big Bang pins at two tags count
 | older major | 1 |
 | newer minor | 8 |
 | older patch | 1 |
-| newer patch | 27 |
-| same | 79 |
+| newer patch | 28 |
+| same | 78 |
 | numbered differently | 9 |
 | stays on Iron Bank | 18 |
 | **total** | **144** |
@@ -39,7 +39,7 @@ Counts are per Iron Bank image and tag: an image Big Bang pins at two tags count
 | `ironbank/opensource/grafana/alloy:v1.21.3` | `grafana-alloy:v1.22.0` | `grafana-alloy-fips:v1.22.0` | Chainguard | newer minor | alloy |
 | `ironbank/elastic/kibana/kibana:9.5.7` | `kibana:9.5.6` | `kibana-fips:9.5.6` | Chainguard | older patch | ek |
 
-## Newer patch, same line (27)
+## Newer patch, same line (28)
 
 | Iron Bank image | Standard | FIPS | Source | Compared | Packages |
 |---|---|---|---|---|---|
@@ -65,13 +65,14 @@ Counts are per Iron Bank image and tag: an image Big Bang pins at two tags count
 | `ironbank/opensource/grafana/grafana-image-renderer:v5.12.11` | `grafana-image-renderer:5.12.12` | `grafana-image-renderer:5.12.12` | Chainguard | newer patch | grafana |
 | `ironbank/opensource/grafana/loki:3.7.10` | `loki:3.7.11` | `loki-fips:3.7.11` | Chainguard | newer patch | logging-loki |
 | `ironbank/opensource/haproxy/haproxy-latest:3.3.10` | `haproxy:3.3.19` | `haproxy:3.3.19` | Chainguard | newer patch | argocd |
+| `ironbank/opensource/memcached/memcached:1.6.45` | `memcached:1.6.46` | `memcached-fips:1.6.46` | Chainguard | newer patch | logging-loki, mimir |
 | `ironbank/opensource/neuvector/registry-adapter:v0.2.13` | `neuvector-registry-adapter:0.2.14` | `neuvector-registry-adapter-fips:0.2.14` | Chainguard | newer patch | neuvector |
 | `ironbank/opensource/nginx/nginx:1.31.9` | `nginx:1.31.10` | `nginx-fips:1.31.10` | Chainguard | newer patch | gitlab, harbor, logging-loki, mimir |
 | `ironbank/opensource/prometheus-operator/prometheus-config-reloader:v0.95.1` | `prometheus-config-reloader:0.95.2` | `prometheus-config-reloader-fips:0.95.2` | Chainguard | newer patch | alloy |
 | `ironbank/opensource/prometheus/alertmanager:v0.35.0` | `prometheus-alertmanager:0.35.1` | `prometheus-alertmanager-fips:0.35.1` | Chainguard | newer patch | monitoring |
 | `ironbank/opensource/redis/redis8-slim:8.8.0` | `redis:8.8.4` | `redis-fips:8.8.4` | Chainguard | newer patch | argocd |
 
-## Same version (79)
+## Same version (78)
 
 | Iron Bank image | Standard | FIPS | Source | Compared | Packages |
 |---|---|---|---|---|---|
@@ -135,7 +136,6 @@ Counts are per Iron Bank image and tag: an image Big Bang pins at two tags count
 | `ironbank/opensource/kyverno:v1.20.0` | `kyverno:1.20.0` | `kyverno-fips:1.20.0` | Chainguard | same | kyverno |
 | `ironbank/opensource/mattermost/mattermost-operator:v1.25.9` | `ghcr.io/zapata-technology/bigbang-mattermost-operator:v1.25.9` | `ghcr.io/zapata-technology/bigbang-mattermost-operator-fips:v1.25.9` | built here | same | mattermost-operator |
 | `ironbank/opensource/mattermost/mattermost:12.1.0` | `mattermost:12.1.0` | `mattermost-fips:12.1.0` | Chainguard | same | mattermost |
-| `ironbank/opensource/memcached/memcached:1.6.45` | `memcached:1.6.45` | `memcached-fips:1.6.45` | Chainguard | same | logging-loki, mimir |
 | `ironbank/opensource/minio/operator-sidecar:v7.1.0` | `ghcr.io/zapata-technology/bigbang-minio-operator-sidecar:v7.1.0` | `ghcr.io/zapata-technology/bigbang-minio-operator-sidecar-fips:v7.1.0` | built here | same | minio-operator |
 | `ironbank/opensource/minio/operator:v7.1.1` | `ghcr.io/zapata-technology/bigbang-minio-operator:v7.1.1` | `ghcr.io/zapata-technology/bigbang-minio-operator-fips:v7.1.1` | built here | same | minio-operator |
 | `ironbank/opensource/mysql/mysql8:8.4.13` | `mysql:8.4.13` | `mysql-fips:8.4.13` | Chainguard | same | fortify |

@@ -146,7 +146,7 @@ Generated for `cgr.dev/zapatatechnology.com`: for another org, regenerate it wit
 | logging-loki | ironbank/opensource/grafana/loki:3.7.10 | loki:3.7.11 | loki-fips:3.7.11 | loki: Iron Bank 3.7.10 -> newest 3.7 patch; loki-fips: Iron Bank 3.7.10 -> newest 3.7 patch |
 | logging-loki | ironbank/opensource/grafana/rollout-operator:v0.42.1 | grafana-rollout-operator:0.42.1 | grafana-rollout-operator-fips:0.42.1 |  |
 | logging-loki | ironbank/opensource/kubernetes/kubectl:v1.37 | kubectl:1.37-dev | kubectl-fips:1.37-dev |  |
-| logging-loki | ironbank/opensource/memcached/memcached:1.6.45 | memcached:1.6.45 | memcached-fips:1.6.45 |  |
+| logging-loki | ironbank/opensource/memcached/memcached:1.6.45 | memcached:1.6.46 | memcached-fips:1.6.46 | memcached: Iron Bank 1.6.45 -> newest 1.6 patch; memcached-fips: Iron Bank 1.6.45 -> newest 1.6 patch |
 | logging-loki | ironbank/opensource/nginx/nginx:1.31.9 | nginx:1.31.10 | nginx-fips:1.31.10 | nginx: Iron Bank 1.31.9 -> newest 1.31 patch; nginx-fips: Iron Bank 1.31.9 -> newest 1.31 patch |
 | logging-loki | ironbank/opensource/prometheus/memcached-exporter:v0.18.0 | memcached-exporter:0.18.0 | memcached-exporter-fips:0.18.0 |  |
 | mattermost | ironbank/opensource/kubernetes/kubectl:v1.37 | kubectl:1.37-dev | kubectl-fips:1.37-dev |  |
@@ -158,7 +158,7 @@ Generated for `cgr.dev/zapatatechnology.com`: for another org, regenerate it wit
 | mimir | ironbank/opensource/apache/kafka-native:4.3.2 | kafka-native:4.4.0 | kafka-native:4.4.0 | kafka-native: Iron Bank 4.3.2 -> newest 4.x release (follow: major); no FIPS variant; FIPS overlay keeps the standard image |
 | mimir | ironbank/opensource/grafana/mimir:3.2.6 | grafana-mimir:3.2.6 | grafana-mimir-fips:3.2.6 |  |
 | mimir | ironbank/opensource/grafana/rollout-operator:v0.42.1 | grafana-rollout-operator:0.42.1 | grafana-rollout-operator-fips:0.42.1 |  |
-| mimir | ironbank/opensource/memcached/memcached:1.6.45 | memcached:1.6.45 | memcached-fips:1.6.45 |  |
+| mimir | ironbank/opensource/memcached/memcached:1.6.45 | memcached:1.6.46 | memcached-fips:1.6.46 | memcached: Iron Bank 1.6.45 -> newest 1.6 patch; memcached-fips: Iron Bank 1.6.45 -> newest 1.6 patch |
 | mimir | ironbank/opensource/nginx/nginx:1.31.9 | nginx:1.31.10 | nginx-fips:1.31.10 | nginx: Iron Bank 1.31.9 -> newest 1.31 patch; nginx-fips: Iron Bank 1.31.9 -> newest 1.31 patch |
 | mimir | ironbank/opensource/prometheus/memcached-exporter:v0.18.0 | memcached-exporter:0.18.0 | memcached-exporter-fips:0.18.0 |  |
 | minio | ironbank/big-bang/base:2.1.0 | ghcr.io/zapata-technology/bigbang-base:2.1.0-kubectl1.36.7 | ghcr.io/zapata-technology/bigbang-base-fips:2.1.0-kubectl1.36.7 | built FROM the org's images by scripts/bb-build.py base |
