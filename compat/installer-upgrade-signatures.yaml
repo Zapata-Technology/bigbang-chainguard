@@ -4,7 +4,8 @@
 # enforce), then this tree's `upgrade --to` the newest release. Releases before Big Bang
 # 4.2.0 wrote a Kyverno ClusterPolicy, which Kyverno 1.20 marks not Ready and no longer
 # enforces; the newer installer must delete it and write the ImageValidatingPolicy, Ready
-# and refusing an unsigned image. installer-upgrade-to runs the same upgrade with Kyverno
+# and refusing an unsigned image (before_upgrade writes that ClusterPolicy when the
+# starting release is too new to have written it). installer-upgrade-to runs the same upgrade with Kyverno
 # off; installer-signatures checks only a fresh install. bb-fleet.py then reads the
 # upgraded cluster as a site would.
 images: {}
@@ -15,13 +16,39 @@ test:
   namespaces: [kyverno]
   expect: [kyverno]
   before_upgrade:
-    # The starting release wrote a signature policy, of either kind (a starting release on
-    # Big Bang 4.2.0 or later already writes the ImageValidatingPolicy).
+    # The starting release wrote a signature policy, of either kind.
     - |
       for r in clusterpolicies.kyverno.io imagevalidatingpolicies.policies.kyverno.io; do
         if kubectl get "$r" bb-install-chainguard-signatures -o name 2>/dev/null; then exit 0; fi
       done
       echo "release $COMPAT_FROM_RELEASE wrote no signature policy"; exit 1
+    # Releases since #373 (4.1.1-cg.102 among them) already write the ImageValidatingPolicy,
+    # so stand in for a site installed earlier: the ClusterPolicy of that name, which the
+    # upgrade must delete. Audit, on a namespace nothing runs in: it refuses nothing.
+    - |
+      kubectl get clusterpolicies.kyverno.io bb-install-chainguard-signatures -o name 2>/dev/null && exit 0
+      kubectl apply -f - <<'EOF'
+      apiVersion: kyverno.io/v1
+      kind: ClusterPolicy
+      metadata:
+        name: bb-install-chainguard-signatures
+      spec:
+        validationFailureAction: Audit
+        background: false
+        rules:
+          - name: pre-4-2-0-stand-in
+            match:
+              any:
+                - resources:
+                    kinds: [Pod]
+                    namespaces: [bb-compat-none]
+            validate:
+              message: stand-in for the ClusterPolicy installers before Big Bang 4.2.0 wrote
+              pattern:
+                metadata:
+                  name: "?*"
+      EOF
+      kubectl get clusterpolicies.kyverno.io bb-install-chainguard-signatures -o name
   check:
     - kubectl wait imagevalidatingpolicies.policies.kyverno.io/bb-install-chainguard-signatures --for=jsonpath='{.status.conditionStatus.ready}'=true --timeout=300s
     # The old ClusterPolicy is gone (or Kyverno no longer serves the type at all).

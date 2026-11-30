@@ -191,7 +191,7 @@ refreshes them.
     Velero backup, a GitLab readiness check, and so on.
   - **Release-to-release upgrade tests** on every new Big Bang, weekly, and on changes to the
     packages they cover, including one from two Big Bang minors back.
-  - **About 800 unit tests**.
+  - **Over 1,000 unit tests**.
 - **Problems found and fixed before you hit them.** The runtime tests found **53 problems**
   that rendering alone would miss. The list is
   [docs/testing.md](docs/testing.md#what-the-runtime-tests-found). Most fixes are in
