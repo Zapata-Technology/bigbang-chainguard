@@ -24,7 +24,7 @@ image:
   fips:
     name: bigbang-base-fips
     tag: 2.1.0-kubectl1.36.7
-    dev: cgr.dev/zapatatechnology.com/kubectl-fips:1.36.7-dev@sha256:9b5e324d0b324c987d94c8f8acf94217dc8d8ab9e0cf1f975c2f92ca5ef7687e
+    dev: cgr.dev/zapatatechnology.com/kubectl-fips:1.36.7-dev@sha256:38e91a224cffa6cf1d1f947d096b4f234647944b8033ae38643f93661a47b2cd
 packages:
 - bash
 - ca-certificates

@@ -11,7 +11,7 @@ image:
   fips:
     name: bigbang-vault-fips
     tag: v2.2.2
-    dev: cgr.dev/zapatatechnology.com/vault-fips:v2.2.2-dev@sha256:8c503b47123e3fdd9e263c563e18a6085b2d8f0592f549f0b165c7cc82ef7cc3
+    dev: cgr.dev/zapatatechnology.com/vault-fips:v2.2.2-dev@sha256:92c49afa6d681769808a47fb1944d937ca782c43ef2b46b230f56745c83aada5
 packages:
 - curl
 notes:

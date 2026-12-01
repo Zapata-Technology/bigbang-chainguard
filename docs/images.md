@@ -45,7 +45,7 @@ Generated for `cgr.dev/zapatatechnology.com`: for another org, regenerate it wit
 | eck-operator | ironbank/elastic/eck-operator/eck-operator:3.5.0 | eck-operator:3.5.0 | eck-operator-fips:3.5.0 |  |
 | ek | ironbank/big-bang/base:2.1.0 | ghcr.io/zapata-technology/bigbang-base:2.1.0-kubectl1.36.7 | ghcr.io/zapata-technology/bigbang-base-fips:2.1.0-kubectl1.36.7 | built FROM the org's images by scripts/bb-build.py base |
 | ek | ironbank/elastic/elasticsearch/elasticsearch:9.5.7 | elasticsearch:9.5.7 | elasticsearch-fips:9.5.7 |  |
-| ek | ironbank/elastic/kibana/kibana:9.5.7 | kibana:9.5.6 | kibana-fips:9.5.6 | kibana: org's newest 9.5 patch 9.5.6 is older than Iron Bank 9.5.7; kibana-fips: org's newest 9.5 patch 9.5.6 is older than Iron Bank 9.5.7 |
+| ek | ironbank/elastic/kibana/kibana:9.5.7 | kibana:9.5.7 | kibana-fips:9.5.7 |  |
 | ek | ironbank/opensource/elasticsearch-exporter:v1.11.0 | prometheus-elasticsearch-exporter:1.11.0 | prometheus-elasticsearch-exporter-fips:1.11.0 |  |
 | ek | ironbank/opensource/kubernetes/kubectl:v1.37 | kubectl:1.37-dev | kubectl-fips:1.37-dev |  |
 | external-secrets | ironbank/big-bang/base:2.1.0 | ghcr.io/zapata-technology/bigbang-base:2.1.0-kubectl1.36.7 | ghcr.io/zapata-technology/bigbang-base-fips:2.1.0-kubectl1.36.7 | built FROM the org's images by scripts/bb-build.py base |
@@ -156,7 +156,7 @@ Generated for `cgr.dev/zapatatechnology.com`: for another org, regenerate it wit
 | metrics-server | ironbank/opensource/kubernetes-sigs/metrics-server:v0.9.1 | metrics-server:0.9.1 | metrics-server-fips:0.9.1 |  |
 | mimir | ironbank/big-bang/base:2.1.0 | ghcr.io/zapata-technology/bigbang-base:2.1.0-kubectl1.36.7 | ghcr.io/zapata-technology/bigbang-base-fips:2.1.0-kubectl1.36.7 | built FROM the org's images by scripts/bb-build.py base |
 | mimir | ironbank/opensource/apache/kafka-native:4.3.2 | kafka-native:4.4.0 | kafka-native:4.4.0 | kafka-native: Iron Bank 4.3.2 -> newest 4.x release (follow: major); no FIPS variant; FIPS overlay keeps the standard image |
-| mimir | ironbank/opensource/grafana/mimir:3.2.6 | grafana-mimir:3.2.6 | grafana-mimir-fips:3.2.6 |  |
+| mimir | ironbank/opensource/grafana/mimir:3.2.6 | grafana-mimir:3.2.7 | grafana-mimir-fips:3.2.7 | grafana-mimir: Iron Bank 3.2.6 -> newest 3.2 patch; grafana-mimir-fips: Iron Bank 3.2.6 -> newest 3.2 patch |
 | mimir | ironbank/opensource/grafana/rollout-operator:v0.42.1 | grafana-rollout-operator:0.42.1 | grafana-rollout-operator-fips:0.42.1 |  |
 | mimir | ironbank/opensource/memcached/memcached:1.6.45 | memcached:1.6.46 | memcached-fips:1.6.46 | memcached: Iron Bank 1.6.45 -> newest 1.6 patch; memcached-fips: Iron Bank 1.6.45 -> newest 1.6 patch |
 | mimir | ironbank/opensource/nginx/nginx:1.31.9 | nginx:1.31.10 | nginx-fips:1.31.10 | nginx: Iron Bank 1.31.9 -> newest 1.31 patch; nginx-fips: Iron Bank 1.31.9 -> newest 1.31 patch |
@@ -189,7 +189,7 @@ Generated for `cgr.dev/zapatatechnology.com`: for another org, regenerate it wit
 | neuvector | ironbank/neuvector/neuvector/enforcer:5.6.4 | neuvector-enforcer:v5.7.0 | neuvector-enforcer-fips:v5.7.0 | set by mapping overrides |
 | neuvector | ironbank/neuvector/neuvector/manager:5.6.4 | neuvector-manager:v5.7.0 | neuvector-manager:v5.7.0 | set by mapping overrides |
 | neuvector | ironbank/neuvector/neuvector/prometheus-exporter:1-1.0.16 | neuvector-prometheus-exporter:1.1.0.0 | neuvector-prometheus-exporter-fips:1.1.0.0 | neuvector-prometheus-exporter: MINOR AHEAD: org has no 1.x; using 1.1.0.0 (Iron Bank 1-1.0.16); neuvector-prometheus-exporter-fips: MINOR AHEAD: org has no 1.x; using 1.1.0.0 (Iron Bank 1-1.0.16) |
-| neuvector | ironbank/neuvector/neuvector/scanner:6 | neuvector-scanner:v4.335 | neuvector-scanner-fips:v4.335 | set by mapping overrides |
+| neuvector | ironbank/neuvector/neuvector/scanner:6 | neuvector-scanner:v4.338 | neuvector-scanner-fips:v4.338 | set by mapping overrides |
 | neuvector | ironbank/opensource/neuvector/registry-adapter:v0.2.13 | neuvector-registry-adapter:0.2.14 | neuvector-registry-adapter-fips:0.2.14 | neuvector-registry-adapter: Iron Bank v0.2.13 -> newest 0.2 patch; neuvector-registry-adapter-fips: Iron Bank v0.2.13 -> newest 0.2 patch |
 | neuvector | override @repo:neuvector-manager | neuvector-manager | neuvector-manager | no neuvector-manager-fips tags in the org; FIPS overlay keeps the standard image |
 | passthrough-ingressgateway | ironbank/opensource/kubernetes/kubectl:v1.37 | kubectl:1.37-dev | kubectl-fips:1.37-dev |  |
@@ -243,7 +243,7 @@ image and tag, so an image pinned at two tags (Cypress) is two rows there and on
 - `ironbank/twistlock/console/console`: Prisma Cloud (Twistlock) is proprietary; vendor image only
 - `ironbank/twistlock/defender/defender`: Prisma Cloud (Twistlock) is proprietary; vendor image only
 
-## Version differences (8)
+## Version differences (7)
 
 Big Bang tests each package with the Iron Bank version it pins. These images run a
 different version because the org has nothing on that MAJOR.MINOR line (the org syncs
@@ -254,7 +254,6 @@ Chainguard's current release lines). Test these packages before production, or r
 - fortify: `ironbank/afdco/prometheus/mysqld_exporter:0.18.0` -> `prometheus-mysqld-exporter-iamguarded:0.21.0` (newer minor)
 - neuvector: `ironbank/neuvector/neuvector/prometheus-exporter:1-1.0.16` -> `neuvector-prometheus-exporter:1.1.0.0` (newer minor)
 - renovate: `ironbank/container-hardening-tools/renovate/renovate:44.226.2` -> `renovate:44.263.5` (newer minor)
-- ek: `ironbank/elastic/kibana/kibana:9.5.7` -> `kibana:9.5.6` (older patch)
 - gitlab: `gitlab/gitlab-org/build/cng/gitlab-mailroom:v19.6.1-ubi` -> `gitlab-mailroom:v1.2.1` (newest release; Iron Bank's tag has no version line)
 - gitlab: `gitlab/gitlab-org/build/cng/kubectl:v19.6.1-ubi` -> `gitlab-kubectl:v1.37.3` (newest release; Iron Bank's tag has no version line)
 - vault: `ironbank/hashicorp/vault:1.21.4` -> `ghcr.io/zapata-technology/bigbang-vault:v2.2.2` (built by this repo on a different version line)
@@ -263,5 +262,5 @@ Chainguard's current release lines). Test these packages before production, or r
 
 OBJECT_STORAGE=seaweedfs: Big Bang's MinIO is off, and packages use the S3 endpoint http://seaweedfs-s3.seaweedfs.svc.cluster.local:8333 (overlays/values-object-storage.yaml).
 
-- `seaweedfs/`: `cgr.dev/zapatatechnology.com/seaweedfs:v4.55`
-- `seaweedfs-fips/`: `cgr.dev/zapatatechnology.com/seaweedfs-fips:v4.55`
+- `seaweedfs/`: `cgr.dev/zapatatechnology.com/seaweedfs:v4.56`
+- `seaweedfs-fips/`: `cgr.dev/zapatatechnology.com/seaweedfs-fips:v4.56`

@@ -22,7 +22,7 @@ image:
   fips:
     name: bigbang-devops-tester-fips
     tag: 1.4-kubectl1.37.3
-    dev: cgr.dev/zapatatechnology.com/kubectl-fips:1.37.3-dev@sha256:cbf0ac06989dd08654eefc6bce050998e5cd9e9d1989f837594d86ed135bae61
+    dev: cgr.dev/zapatatechnology.com/kubectl-fips:1.37.3-dev@sha256:35752b081ab0ff71ed2b64a062d9110c8fdb772fa6dc2f054a0b39c313875c4f
     velero: cgr.dev/zapatatechnology.com/velero-fips:1.18.4@sha256:af0f6aa7e51e0f1680f710515a26db6eda29e8f3284ed7a9de9d8d0b05d164d8
     kyverno: cgr.dev/zapatatechnology.com/kyverno-cli-fips:1.19.2@sha256:fa6d5838916297b1529009677259f727064f1b2fc31479c1de000db8b30f6ac6
 chainsaw:
