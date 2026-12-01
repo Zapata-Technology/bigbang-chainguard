@@ -4,19 +4,19 @@
 # kubectl apply --server-side -k flux-fips/   (needs the private-registry pull secret in flux-system)
 apiVersion: kustomize.config.k8s.io/v1beta1
 images:
-- digest: sha256:69f1b326e50d2c2dacd6de7dffbeb6dc802035516213b5120dc022026fe0f94b
+- digest: sha256:59973b68ba876544af1387693186ff1e6af0f51aeb9f5ad292c3612b3f03b496
   name: registry1.dso.mil/ironbank/fluxcd/helm-controller
   newName: cgr.dev/zapatatechnology.com/flux-helm-controller-fips
   newTag: 1.7.2
-- digest: sha256:cddc427ac7886b61acb77bdabb3d8a29b7a4de49d2963dd21fbd9583072652ab
+- digest: sha256:6d8df652ad2731f97a99933fb014a859ae6770dfd37e50d7b540d82b84efda03
   name: registry1.dso.mil/ironbank/fluxcd/kustomize-controller
   newName: cgr.dev/zapatatechnology.com/flux-kustomize-controller-fips
   newTag: 1.10.2
-- digest: sha256:b1b04c000eaff7156f5102dad7cff19c45fdd0441a17cf9caf5418c9037e92f0
+- digest: sha256:3c56421b5f231fe06211e1f537232604b16c4d0e411b660f59f300de0292dec7
   name: registry1.dso.mil/ironbank/fluxcd/notification-controller
   newName: cgr.dev/zapatatechnology.com/flux-notification-controller-fips
   newTag: 1.10.1
-- digest: sha256:c3a5d58f1ee9f412b46d4da319bb6db1e07d79747f272bd53d603160b329c208
+- digest: sha256:976d7d697b2ec2661300ca26ff1528e05335a32d08734986e9b25ee95352613e
   name: registry1.dso.mil/ironbank/fluxcd/source-controller
   newName: cgr.dev/zapatatechnology.com/flux-source-controller-fips
   newTag: 1.10.2

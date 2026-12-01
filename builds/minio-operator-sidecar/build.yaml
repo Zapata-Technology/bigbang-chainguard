@@ -19,7 +19,7 @@ image:
   fips:
     name: bigbang-minio-operator-sidecar-fips
     tag: v7.1.0
-    dev: cgr.dev/zapatatechnology.com/go-fips:1.27.4-dev@sha256:955313a77c87346463e46fa45e343693ef31198f6c133d7cbabf485bf018afd3
+    dev: cgr.dev/zapatatechnology.com/go-fips:1.27.4-dev@sha256:89fee8fd64ccc2b549109344e94c20c381a77f41d7112c585084365ade29616b
     base: cgr.dev/zapatatechnology.com/glibc-openssl-fips:v16.2.0@sha256:62a4506bac28b4c8de191daa4e31bc27997632ddaee885bf69d5086c45bda7e9
     go_package: ''
     fips: toolchain
