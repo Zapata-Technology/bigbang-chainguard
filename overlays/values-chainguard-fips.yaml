@@ -1257,7 +1257,7 @@ packages:
           name: cgr.dev/zapatatechnology.com/prometheus-blackbox-exporter-fips
         - digest: sha256:f6d0314291d6013a33007c3b81ca9e5881b98729991d807024f612ce52cfca19
           name: cgr.dev/zapatatechnology.com/prometheus-config-reloader-fips
-        - digest: sha256:1b6287c9a1c5cbc9755d4662791980a10e5cae743d086377b07d429d5dd808ac
+        - digest: sha256:db6950dc8ddd2e838ec1dd2856e73ffcccae1e21c2d2cd88d2050eeabf315753
           name: cgr.dev/zapatatechnology.com/prometheus-fips
         - digest: sha256:6464c12806c6e0605110ffb1a469f60067a481e03559cad799532f527252f89c
           name: cgr.dev/zapatatechnology.com/prometheus-node-exporter-fips
@@ -1350,7 +1350,7 @@ packages:
             image:
               registry: cgr.dev/zapatatechnology.com
               repository: prometheus-fips
-              sha: 1b6287c9a1c5cbc9755d4662791980a10e5cae743d086377b07d429d5dd808ac
+              sha: db6950dc8ddd2e838ec1dd2856e73ffcccae1e21c2d2cd88d2050eeabf315753
               tag: 3.16.0
         prometheus-node-exporter:
           image:
