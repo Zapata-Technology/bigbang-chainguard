@@ -5,9 +5,9 @@
 ironbank:
   image: ironbank/big-bang/grafana/grafana-plugins:13.3.1
   source: https://repo1.dso.mil/dsop/big-bang/grafana/grafana-plugins
-  commit: 28b0137425c8c862ae3833c03c3c9ff7048679b1
+  commit: d316fdb8687563d02e4982b42e6eafb38f5eb82a
   manifest_tags:
-  - 13.3.1
+  - 13.3.2
   - latest
 image:
   standard:
