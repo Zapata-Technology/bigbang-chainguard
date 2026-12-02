@@ -3,7 +3,7 @@
 
   python3 compat/support/upgrade-data.py keycloak seed     # upgrade_from.check: on the release
   python3 compat/support/upgrade-data.py keycloak verify   # check: after the upgrade
-  python3 compat/support/upgrade-data.py mattermost seed|verify
+  python3 compat/support/upgrade-data.py mattermost|loki|tempo seed|verify
   python3 compat/support/upgrade-data.py <app> verify --migrated   # and fail unless the
                                        # application's version changed (a schema migration ran)
 
@@ -24,16 +24,25 @@ after a restart, from what the database kept on disk.
               through the REST API (port-forward). Verify: the user logs in, the team and
               post are there, the post still has its file, and the file's bytes come back
               from object storage (SeaweedFS); the server reports its database OK.
+  loki:       a log line with a unique text, pushed through Loki's push API (Big Bang's
+              default monolithic Loki, which keeps its chunks and WAL on a
+              PersistentVolume). Verify: a query over the time it was written finds it.
+  tempo:      a span with a unique trace id, sent to Tempo's OTLP HTTP receiver, kept
+              until Tempo wrote a new block to its bucket (SeaweedFS). Verify: Tempo's API
+              returns the trace. Big Bang's default Tempo keeps traces on an emptyDir, so
+              only a Tempo on object storage keeps them across a restart.
 
 Test-only credentials for a throwaway kind cluster (14+ characters for FIPS).
 """
 import json
 import os
+import re
 import socket
 import subprocess
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import uuid
 
@@ -49,7 +58,10 @@ APPS = {
     # PostgreSQL here is the test's own (compat/support/app-deps.py, emptyDir): Big Bang
     # doesn't deploy or upgrade it, so it isn't restarted.
     "mattermost": ("mattermost", [("app=mattermost", "Mattermost", True)]),
+    "loki": ("logging", [("app.kubernetes.io/name=loki,app.kubernetes.io/component=single-binary", "Loki", True)]),
+    "tempo": ("tempo", [("app.kubernetes.io/name=tempo", "Tempo", True)]),
 }
+LOKI_JOB, SPAN = "compat-upgrade", "compat-upgrade-span"
 
 
 def run(*cmd, stdin=None, check=True):
@@ -225,6 +237,121 @@ def check_keycloak(realm, users, roles, realm_id):
     return problems
 
 
+# --- HTTP through a port-forward -------------------------------------------------------
+
+class Forward:
+    """`kubectl port-forward <target> <free local port>:<port>` for a `with` block; get()
+    and post() call http://127.0.0.1:<that port><path> and return (status, bytes)."""
+
+    def __init__(self, ns, target, port):
+        self.ns, self.target, self.port, self.pf = ns, target, port, None
+
+    def __enter__(self):
+        with socket.socket() as s:
+            s.bind(("127.0.0.1", 0))
+            self.local = s.getsockname()[1]
+        self.pf = subprocess.Popen(["kubectl", "-n", self.ns, "port-forward", self.target,
+                                    f"{self.local}:{self.port}"],
+                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        return self
+
+    def __exit__(self, *exc):
+        self.pf.terminate()
+
+    def call(self, method, path, body=None):
+        req = urllib.request.Request(f"http://127.0.0.1:{self.local}{path}", data=body, method=method)
+        if body is not None:
+            req.add_header("Content-Type", "application/json")
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.status, r.read()
+        except urllib.error.HTTPError as e:
+            return e.code, e.read()
+
+    def get(self, path):
+        return self.call("GET", path)
+
+    def post(self, path, body):
+        return self.call("POST", path, json.dumps(body).encode())
+
+
+# --- Loki: push API and query_range ----------------------------------------------------
+
+def loki_push(line, ns_time):
+    return {"streams": [{"stream": {"job": LOKI_JOB}, "values": [[str(ns_time), line]]}]}
+
+
+def loki_found(reply, line):
+    """Whether a query_range answer carries `line`."""
+    try:
+        result = json.loads(reply)["data"]["result"]
+    except (ValueError, KeyError, TypeError):
+        return False
+    return any(v[1] == line for stream in result for v in stream.get("values", []))
+
+
+def loki(mode, state):
+    with Forward(APPS["loki"][0], "svc/logging-loki", 3100) as api:
+        wait("Loki ready", lambda: api.get("/ready")[0] == 200, 600)
+        if mode == "seed":
+            t = time.time_ns()
+            line = f"written before the upgrade {uuid.uuid4().hex}"
+            # Loki can refuse a push for a moment after it reports ready (its ring is
+            # still joining); a repeated push of the same line is harmless.
+            wait("Loki to take the line", lambda: api.post("/loki/api/v1/push", loki_push(line, t))[0] < 300, 300)
+            state.update(line=line, time=t)
+        query = urllib.parse.urlencode({"query": f'{{job="{LOKI_JOB}"}}', "limit": 100,
+                                        "start": state["time"] - 600 * 10**9, "end": time.time_ns() + 60 * 10**9})
+        wait(f"Loki to return the line {state['line']!r}",
+             lambda: loki_found(api.get(f"/loki/api/v1/query_range?{query}")[1], state["line"]), 300, every=10)
+    print(f"Loki returns the line written before the upgrade: {state['line']}")
+
+
+# --- Tempo: OTLP HTTP in, the trace API out, its block in the bucket -------------------
+
+def tempo_span(trace_id, span_id, start_ns):
+    return {"resourceSpans": [{
+        "resource": {"attributes": [{"key": "service.name", "value": {"stringValue": "compat-upgrade"}}]},
+        "scopeSpans": [{"spans": [{"traceId": trace_id, "spanId": span_id, "name": SPAN, "kind": 1,
+                                   "startTimeUnixNano": str(start_ns), "endTimeUnixNano": str(start_ns + 10**6)}]}]}]}
+
+
+BLOCK = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
+
+
+def tempo_blocks():
+    """The block ids (UUIDs) under the tempo bucket's single-tenant/, read with weed shell
+    (as compat/object-storage.yaml does)."""
+    def shell(cmd):
+        return run("kubectl", "-n", "seaweedfs", "exec", "-i", "deploy/seaweedfs", "--", "weed", "shell",
+                   "-master=localhost:9333", "-filer=localhost:8888", stdin=cmd, check=False).stdout
+    buckets = re.findall(r"[A-Za-z0-9.-]*-tempo\b", shell("fs.ls /buckets"))
+    return set(BLOCK.findall(shell(f"fs.ls /buckets/{buckets[0]}/single-tenant"))) if buckets else set()
+
+
+def tempo(mode, state):
+    ns, pod = APPS["tempo"][0], "pod/tempo-tempo-0"
+    if mode == "seed":
+        t = time.time_ns()
+        trace_id, span_id = f"{t:032x}", f"{t:016x}"[-16:]
+        before = tempo_blocks()
+        with Forward(ns, pod, 4318) as otlp:
+            wait("Tempo to take the span",
+                 lambda: otlp.post("/v1/traces", tempo_span(trace_id, span_id, t))[0] < 300, 300)
+        state["trace_id"] = trace_id
+        # The live-store cuts a block every max_block_duration (30 s in the test) and writes
+        # it to the bucket: only then is the trace on storage that outlives the pod.
+        state["blocks"] = sorted(wait("Tempo to write a new block to its bucket",
+                                      lambda: tempo_blocks() - before, 600, every=10))
+        print(f"Tempo wrote block(s) {' '.join(state['blocks'])} to its bucket")
+    with Forward(ns, pod, 3200) as api:
+        # After a restart the querier finds the block when it next polls the bucket's
+        # block list (blocklist_poll, 5 minutes by default).
+        wait(f"Tempo to return trace {state['trace_id']}",
+             lambda: SPAN.encode() in api.get(f"/api/traces/{state['trace_id']}")[1], 900, every=15)
+    print(f"Tempo returns trace {state['trace_id']} (span {SPAN})")
+
+
 # --- Mattermost: REST API through a port-forward ---------------------------------------
 
 class Mattermost:
@@ -332,7 +459,7 @@ def main():
             or (must_migrate and args[1] != "verify"):
         sys.exit(f"usage: upgrade-data.py {{{','.join(APPS)}}} {{seed,verify [--migrated]}}")
     app, mode = args
-    step = {"keycloak": keycloak, "mattermost": mattermost}[app]
+    step = {"keycloak": keycloak, "mattermost": mattermost, "loki": loki, "tempo": tempo}[app]
     if mode == "seed":
         state = {"pods": snapshot(app)}
         step("seed", state)

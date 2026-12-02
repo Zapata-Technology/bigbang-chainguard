@@ -124,3 +124,27 @@ def test_migrated_compares_digests_when_the_pin_has_no_tag():
     a = "cgr.dev/o/keycloak@sha256:" + "a" * 64
     b = "cgr.dev/o/keycloak@sha256:" + "b" * 64
     assert ud.tags([a]) == ud.tags([a]) != ud.tags([b])
+
+
+def test_loki_finds_only_the_line_it_wrote():
+    body = ud.loki_push("written before abc", 1700000000000000000)
+    assert body["streams"][0]["values"] == [["1700000000000000000", "written before abc"]]
+    reply = json.dumps({"data": {"result": [{"stream": {"job": ud.LOKI_JOB},
+                                             "values": [["1", "other"], ["2", "written before abc"]]}]}})
+    assert ud.loki_found(reply, "written before abc")
+    assert not ud.loki_found(reply, "written before xyz")
+    assert not ud.loki_found(b"not json", "written before abc")
+    assert not ud.loki_found(json.dumps({"status": "error"}), "written before abc")
+
+
+def test_tempo_span_and_its_block_ids():
+    body = ud.tempo_span("0" * 31 + "1", "0" * 15 + "2", 10)
+    span = body["resourceSpans"][0]["scopeSpans"][0]["spans"][0]
+    assert span["name"] == ud.SPAN and span["endTimeUnixNano"] == str(10 + 10**6)
+    listing = "single-tenant/\n  0d6c8f5e-2b1a-4c3d-9e8f-123456789abc/\n  index.json.gz\n"
+    assert ud.BLOCK.findall(listing) == ["0d6c8f5e-2b1a-4c3d-9e8f-123456789abc"]
+
+
+def test_every_app_has_a_step():
+    for app in ud.APPS:
+        assert hasattr(ud, app)

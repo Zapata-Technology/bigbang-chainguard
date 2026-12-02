@@ -1,0 +1,37 @@
+# Release to release with data: Tempo on object storage (SeaweedFS, as
+# compat/object-storage.yaml) installed from the newest release of the Big Bang version
+# before this tree's (`release: previous-bigbang`; its object-storage overlay too), a span
+# with a unique trace id sent to Tempo's OTLP HTTP receiver and kept until Tempo wrote its
+# block to the bucket, then upgraded to this tree's Flux and overlays. Passes when, after
+# the upgrade (and a restart of Tempo if the upgrade didn't replace it), Tempo's API
+# returns the trace: the new Tempo reads the blocks the old one wrote. Big Bang's default
+# Tempo keeps traces on an emptyDir, which no restart keeps, so this runs Tempo the way a
+# site that keeps traces does. Plus the release-upgrade checks.
+images: {}
+test:
+  enable: [tempo]
+  namespaces: [tempo]
+  setup:
+    - python3 compat/support/seaweedfs.py tempo
+    - sh compat/support/watch.sh tempo "kubectl -n tempo logs tempo-tempo-0 -c tempo --previous --tail=40 || kubectl -n tempo logs tempo-tempo-0 -c tempo --tail=40"
+  values:
+    # Tempo 3's live-store cuts a block every max_block_duration and writes it to object
+    # storage. 30 s keeps the seed short. Applied to both installs.
+    packages: {tempo: {values: {upstream: {tempo: {liveStore: {max_block_duration: 30s}}}}}}
+  values_files:
+    - $COMPAT_OUT/overlays/values-object-storage.yaml
+    - $COMPAT_OUT/site-object-storage.yaml
+  expect: [tempo]
+  forbid_log: "NoSuchBucket|AccessDenied|InvalidAccessKeyId|SignatureDoesNotMatch|seaweedfs.*(no such host|connection refused)"
+  upgrade_from:
+    release: previous-bigbang
+    check:
+      - python3 compat/support/upgrade-data.py tempo seed
+  check:
+    - python3 compat/support/upgrade-data.py tempo verify
+  debug:
+    - "cat $COMPAT_OUT/upgrade-tempo.json"
+    - "cat $COMPAT_OUT/watch-tempo.log"
+    - "echo s3.bucket.list | kubectl -n seaweedfs exec -i deploy/seaweedfs -- weed shell -master=localhost:9333"
+    - "kubectl -n tempo get pods -o custom-columns=POD:.metadata.name,IMAGES:.spec.containers[*].image,STARTED:.status.startTime"
+    - "kubectl -n tempo get events --sort-by=.lastTimestamp | tail -20"

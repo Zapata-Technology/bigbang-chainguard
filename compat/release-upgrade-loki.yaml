@@ -1,0 +1,27 @@
+# Release to release with data: Big Bang's default Loki (monolithic, its chunks and WAL on
+# a PersistentVolume) installed from the newest release of the Big Bang version before
+# this tree's (`release: previous-bigbang`, as compat/release-upgrade-mattermost.yaml, so
+# Loki's own version can change), a log line with a unique text pushed through Loki's
+# push API, then upgraded to this tree's Flux and overlays. Passes when, after the upgrade
+# (and a restart of Loki if the upgrade didn't replace it), a query over the time it was
+# written finds the same line: the logs a site kept before an upgrade are still there.
+# Plus the release-upgrade checks (no pod left on a digest the release pinned and this
+# tree replaced).
+images: {}
+test:
+  enable: [loki]
+  namespaces: [logging]
+  expect: [loki]
+  upgrade_from:
+    release: previous-bigbang
+    check:
+      - python3 compat/support/upgrade-data.py loki seed
+  check:
+    - python3 compat/support/upgrade-data.py loki verify
+  setup:
+    - sh compat/support/watch.sh loki "kubectl -n logging logs logging-loki-0 -c loki --previous --tail=60 || kubectl -n logging logs logging-loki-0 -c loki --tail=60"
+  debug:
+    - "cat $COMPAT_OUT/upgrade-loki.json"
+    - "cat $COMPAT_OUT/watch-loki.log"
+    - "kubectl -n logging get pods,pvc -o wide"
+    - "kubectl -n logging get pods -o custom-columns=POD:.metadata.name,IMAGES:.spec.containers[*].image,STARTED:.status.startTime"
