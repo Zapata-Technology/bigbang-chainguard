@@ -58,7 +58,7 @@ APPS = {
     # PostgreSQL here is the test's own (compat/support/app-deps.py, emptyDir): Big Bang
     # doesn't deploy or upgrade it, so it isn't restarted.
     "mattermost": ("mattermost", [("app=mattermost", "Mattermost", True)]),
-    "loki": ("logging", [("app.kubernetes.io/name=loki,app.kubernetes.io/component=single-binary", "Loki", True)]),
+    "loki": ("logging", [("app.kubernetes.io/name=logging-loki,app.kubernetes.io/component=single-binary", "Loki", True)]),
     "tempo": ("tempo", [("app.kubernetes.io/name=tempo", "Tempo", True)]),
 }
 LOKI_JOB, SPAN = "compat-upgrade", "compat-upgrade-span"
@@ -462,6 +462,11 @@ def main():
     step = {"keycloak": keycloak, "mattermost": mattermost, "loki": loki, "tempo": tempo}[app]
     if mode == "seed":
         state = {"pods": snapshot(app)}
+        # A selector that matches nothing would make verify think the upgrade replaced the
+        # pods and skip the restart: fail here instead.
+        empty = [sel for sel, found in state["pods"].items() if not found]
+        if empty:
+            sys.exit(f"{app}: no running pod matches {', '.join(empty)} in namespace {APPS[app][0]}")
         step("seed", state)
         json.dump(state, open(state_path(app), "w"), indent=1)
         print(f"seeded {app}; kept in {state_path(app)}")

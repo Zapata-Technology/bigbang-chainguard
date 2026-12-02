@@ -148,3 +148,12 @@ def test_tempo_span_and_its_block_ids():
 def test_every_app_has_a_step():
     for app in ud.APPS:
         assert hasattr(ud, app)
+
+
+def test_seed_fails_when_a_selector_matches_no_pod(tmp_path, monkeypatch):
+    monkeypatch.setenv("COMPAT_OUT", str(tmp_path))
+    monkeypatch.setattr(ud.sys, "argv", ["upgrade-data.py", "loki", "seed"])
+    monkeypatch.setattr(ud, "pods", lambda ns, sel: {})
+    monkeypatch.setattr(ud, "loki", lambda *a: pytest.fail("seeded without pods"))
+    with pytest.raises(SystemExit, match="no running pod matches"):
+        ud.main()
