@@ -22,6 +22,16 @@
       "notes": "Data across a release upgrade (Mattermost's database migrations, object storage). Check: after the upgrade, and a server restart if it didn't replace the server, the user logs in, the team and post are there, and the file's bytes come back; database status OK"
     },
     {
+      "test": "release-upgrade-loki",
+      "runs": "Big Bang's default Loki (monolithic, on a PersistentVolume) installed from the newest release of the previous Big Bang version, a log line with a unique text pushed through the push API, then upgraded to the change's Flux and overlays",
+      "notes": "Logs across a release upgrade. Check: after the upgrade, and a restart of Loki if it didn't replace it, a query over the time it was written returns the same line; plus release-upgrade's stale-digest check"
+    },
+    {
+      "test": "release-upgrade-tempo",
+      "runs": "Tempo on SeaweedFS installed from the newest release of the previous Big Bang version, a span sent to the OTLP receiver and kept until its block is in the bucket, then upgraded to the change's Flux and overlays",
+      "notes": "Traces across a release upgrade (the new Tempo reads the blocks the old one wrote). Check: after the upgrade, and a restart of Tempo if it didn't replace it, Tempo's API returns the trace; plus release-upgrade's stale-digest check"
+    },
+    {
       "test": "release-upgrade-oldest",
       "runs": "Kyverno, Headlamp and Grafana installed from the newest release of the Big Bang minor two before this tree's (`release: oldest-supported`, N-2: on 4.1 that is `3.35.1-cg.<n>`), then upgraded to the change's Flux and overlays",
       "notes": "What a site that skipped a release or two does. Weekly and on release PRs only (`weekly_and_release`); results-gate requires it on a release PR once it has passed once. Check: Headlamp serves its UI and Grafana's database is ok after the upgrade; no pod still runs an image digest the release pinned and the change replaced"

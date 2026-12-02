@@ -315,13 +315,16 @@ def test_the_release_upgrade_data_tests_follow_their_packages_and_run_weekly():
     assert {"keycloak", "release-upgrade-keycloak"} <= {t for t in plan_mod.all_tests()
                                                          if "keycloak" in plan_mod.enabled(t)}
     assert "release-upgrade-mattermost" in {t for t in plan_mod.all_tests() if "mattermost" in plan_mod.enabled(t)}
-    for t in ("release-upgrade-keycloak", "release-upgrade-mattermost"):
+    for pkg in ("loki", "tempo"):
+        assert f"release-upgrade-{pkg}" in {t for t in plan_mod.all_tests() if pkg in plan_mod.enabled(t)}
+    for t in ("release-upgrade-keycloak", "release-upgrade-mattermost", "release-upgrade-loki", "release-upgrade-tempo"):
         assert not plan_mod.large(t)   # pull requests run them, not only the weekly run
     weekly = {t for t, _, _ in plan_mod.plan("schedule", [], [], True)}
     assert {"release-upgrade", "release-upgrade-keycloak", "release-upgrade-mattermost"} <= weekly
     jobs = _tests(plan_mod.plan("pull_request", [], ["compat/support/upgrade-data.py"], True))
     assert jobs == [(t, "standard") for t in ("installer-upgrade-to", "keycloak-migration", "mattermost-migration",
-                                              "release-upgrade-keycloak", "release-upgrade-mattermost")]
+                                              "release-upgrade-keycloak", "release-upgrade-loki",
+                                              "release-upgrade-mattermost", "release-upgrade-tempo")]
 
 
 def test_a_big_bang_ref_runs_the_preview_handful(tmp_path):
