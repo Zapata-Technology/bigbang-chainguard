@@ -15,7 +15,7 @@ packages:
           name: cgr.dev/zapatatechnology.com/kubectl-fips
         - digest: sha256:f6d0314291d6013a33007c3b81ca9e5881b98729991d807024f612ce52cfca19
           name: cgr.dev/zapatatechnology.com/prometheus-config-reloader-fips
-        - digest: sha256:7d41fdcc93d482dffdcff5f0a9c487b0a47fa80d4319d8db5b4a66e49f48bba1
+        - digest: sha256:2e85e0b2bacf19e0f5d28f8ade6751f36cc537a422416712e902a78cd83c4822
           name: ghcr.io/zapata-technology/bigbang-base-fips
     values:
       autoRollingUpgrade:
@@ -60,7 +60,7 @@ packages:
           name: cgr.dev/zapatatechnology.com/prometheus-redis-exporter-iamguarded-fips
         - digest: sha256:7ab0909816e62412aa6513ed4c6d4e573e752517392125289b1906453df04746
           name: cgr.dev/zapatatechnology.com/redis-fips
-        - digest: sha256:7d41fdcc93d482dffdcff5f0a9c487b0a47fa80d4319d8db5b4a66e49f48bba1
+        - digest: sha256:2e85e0b2bacf19e0f5d28f8ade6751f36cc537a422416712e902a78cd83c4822
           name: ghcr.io/zapata-technology/bigbang-base-fips
     values:
       ui-redis:
@@ -94,9 +94,9 @@ packages:
           name: cgr.dev/zapatatechnology.com/dex-fips
         - digest: sha256:3d5f7d873acdc88217200f076e1a0f400f761c28712f64e61472ed41f499ac98
           name: cgr.dev/zapatatechnology.com/haproxy
-        - digest: sha256:7d41fdcc93d482dffdcff5f0a9c487b0a47fa80d4319d8db5b4a66e49f48bba1
+        - digest: sha256:2e85e0b2bacf19e0f5d28f8ade6751f36cc537a422416712e902a78cd83c4822
           name: ghcr.io/zapata-technology/bigbang-base-fips
-        - digest: sha256:8fcd161977bf74c8a08559ed3b2959fa421dfd4751afb8dfb876ae877e1a573b
+        - digest: sha256:33951fac75de77e88889972a453fcb8a684c537995023ab85538f7cbcf48925a
           name: ghcr.io/zapata-technology/bigbang-devops-tester-fips
     values:
       bbtests:
@@ -161,7 +161,7 @@ packages:
           name: cgr.dev/zapatatechnology.com/prometheus-redis-exporter-iamguarded-fips
         - digest: sha256:52a819431de563d5bf7575c4cd898c0b8757ee3bd9f3fabf2bbe6944e0c7f801
           name: cgr.dev/zapatatechnology.com/redis-fips
-        - digest: sha256:7d41fdcc93d482dffdcff5f0a9c487b0a47fa80d4319d8db5b4a66e49f48bba1
+        - digest: sha256:2e85e0b2bacf19e0f5d28f8ade6751f36cc537a422416712e902a78cd83c4822
           name: ghcr.io/zapata-technology/bigbang-base-fips
     values:
       image:
@@ -227,7 +227,7 @@ packages:
         images:
         - digest: sha256:83b6e61dd7382ea3c2ddecb0806417a7e56dfb5f121b2d8bd1fd1d761d074767
           name: cgr.dev/zapatatechnology.com/eck-operator-fips
-        - digest: sha256:7d41fdcc93d482dffdcff5f0a9c487b0a47fa80d4319d8db5b4a66e49f48bba1
+        - digest: sha256:2e85e0b2bacf19e0f5d28f8ade6751f36cc537a422416712e902a78cd83c4822
           name: ghcr.io/zapata-technology/bigbang-base-fips
     values:
       upgradeCrds:
@@ -250,7 +250,7 @@ packages:
           name: cgr.dev/zapatatechnology.com/kubectl-fips
         - digest: sha256:b9f4b60feddd2e3d99a19732215d44f34eeeb192dcd70d92ea3f8b6c1416065c
           name: cgr.dev/zapatatechnology.com/prometheus-elasticsearch-exporter-fips
-        - digest: sha256:7d41fdcc93d482dffdcff5f0a9c487b0a47fa80d4319d8db5b4a66e49f48bba1
+        - digest: sha256:2e85e0b2bacf19e0f5d28f8ade6751f36cc537a422416712e902a78cd83c4822
           name: ghcr.io/zapata-technology/bigbang-base-fips
         patches:
         - patch: '[{"op": "replace", "path": "/spec/image", "value": "cgr.dev/zapatatechnology.com/elasticsearch-fips:9.5.7@sha256:47fe1d1e440e22bc0f975bc4d173f7de4e978e6be2c6ade05b41f28d19737839"}]'
@@ -290,7 +290,7 @@ packages:
         images:
         - digest: sha256:366e05203fac2d5f119cae11b65aa475858184bee2c1afab0c1a9c790d164978
           name: cgr.dev/zapatatechnology.com/external-secrets-fips
-        - digest: sha256:7d41fdcc93d482dffdcff5f0a9c487b0a47fa80d4319d8db5b4a66e49f48bba1
+        - digest: sha256:2e85e0b2bacf19e0f5d28f8ade6751f36cc537a422416712e902a78cd83c4822
           name: ghcr.io/zapata-technology/bigbang-base-fips
     values:
       bbtests:
@@ -308,7 +308,7 @@ packages:
           name: cgr.dev/zapatatechnology.com/configmap-reload-fips
         - digest: sha256:03c6ddf83d2ff21c30ffb99b606344ca869cd650e2ad06666ecda585f459c01c
           name: cgr.dev/zapatatechnology.com/fluent-bit-fips
-        - digest: sha256:7d41fdcc93d482dffdcff5f0a9c487b0a47fa80d4319d8db5b4a66e49f48bba1
+        - digest: sha256:2e85e0b2bacf19e0f5d28f8ade6751f36cc537a422416712e902a78cd83c4822
           name: ghcr.io/zapata-technology/bigbang-base-fips
     values:
       bbtests:
@@ -340,7 +340,7 @@ packages:
           name: cgr.dev/zapatatechnology.com/mysql-fips
         - digest: sha256:c8606ad102e14d53266a4dcd134fa8d2b5abbcb4a52798ce64f3ab2e2626ee8f
           name: cgr.dev/zapatatechnology.com/prometheus-mysqld-exporter-iamguarded-fips
-        - digest: sha256:7d41fdcc93d482dffdcff5f0a9c487b0a47fa80d4319d8db5b4a66e49f48bba1
+        - digest: sha256:2e85e0b2bacf19e0f5d28f8ade6751f36cc537a422416712e902a78cd83c4822
           name: ghcr.io/zapata-technology/bigbang-base-fips
         patches:
         - patch: '[{"op": "replace", "path": "/spec/template/spec/containers/0/command/0", "value": "/bin/bash"}]'
@@ -383,7 +383,7 @@ packages:
           name: cgr.dev/zapatatechnology.com/gatekeeper-fips
         - digest: sha256:35752b081ab0ff71ed2b64a062d9110c8fdb772fa6dc2f054a0b39c313875c4f
           name: cgr.dev/zapatatechnology.com/kubectl-fips
-        - digest: sha256:7d41fdcc93d482dffdcff5f0a9c487b0a47fa80d4319d8db5b4a66e49f48bba1
+        - digest: sha256:2e85e0b2bacf19e0f5d28f8ade6751f36cc537a422416712e902a78cd83c4822
           name: ghcr.io/zapata-technology/bigbang-base-fips
     values:
       bbtests:
@@ -466,9 +466,9 @@ packages:
           name: cgr.dev/zapatatechnology.com/gitlab-shell-fips
         - digest: sha256:f3883d50f3f0005a0d9662e755856efe629a2c82cc1adbf9c034df12a2ddaee7
           name: cgr.dev/zapatatechnology.com/nginx-fips
-        - digest: sha256:7d41fdcc93d482dffdcff5f0a9c487b0a47fa80d4319d8db5b4a66e49f48bba1
+        - digest: sha256:2e85e0b2bacf19e0f5d28f8ade6751f36cc537a422416712e902a78cd83c4822
           name: ghcr.io/zapata-technology/bigbang-base-fips
-        - digest: sha256:8fcd161977bf74c8a08559ed3b2959fa421dfd4751afb8dfb876ae877e1a573b
+        - digest: sha256:33951fac75de77e88889972a453fcb8a684c537995023ab85538f7cbcf48925a
           name: ghcr.io/zapata-technology/bigbang-devops-tester-fips
         patches:
         - patch: '[{"op": "add", "path": "/spec/progressDeadlineSeconds", "value": 2400}]'
@@ -615,9 +615,9 @@ packages:
           name: cgr.dev/zapatatechnology.com/grafana-image-renderer
         - digest: sha256:cc4ec1bdccde45d5305cec12fd1675be599c2ea66094a96259d3f716e487c96b
           name: cgr.dev/zapatatechnology.com/k8s-sidecar-fips
-        - digest: sha256:7d41fdcc93d482dffdcff5f0a9c487b0a47fa80d4319d8db5b4a66e49f48bba1
+        - digest: sha256:2e85e0b2bacf19e0f5d28f8ade6751f36cc537a422416712e902a78cd83c4822
           name: ghcr.io/zapata-technology/bigbang-base-fips
-        - digest: sha256:e89228aa72c13dea71abd104b330c5a304e1a2c114bff02c8334a6774a3230e1
+        - digest: sha256:55b7401bcba5f61dbf575a8779c81a91f183f396a6ad5e02caaf36f881a7c507
           name: ghcr.io/zapata-technology/bigbang-grafana-plugins-fips
     values:
       autoRollingUpgrade:
@@ -690,9 +690,9 @@ packages:
           name: cgr.dev/zapatatechnology.com/prometheus-redis-exporter-iamguarded-fips
         - digest: sha256:52a819431de563d5bf7575c4cd898c0b8757ee3bd9f3fabf2bbe6944e0c7f801
           name: cgr.dev/zapatatechnology.com/redis-fips
-        - digest: sha256:7d41fdcc93d482dffdcff5f0a9c487b0a47fa80d4319d8db5b4a66e49f48bba1
+        - digest: sha256:2e85e0b2bacf19e0f5d28f8ade6751f36cc537a422416712e902a78cd83c4822
           name: ghcr.io/zapata-technology/bigbang-base-fips
-        - digest: sha256:8fcd161977bf74c8a08559ed3b2959fa421dfd4751afb8dfb876ae877e1a573b
+        - digest: sha256:33951fac75de77e88889972a453fcb8a684c537995023ab85538f7cbcf48925a
           name: ghcr.io/zapata-technology/bigbang-devops-tester-fips
     values:
       bbtests:
@@ -980,7 +980,7 @@ packages:
         images:
         - digest: sha256:35752b081ab0ff71ed2b64a062d9110c8fdb772fa6dc2f054a0b39c313875c4f
           name: cgr.dev/zapatatechnology.com/kubectl-fips
-        - digest: sha256:8fcd161977bf74c8a08559ed3b2959fa421dfd4751afb8dfb876ae877e1a573b
+        - digest: sha256:33951fac75de77e88889972a453fcb8a684c537995023ab85538f7cbcf48925a
           name: ghcr.io/zapata-technology/bigbang-devops-tester-fips
         patches:
         - patch: '[{"op": "replace", "path": "/spec/template/spec/containers/0/command", "value": ["/bin/bash", "-c", "if
@@ -1120,7 +1120,7 @@ packages:
     postRenderers:
     - kustomize:
         images:
-        - digest: sha256:d32fd320bd6e81117bc579848e27a9c43f7d8f2cc51d92fb48f42aa81a5b5c7a
+        - digest: sha256:e7eb658919860998bb95de15192e0d35def96c8662c6400428c42461c1e85eda
           name: ghcr.io/zapata-technology/bigbang-mattermost-operator-fips
     values:
       image:
@@ -1153,7 +1153,7 @@ packages:
           name: cgr.dev/zapatatechnology.com/memcached-fips
         - digest: sha256:f3883d50f3f0005a0d9662e755856efe629a2c82cc1adbf9c034df12a2ddaee7
           name: cgr.dev/zapatatechnology.com/nginx-fips
-        - digest: sha256:7d41fdcc93d482dffdcff5f0a9c487b0a47fa80d4319d8db5b4a66e49f48bba1
+        - digest: sha256:2e85e0b2bacf19e0f5d28f8ade6751f36cc537a422416712e902a78cd83c4822
           name: ghcr.io/zapata-technology/bigbang-base-fips
     values:
       upgradeJob:
@@ -1194,9 +1194,9 @@ packages:
         images:
         - digest: sha256:35752b081ab0ff71ed2b64a062d9110c8fdb772fa6dc2f054a0b39c313875c4f
           name: cgr.dev/zapatatechnology.com/kubectl-fips
-        - digest: sha256:7d41fdcc93d482dffdcff5f0a9c487b0a47fa80d4319d8db5b4a66e49f48bba1
+        - digest: sha256:2e85e0b2bacf19e0f5d28f8ade6751f36cc537a422416712e902a78cd83c4822
           name: ghcr.io/zapata-technology/bigbang-base-fips
-        - digest: sha256:8fcd161977bf74c8a08559ed3b2959fa421dfd4751afb8dfb876ae877e1a573b
+        - digest: sha256:33951fac75de77e88889972a453fcb8a684c537995023ab85538f7cbcf48925a
           name: ghcr.io/zapata-technology/bigbang-devops-tester-fips
     values:
       bbtests:
@@ -1214,11 +1214,11 @@ packages:
     postRenderers:
     - kustomize:
         images:
-        - digest: sha256:7d41fdcc93d482dffdcff5f0a9c487b0a47fa80d4319d8db5b4a66e49f48bba1
+        - digest: sha256:2e85e0b2bacf19e0f5d28f8ade6751f36cc537a422416712e902a78cd83c4822
           name: ghcr.io/zapata-technology/bigbang-base-fips
-        - digest: sha256:faabaf1fe355de3d47db02a78d76b487c1b330ba5162414595b4d78470f8683f
+        - digest: sha256:d956fb7fb19767259a94c31deccbd304dc4b46ea033e014190f948c424eb5c20
           name: ghcr.io/zapata-technology/bigbang-minio-operator-fips
-        - digest: sha256:5de3cb6ffca8af781a642095eadd89f15193ddeee6022e7f3464e0751c602ee5
+        - digest: sha256:ec46dccfd214661a1befee8353c27b63d0101c055f0b64a641e59b4128e76a61
           name: ghcr.io/zapata-technology/bigbang-minio-operator-sidecar-fips
     values:
       tenantPatchJob:
@@ -1267,9 +1267,9 @@ packages:
           name: cgr.dev/zapatatechnology.com/prometheus-snmp-exporter
         - digest: sha256:b6133a4b8696cb574f7625d144fd703772f7b4855c8b0d824a8af5921e0d4782
           name: cgr.dev/zapatatechnology.com/thanos-fips
-        - digest: sha256:7d41fdcc93d482dffdcff5f0a9c487b0a47fa80d4319d8db5b4a66e49f48bba1
+        - digest: sha256:2e85e0b2bacf19e0f5d28f8ade6751f36cc537a422416712e902a78cd83c4822
           name: ghcr.io/zapata-technology/bigbang-base-fips
-        - digest: sha256:e89228aa72c13dea71abd104b330c5a304e1a2c114bff02c8334a6774a3230e1
+        - digest: sha256:55b7401bcba5f61dbf575a8779c81a91f183f396a6ad5e02caaf36f881a7c507
           name: ghcr.io/zapata-technology/bigbang-grafana-plugins-fips
     values:
       bbtests:
@@ -1402,7 +1402,7 @@ packages:
           name: cgr.dev/zapatatechnology.com/neuvector-registry-adapter-fips
         - digest: sha256:a3df15590af1ab0d2f5598cdfff68668e2c45bbc121ff6758329b99a27a2ace3
           name: cgr.dev/zapatatechnology.com/neuvector-scanner-fips
-        - digest: sha256:7d41fdcc93d482dffdcff5f0a9c487b0a47fa80d4319d8db5b4a66e49f48bba1
+        - digest: sha256:2e85e0b2bacf19e0f5d28f8ade6751f36cc537a422416712e902a78cd83c4822
           name: ghcr.io/zapata-technology/bigbang-base-fips
     values:
       bbtests:
@@ -1459,7 +1459,7 @@ packages:
           name: cgr.dev/zapatatechnology.com/kubectl-fips
         - digest: sha256:b5f2cb3aff1a6a597c65d1ecf7cd48b95814a2246d8dfb616b524f7198df718b
           name: cgr.dev/zapatatechnology.com/renovate-fips
-        - digest: sha256:8fcd161977bf74c8a08559ed3b2959fa421dfd4751afb8dfb876ae877e1a573b
+        - digest: sha256:33951fac75de77e88889972a453fcb8a684c537995023ab85538f7cbcf48925a
           name: ghcr.io/zapata-technology/bigbang-devops-tester-fips
     values:
       bbtests:
@@ -1480,9 +1480,9 @@ packages:
         images:
         - digest: sha256:23c9757eae414abab15346909f17bce66376d0f495959299c9f5fc513908badc
           name: cgr.dev/zapatatechnology.com/sonarqube
-        - digest: sha256:7d41fdcc93d482dffdcff5f0a9c487b0a47fa80d4319d8db5b4a66e49f48bba1
+        - digest: sha256:2e85e0b2bacf19e0f5d28f8ade6751f36cc537a422416712e902a78cd83c4822
           name: ghcr.io/zapata-technology/bigbang-base-fips
-        - digest: sha256:4e7126f4031fd6f262794792f2600316f9af8000390eb0d1f0b07e00e6782d55
+        - digest: sha256:984695ab1dd73489d0fb58a422bbacec01074b47bd21accb36f49947df8f7bf0
           name: ghcr.io/zapata-technology/bigbang-jmx-exporter-fips
     values:
       curlContainerImage: ghcr.io/zapata-technology/bigbang-base-fips:2.1.0-kubectl1.36.7
@@ -1504,9 +1504,9 @@ packages:
           name: cgr.dev/zapatatechnology.com/kubectl-fips
         - digest: sha256:99d741999c907a66de2b9a8c97a9ba07d5155b81774f4528e1e8621e590d3582
           name: cgr.dev/zapatatechnology.com/tempo-fips
-        - digest: sha256:7d41fdcc93d482dffdcff5f0a9c487b0a47fa80d4319d8db5b4a66e49f48bba1
+        - digest: sha256:2e85e0b2bacf19e0f5d28f8ade6751f36cc537a422416712e902a78cd83c4822
           name: ghcr.io/zapata-technology/bigbang-base-fips
-        - digest: sha256:9261e4a9a7faeacc77b7e1ecae132e7ca6abbd68b2ca9ec97fe324e5b74f44b6
+        - digest: sha256:96376ba435390e2f811f09c1fac8d3630eb6e54e32d7287ea98ab8894bf43dec
           name: ghcr.io/zapata-technology/bigbang-tempo-query-fips
     values:
       bbtests:
@@ -1552,7 +1552,7 @@ packages:
         images:
         - digest: sha256:35752b081ab0ff71ed2b64a062d9110c8fdb772fa6dc2f054a0b39c313875c4f
           name: cgr.dev/zapatatechnology.com/kubectl-fips
-        - digest: sha256:7d41fdcc93d482dffdcff5f0a9c487b0a47fa80d4319d8db5b4a66e49f48bba1
+        - digest: sha256:2e85e0b2bacf19e0f5d28f8ade6751f36cc537a422416712e902a78cd83c4822
           name: ghcr.io/zapata-technology/bigbang-base-fips
     values:
       bbtests:
@@ -1574,7 +1574,7 @@ packages:
           name: cgr.dev/zapatatechnology.com/vault-csi-provider-fips
         - digest: sha256:2b2bc3c5f5fe6ced9ebd7f82335153df3a054dab54d855d24cc75c4bacafda3a
           name: cgr.dev/zapatatechnology.com/vault-k8s-fips
-        - digest: sha256:6a4d209df99b4377a3d1c8c1b7d458e1749b93e011e4946ee551de60466ee116
+        - digest: sha256:e964ac893fe87c11999e64822a9d89e879396ff7dce53c2e48c9c7aabc193cd9
           name: ghcr.io/zapata-technology/bigbang-vault-fips
     values:
       bbtests:
@@ -1608,9 +1608,9 @@ packages:
           name: cgr.dev/zapatatechnology.com/velero-fips
         - digest: sha256:331a6762285bd7c2c64c93d5e7e07252cecd0871820ce751ebb657a7c4fa0953
           name: cgr.dev/zapatatechnology.com/velero-plugin-for-aws-fips
-        - digest: sha256:7d41fdcc93d482dffdcff5f0a9c487b0a47fa80d4319d8db5b4a66e49f48bba1
+        - digest: sha256:2e85e0b2bacf19e0f5d28f8ade6751f36cc537a422416712e902a78cd83c4822
           name: ghcr.io/zapata-technology/bigbang-base-fips
-        - digest: sha256:8fcd161977bf74c8a08559ed3b2959fa421dfd4751afb8dfb876ae877e1a573b
+        - digest: sha256:33951fac75de77e88889972a453fcb8a684c537995023ab85538f7cbcf48925a
           name: ghcr.io/zapata-technology/bigbang-devops-tester-fips
     values:
       bbtests:
