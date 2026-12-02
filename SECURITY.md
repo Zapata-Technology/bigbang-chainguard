@@ -130,41 +130,59 @@ boundaries.
 
 ## Known vulnerabilities
 
-From the weekly `cve-report.yml` run of 2026-10-30 (grype, unique CVE and package). Totals
-for 118 converted images: standard 29 Critical / 265 High, FIPS 48 Critical / 383 High.
-The Criticals come from a few images:
+**In a running deployment** (Big Bang 4.2.0's default packages on RKE2, scanned by the
+NeuVector they deploy plus grype and Trivy, 2026-11-29, rke2.yml run 46298654893;
+[docs/security-report.md](docs/security-report.md)): after Chainguard's advisories, the 40
+deployed images in each mode have **0 Critical and 0 High open**, none on CISA's KEV list,
+and all 40 are signed with a signed SBOM. NeuVector alone reports 0 Critical and 36 High
+(standard) or 43 High (FIPS): Go libraries compiled into binaries that Chainguard's
+advisories mark not affected.
 
-| Image | Critical (std / FIPS) | Notes |
+**Every converted image** (the weekly `cve-report.yml` run of 2026-11-30, grype, 126 images
+in each mode, 125 of them distinct on Chainguard): 4 Critical and 125 High in each mode.
+121 of the 125 images have no Critical, and 104 have neither a Critical nor a High. The
+four Criticals are one CVE in the optional GitLab EE images:
+
+| Image | Critical | Notes |
 |---|---|---|
-| `grafana-plugins` (built here) | 8 / 8 | All in the Redis datasource's Go 1.19 backend (no newer release). Fixed: the backend is rebuilt from source, and loads as an allowed unsigned plugin |
-| `commercial-gitlab-*-ee` (sidekiq, toolbox, webservice, geo-logcursor) | 3 each | Chainguard's image of GitLab's 19.4 release; the nightly run takes its rebuilds |
-| `bigbang-devops-tester` (built here) | 2 / 2 | All from upstream's chainsaw image (Go 1.26.0, x/net v0.52.0). Fixed: chainsaw is now built from source with a current Go, x/net, grpc and go-jose (the last two cleared 4 fixable Highs) |
-| `mattermost-operator` (Iron Bank, now built here) | - | Iron Bank copies upstream's binary, whose go.mod pins `golang.org/x/net` v0.58.0 (GO-2026-6612, Critical). Fixed: `bigbang-mattermost-operator` is built from upstream's source with a current Go and x/net |
-| `tempo-query` (Iron Bank, now built here) | - | Tempo 2.10.5's go.mod pins `golang.org/x/net` v0.52.0 (GO-2026-6612, Critical) and grpc, thrift and x/text with fixable Highs. Fixed: `bigbang-tempo-query` is built from upstream's source with those raised (grype: none fixable) |
-| `registry-adapter` (Iron Bank) | - | NeuVector's registry adapter v0.2.13 pins `golang.org/x/net` v0.58.0 (GO-2026-6612, Critical) and go-jose v4.1.4 (a fixable High). Fixed: built here from source until 2026-11-23, now Chainguard's `neuvector-registry-adapter` (0.2.14) |
-| `minio-operator`, `minio-operator-sidecar` (Iron Bank, archived; now built here) | - | Upstream's go.mod pins `golang.org/x/crypto` v0.36.0 with a `replace` (8 Criticals) and x/net v0.38.0 (GO-2026-6612, Critical). Fixed: built from source with the replace dropped and both raised. Upstream is archived: no newer release will come |
-| `renovate` | 1 / 1 | The nightly run takes Chainguard's rebuilds |
-| `kubectl-fips:1.30.14-dev` (Vault's job) | - / 19 | Kubernetes 1.30 is end of life and the org stopped rebuilding it. Fixed: `min_version: "1.34"` moves Vault's kubectl to the newest release |
+| `commercial-gitlab-{sidekiq,toolbox,webservice,geo-logcursor}-ee` 19.6.2 | 1 each | CVE-2025-32460, graphicsmagick 1.3.49-r3: no fixed version yet. The nightly run takes Chainguard's rebuild when one ships |
+
+The security report counts 19 Criticals in the optional packages: the same 4, plus 15
+from grype's handlebars 1.0.0 match on the Web IDE extension manifests in GitLab's webpack
+assets (three CVEs in each of five GitLab EE images). That match is a false positive
+(`mapping.yaml`, beside the GitLab entries), which `bb-cve.py` leaves out. Most open Highs in the optional packages are:
+
+- **openssl-4.0** (9 CVEs, in 9 images): no fixed version yet.
+- **apache/thrift 0.24.0** in SeaweedFS (3 CVEs, 4 images): fixed in 0.25.0, waiting on a
+  SeaweedFS release and a Chainguard rebuild.
+- **gitlab-mailroom**, **gitlab-kubectl**, **renovate** and **mysql** (Fortify's
+  database): 9 High each. Mailroom and gitlab-kubectl are already on the org's newest tag.
 
 The pull request gate (`bb-cve.py --changed-from`) fails only on a *fixable* Critical in an
 image the change adds, so these images were already in place or have no fix yet. Check the
-latest run's summary for current numbers.
+latest `cve-report.yml` run's summary and the newest security report for current numbers.
 
-**In a running deployment** (Big Bang's default packages on RKE2, scanned by the NeuVector
-they deploy, 2026-11-24; [testing.md](docs/testing.md#neuvectors-scan-of-every-deployed-image)):
-NeuVector reports 1 Critical and 29 High in the standard images and 0 and 29 in FIPS, almost
-all Go libraries compiled into binaries that Chainguard's advisories mark not affected. grype,
-which reads those advisories, finds 5 High in each SeaweedFS image (apache/thrift 0.24.0,
-waiting on a Chainguard rebuild) and nothing else. The weekly RKE2 run builds a security
-report from those scans (artifact `security-report`): grype and Trivy beside NeuVector, each
-finding matched to Chainguard's advisory, its CISA KEV status and EPSS score, every pinned
-image of the optional packages scanned by reference, and each image's signature and signed
-SBOM checked with cosign. The newest report is [docs/security-report.pdf](docs/security-report.pdf)
-(counts in [docs/security-report.md](docs/security-report.md)), and each release carries it. The 2026-11-25 report: after Chainguard's advisories, the 40
-deployed images in each mode have 0 Critical and 10 High open (all SeaweedFS's thrift), none
-on CISA's KEV list, and all are signed with a signed SBOM. The optional packages' 84 images
-have 72 Critical and 367 High open, none on KEV, most in GitLab EE and Grafana's image
-renderer, with fixes Chainguard has packaged but not yet published in image tags.
+**Fixed earlier.** The 2026-10-30 report had 29 Critical (standard) and 48 (FIPS). These were
+the images behind them, and what cleared each:
+
+| Image | Critical then (std / FIPS) | What fixed it |
+|---|---|---|
+| `grafana-plugins` (built here) | 8 / 8 | All in the Redis datasource's Go 1.19 backend (no newer release). The backend is rebuilt from source, and loads as an allowed unsigned plugin |
+| `commercial-gitlab-*-ee` (sidekiq, toolbox, webservice, geo-logcursor) | 3 each | Chainguard's image of GitLab's 19.4 release; the nightly run took its rebuilds (19.6.2 now) |
+| `bigbang-devops-tester` (built here) | 2 / 2 | All from upstream's chainsaw image (Go 1.26.0, x/net v0.52.0). Chainsaw is built from source with a current Go, x/net, grpc and go-jose (the last two cleared 4 fixable Highs) |
+| `mattermost-operator` (Iron Bank, now built here) | - | Iron Bank copies upstream's binary, whose go.mod pins `golang.org/x/net` v0.58.0 (GO-2026-6612, Critical). `bigbang-mattermost-operator` is built from upstream's source with a current Go and x/net |
+| `tempo-query` (Iron Bank, now built here) | - | Tempo 2.10.5's go.mod pins `golang.org/x/net` v0.52.0 (GO-2026-6612, Critical) and grpc, thrift and x/text with fixable Highs. `bigbang-tempo-query` is built from upstream's source with those raised (grype: none fixable) |
+| `registry-adapter` (Iron Bank) | - | NeuVector's registry adapter v0.2.13 pins `golang.org/x/net` v0.58.0 (GO-2026-6612, Critical) and go-jose v4.1.4 (a fixable High). Built here from source until 2026-11-23, now Chainguard's `neuvector-registry-adapter` (0.2.14) |
+| `minio-operator`, `minio-operator-sidecar` (Iron Bank, archived; now built here) | - | Upstream's go.mod pins `golang.org/x/crypto` v0.36.0 with a `replace` (8 Criticals) and x/net v0.38.0 (GO-2026-6612, Critical). Built from source with the replace dropped and both raised. Upstream is archived: no newer release will come |
+| `renovate` | 1 / 1 | The nightly run took Chainguard's rebuilds |
+| `kubectl-fips:1.30.14-dev` (Vault's job) | - / 19 | Kubernetes 1.30 is end of life and the org stopped rebuilding it. `min_version: "1.34"` moved Vault's kubectl to the newest release |
+
+The weekly RKE2 run builds the security report (artifact `security-report`): grype and
+Trivy beside NeuVector, each finding matched to Chainguard's advisory, its CISA KEV status
+and EPSS score, every pinned image of the optional packages scanned by reference, and each
+image's signature and signed SBOM checked with cosign. The newest report is
+[docs/security-report.pdf](docs/security-report.pdf) (counts in
+[docs/security-report.md](docs/security-report.md)), and each release carries it.
 
 ## Residual risks
 
