@@ -870,13 +870,13 @@
       "mode": "standard",
       "result": "pass",
       "bigbang": "4.2.0",
-      "finished": "2026-11-29T15:10:34Z",
-      "run_id": 46275492096,
+      "finished": "2026-12-02T05:19:36Z",
+      "run_id": 46814651029,
       "run_attempt": 1,
-      "run_url": "https://github.com/Zapata-Technology/bigbang-chainguard/actions/runs/46275492096",
-      "commit": "c0991a7580d10913fd698665ca206746141802da",
-      "event": "schedule",
-      "branch": "main"
+      "run_url": "https://github.com/Zapata-Technology/bigbang-chainguard/actions/runs/46814651029",
+      "commit": "292c04576add8fbb51be453b01c81b7facd4353d",
+      "event": "pull_request",
+      "branch": "447/merge"
     },
     {
       "test": "istio-ambient",
@@ -974,13 +974,13 @@
       "mode": "standard",
       "result": "pass",
       "bigbang": "4.2.0",
-      "finished": "2026-11-29T15:08:09Z",
-      "run_id": 46275492096,
+      "finished": "2026-12-02T05:16:24Z",
+      "run_id": 46814651029,
       "run_attempt": 1,
-      "run_url": "https://github.com/Zapata-Technology/bigbang-chainguard/actions/runs/46275492096",
-      "commit": "c0991a7580d10913fd698665ca206746141802da",
-      "event": "schedule",
-      "branch": "main"
+      "run_url": "https://github.com/Zapata-Technology/bigbang-chainguard/actions/runs/46814651029",
+      "commit": "292c04576add8fbb51be453b01c81b7facd4353d",
+      "event": "pull_request",
+      "branch": "447/merge"
     },
     {
       "test": "kiali",
@@ -1130,13 +1130,13 @@
       "mode": "standard",
       "result": "pass",
       "bigbang": "4.2.0",
-      "finished": "2026-11-29T15:07:18Z",
-      "run_id": 46275492096,
+      "finished": "2026-12-02T05:16:13Z",
+      "run_id": 46814651029,
       "run_attempt": 1,
-      "run_url": "https://github.com/Zapata-Technology/bigbang-chainguard/actions/runs/46275492096",
-      "commit": "c0991a7580d10913fd698665ca206746141802da",
-      "event": "schedule",
-      "branch": "main"
+      "run_url": "https://github.com/Zapata-Technology/bigbang-chainguard/actions/runs/46814651029",
+      "commit": "292c04576add8fbb51be453b01c81b7facd4353d",
+      "event": "pull_request",
+      "branch": "447/merge"
     },
     {
       "test": "mattermost-operator",
@@ -1416,13 +1416,39 @@
       "mode": "standard",
       "result": "pass",
       "bigbang": "4.2.0",
-      "finished": "2026-11-29T15:06:34Z",
-      "run_id": 46275492096,
+      "finished": "2026-12-02T05:15:50Z",
+      "run_id": 46814651029,
       "run_attempt": 1,
-      "run_url": "https://github.com/Zapata-Technology/bigbang-chainguard/actions/runs/46275492096",
-      "commit": "c0991a7580d10913fd698665ca206746141802da",
-      "event": "schedule",
-      "branch": "main"
+      "run_url": "https://github.com/Zapata-Technology/bigbang-chainguard/actions/runs/46814651029",
+      "commit": "292c04576add8fbb51be453b01c81b7facd4353d",
+      "event": "pull_request",
+      "branch": "447/merge"
+    },
+    {
+      "test": "release-upgrade-loki",
+      "mode": "fips",
+      "result": "pass",
+      "bigbang": "4.2.0",
+      "finished": "2026-12-02T05:14:41Z",
+      "run_id": 46814651029,
+      "run_attempt": 1,
+      "run_url": "https://github.com/Zapata-Technology/bigbang-chainguard/actions/runs/46814651029",
+      "commit": "292c04576add8fbb51be453b01c81b7facd4353d",
+      "event": "pull_request",
+      "branch": "447/merge"
+    },
+    {
+      "test": "release-upgrade-loki",
+      "mode": "standard",
+      "result": "pass",
+      "bigbang": "4.2.0",
+      "finished": "2026-12-02T05:14:59Z",
+      "run_id": 46814651029,
+      "run_attempt": 1,
+      "run_url": "https://github.com/Zapata-Technology/bigbang-chainguard/actions/runs/46814651029",
+      "commit": "292c04576add8fbb51be453b01c81b7facd4353d",
+      "event": "pull_request",
+      "branch": "447/merge"
     },
     {
       "test": "release-upgrade-mattermost",
@@ -1442,13 +1468,13 @@
       "mode": "standard",
       "result": "pass",
       "bigbang": "4.2.0",
-      "finished": "2026-11-29T15:07:01Z",
-      "run_id": 46275492096,
+      "finished": "2026-12-02T05:16:30Z",
+      "run_id": 46814651029,
       "run_attempt": 1,
-      "run_url": "https://github.com/Zapata-Technology/bigbang-chainguard/actions/runs/46275492096",
-      "commit": "c0991a7580d10913fd698665ca206746141802da",
-      "event": "schedule",
-      "branch": "main"
+      "run_url": "https://github.com/Zapata-Technology/bigbang-chainguard/actions/runs/46814651029",
+      "commit": "292c04576add8fbb51be453b01c81b7facd4353d",
+      "event": "pull_request",
+      "branch": "447/merge"
     },
     {
       "test": "release-upgrade-oldest",
@@ -1475,6 +1501,32 @@
       "commit": "c0991a7580d10913fd698665ca206746141802da",
       "event": "schedule",
       "branch": "main"
+    },
+    {
+      "test": "release-upgrade-tempo",
+      "mode": "fips",
+      "result": "pass",
+      "bigbang": "4.2.0",
+      "finished": "2026-12-02T05:16:35Z",
+      "run_id": 46814651029,
+      "run_attempt": 1,
+      "run_url": "https://github.com/Zapata-Technology/bigbang-chainguard/actions/runs/46814651029",
+      "commit": "292c04576add8fbb51be453b01c81b7facd4353d",
+      "event": "pull_request",
+      "branch": "447/merge"
+    },
+    {
+      "test": "release-upgrade-tempo",
+      "mode": "standard",
+      "result": "pass",
+      "bigbang": "4.2.0",
+      "finished": "2026-12-02T05:15:44Z",
+      "run_id": 46814651029,
+      "run_attempt": 1,
+      "run_url": "https://github.com/Zapata-Technology/bigbang-chainguard/actions/runs/46814651029",
+      "commit": "292c04576add8fbb51be453b01c81b7facd4353d",
+      "event": "pull_request",
+      "branch": "447/merge"
     },
     {
       "test": "renovate",
