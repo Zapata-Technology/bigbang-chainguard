@@ -116,7 +116,7 @@ images:
   # Bitnami's Redis chart (redis-bb) starts the exporter with /bin/bash -ec "redis_exporter ...":
   # it needs the Bitnami layout, which Chainguard ships as -iamguarded. The plain
   # prometheus-redis-exporter has no shell: redis-bb's StatefulSet failed (compat/argocd, harbor).
-  ironbank/bitnami/analytics/redis-exporter: prometheus-redis-exporter-iamguarded
+  ironbank/bitnami/analytics/redis-exporter: {cg: prometheus-redis-exporter-iamguarded, min_version: "1.99"}   # 1.97/1.98 superseded (bb-age.py); a minor ahead: see kiali above
   ironbank/opensource/elasticsearch-exporter: prometheus-elasticsearch-exporter
   # Fortify's Bitnami MySQL chart starts the exporter with /bin/bash -ec "mysqld_exporter ..."
   # (like redis-bb): the plain image has no bash (StartError, compat/fortify.yaml 2026-11-20).
@@ -158,8 +158,8 @@ images:
   # 1.21); tested on kind as a fresh install (compat/vault-2.yaml) and as an upgrade of
   # Iron Bank 1.21 data (compat/vault-upgrade.yaml, which needs an Iron Bank login).
   ironbank/hashicorp/vault: {build: vault}
-  ironbank/hashicorp/vault/vault-k8s: vault-k8s
-  ironbank/hashicorp/vault-csi-provider: vault-csi-provider
+  ironbank/hashicorp/vault/vault-k8s: {cg: vault-k8s, min_version: "1.8"}   # 1.7 superseded by 1.8.0 (bb-age.py)
+  ironbank/hashicorp/vault-csi-provider: {cg: vault-csi-provider, min_version: "1.8"}   # 1.7 superseded by 1.8.0 (bb-age.py)
   ironbank/opensource/external-secrets/external-secrets: external-secrets
 
   # --- Certificates / identity ---
@@ -174,8 +174,8 @@ images:
   # --- Apps ---
   ironbank/big-bang/argocd: argocd
   ironbank/opensource/headlamp-k8s/headlamp: headlamp
-  ironbank/opensource/velero/velero: velero
-  ironbank/opensource/velero/velero-plugin-for-aws: velero-plugin-for-aws
+  ironbank/opensource/velero/velero: {cg: velero, min_version: "1.19"}   # 1.18 superseded by 1.19.0 (bb-age.py); the server and its AWS plugin move together
+  ironbank/opensource/velero/velero-plugin-for-aws: {cg: velero-plugin-for-aws, min_version: "1.15"}
   ironbank/opensource/mattermost/mattermost: mattermost
   # No Chainguard mattermost-operator image: scripts/bb-build.py mattermost-operator builds it from
   # upstream's source FROM the org's images; with BUILD_REGISTRY empty it stays on Iron Bank.
