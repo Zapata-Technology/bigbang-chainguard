@@ -15,27 +15,33 @@ Counts are per Iron Bank image and tag: an image Big Bang pins at two tags count
 |---|---|
 | newer major | 1 |
 | older major | 1 |
-| newer minor | 8 |
+| newer minor | 14 |
 | newer patch | 29 |
-| same | 78 |
+| same | 72 |
 | numbered differently | 9 |
 | stays on Iron Bank | 18 |
 | **total** | **144** |
 
-## Different version line (10)
+## Different version line (16)
 
 | Iron Bank image | Standard | FIPS | Source | Compared | Packages |
 |---|---|---|---|---|---|
 | `ironbank/hashicorp/vault:1.21.4` | `ghcr.io/zapata-technology/bigbang-vault:v2.2.2` | `ghcr.io/zapata-technology/bigbang-vault-fips:v2.2.2` | built here | newer major | vault |
 | `ironbank/neuvector/neuvector/scanner:6` | `neuvector-scanner:v4.338` | `neuvector-scanner-fips:v4.338` | Chainguard | older major | neuvector |
 | `ironbank/afdco/prometheus/mysqld_exporter:0.18.0` | `prometheus-mysqld-exporter-iamguarded:0.21.0` | `prometheus-mysqld-exporter-iamguarded-fips:0.21.0` | Chainguard | newer minor | fortify |
-| `ironbank/bitnami/analytics/redis-exporter:v1.86.0` | `prometheus-redis-exporter-iamguarded:1.99.0` | `prometheus-redis-exporter-iamguarded-fips:1.99.0` | Chainguard | newer minor | argocd |
+| `ironbank/bitnami/analytics/redis-exporter:v1.86.0` | `prometheus-redis-exporter-iamguarded:v1.99.0` | `prometheus-redis-exporter-iamguarded-fips:v1.99.0` | Chainguard | newer minor | argocd |
+| `ironbank/bitnami/analytics/redis-exporter:v1.97.0` | `prometheus-redis-exporter-iamguarded:v1.99.0` | `prometheus-redis-exporter-iamguarded-fips:v1.99.0` | Chainguard | newer minor | anchore-enterprise, authservice, harbor |
+| `ironbank/bitnami/analytics/redis-exporter:v1.98.0` | `prometheus-redis-exporter-iamguarded:v1.99.0` | `prometheus-redis-exporter-iamguarded-fips:v1.99.0` | Chainguard | newer minor | argocd |
 | `ironbank/container-hardening-tools/renovate/renovate:44.226.2` | `renovate:44.263.5` | `renovate-fips:44.263.5` | Chainguard | newer minor | renovate |
+| `ironbank/hashicorp/vault-csi-provider:v1.7.4` | `vault-csi-provider:v1.8.0` | `vault-csi-provider-fips:v1.8.0` | Chainguard | newer minor | vault |
+| `ironbank/hashicorp/vault/vault-k8s:v1.7.7` | `vault-k8s:v1.8.0` | `vault-k8s-fips:v1.8.0` | Chainguard | newer minor | vault |
 | `ironbank/neuvector/neuvector/controller:5.6.4` | `neuvector-controller:v5.7.0` | `neuvector-controller-fips:v5.7.0` | Chainguard | newer minor | neuvector |
 | `ironbank/neuvector/neuvector/enforcer:5.6.4` | `neuvector-enforcer:v5.7.0` | `neuvector-enforcer-fips:v5.7.0` | Chainguard | newer minor | neuvector |
 | `ironbank/neuvector/neuvector/manager:5.6.4` | `neuvector-manager:v5.7.0` | `neuvector-manager:v5.7.0` | Chainguard | newer minor | neuvector |
 | `ironbank/neuvector/neuvector/prometheus-exporter:1-1.0.16` | `neuvector-prometheus-exporter:1.1.0.0` | `neuvector-prometheus-exporter-fips:1.1.0.0` | Chainguard | newer minor | neuvector |
 | `ironbank/opensource/grafana/alloy:v1.21.3` | `grafana-alloy:v1.22.0` | `grafana-alloy-fips:v1.22.0` | Chainguard | newer minor | alloy |
+| `ironbank/opensource/velero/velero-plugin-for-aws:v1.14.4` | `velero-plugin-for-aws:v1.15.0` | `velero-plugin-for-aws-fips:v1.15.0` | Chainguard | newer minor | velero |
+| `ironbank/opensource/velero/velero:v1.18.4` | `velero:v1.19.0` | `velero-fips:v1.19.0` | Chainguard | newer minor | velero |
 
 ## Newer patch, same line (29)
 
@@ -71,15 +77,13 @@ Counts are per Iron Bank image and tag: an image Big Bang pins at two tags count
 | `ironbank/opensource/prometheus/alertmanager:v0.35.0` | `prometheus-alertmanager:0.35.1` | `prometheus-alertmanager-fips:0.35.1` | Chainguard | newer patch | monitoring |
 | `ironbank/opensource/redis/redis8-slim:8.8.0` | `redis:8.8.4` | `redis-fips:8.8.4` | Chainguard | newer patch | argocd |
 
-## Same version (78)
+## Same version (72)
 
 | Iron Bank image | Standard | FIPS | Source | Compared | Packages |
 |---|---|---|---|---|---|
 | `ironbank/afdco/docker/busybox:1.38.0` | `busybox:1.38.0` | `busybox-fips:1.38.0` | Chainguard | same | argocd, gitlab, grafana, monitoring |
 | `ironbank/big-bang/base:2.1.0` | `ghcr.io/zapata-technology/bigbang-base:2.1.0-kubectl1.36.7` | `ghcr.io/zapata-technology/bigbang-base-fips:2.1.0-kubectl1.36.7` | built here | same | alloy, anchore-enterprise, argocd, authservice, eck-operator, ek, external-secrets, fluentbit, fortify, gatekeeper, gitlab, grafana, harbor, keycloak, mimir, minio, minio-operator, monitoring, neuvector, sonarqube, tempo, twistlock, velero |
 | `ironbank/big-bang/devops-tester:1.4` | `ghcr.io/zapata-technology/bigbang-devops-tester:1.4-kubectl1.37.3` | `ghcr.io/zapata-technology/bigbang-devops-tester-fips:1.4-kubectl1.37.3` | built here | same | argocd, gitlab, harbor, kyverno-policies, minio, renovate, velero |
-| `ironbank/bitnami/analytics/redis-exporter:v1.97.0` | `prometheus-redis-exporter-iamguarded:1.97.0` | `prometheus-redis-exporter-iamguarded-fips:1.97.0` | Chainguard | same | anchore-enterprise, authservice, harbor |
-| `ironbank/bitnami/analytics/redis-exporter:v1.98.0` | `prometheus-redis-exporter-iamguarded:1.98.0` | `prometheus-redis-exporter-iamguarded-fips:1.98.0` | Chainguard | same | argocd |
 | `ironbank/elastic/eck-operator/eck-operator:3.5.0` | `eck-operator:3.5.0` | `eck-operator-fips:3.5.0` | Chainguard | same | eck-operator |
 | `ironbank/elastic/elasticsearch/elasticsearch:9.5.7` | `elasticsearch:9.5.7` | `elasticsearch-fips:9.5.7` | Chainguard | same | ek |
 | `ironbank/elastic/kibana/kibana:9.5.7` | `kibana:9.5.7` | `kibana-fips:9.5.7` | Chainguard | same | ek |
@@ -87,8 +91,6 @@ Counts are per Iron Bank image and tag: an image Big Bang pins at two tags count
 | `ironbank/fluxcd/kustomize-controller:v1.10.2` | `flux-kustomize-controller:1.10.2` | `flux-kustomize-controller-fips:1.10.2` | Chainguard | same | flux |
 | `ironbank/fluxcd/notification-controller:v1.10.1` | `flux-notification-controller:1.10.1` | `flux-notification-controller-fips:1.10.1` | Chainguard | same | flux |
 | `ironbank/fluxcd/source-controller:v1.10.2` | `flux-source-controller:1.10.2` | `flux-source-controller-fips:1.10.2` | Chainguard | same | flux |
-| `ironbank/hashicorp/vault-csi-provider:v1.7.4` | `vault-csi-provider:1.7.4` | `vault-csi-provider-fips:1.7.4` | Chainguard | same | vault |
-| `ironbank/hashicorp/vault/vault-k8s:v1.7.7` | `vault-k8s:1.7.7` | `vault-k8s-fips:1.7.7` | Chainguard | same | vault |
 | `ironbank/jetstack/cert-manager-cainjector:v1.21.3` | `cert-manager-cainjector:1.21.3` | `cert-manager-cainjector-fips:1.21.3` | Chainguard | same | cert-manager |
 | `ironbank/jetstack/cert-manager-controller:v1.21.3` | `cert-manager-controller:1.21.3` | `cert-manager-controller-fips:1.21.3` | Chainguard | same | cert-manager |
 | `ironbank/jetstack/cert-manager-webhook:v1.21.3` | `cert-manager-webhook:1.21.3` | `cert-manager-webhook-fips:1.21.3` | Chainguard | same | cert-manager |
@@ -150,8 +152,6 @@ Counts are per Iron Bank image and tag: an image Big Bang pins at two tags count
 | `ironbank/opensource/redis/redis8-slim:8.10.3` | `redis:8.10.3` | `redis-fips:8.10.3` | Chainguard | same | anchore-enterprise, argocd |
 | `ironbank/opensource/redis/redis8-slim:8.12.0` | `redis:8.12.0` | `redis-fips:8.12.0` | Chainguard | same | authservice, harbor |
 | `ironbank/opensource/thanos/thanos:v0.42.5` | `thanos:0.42.5` | `thanos-fips:0.42.5` | Chainguard | same | monitoring, thanos |
-| `ironbank/opensource/velero/velero-plugin-for-aws:v1.14.4` | `velero-plugin-for-aws:1.14.4` | `velero-plugin-for-aws-fips:1.14.4` | Chainguard | same | velero |
-| `ironbank/opensource/velero/velero:v1.18.4` | `velero:1.18.4` | `velero-fips:1.18.4` | Chainguard | same | velero |
 | `ironbank/sonarsource/sonarqube/sonarqube-community-build:26.11.0.134175-community` | `sonarqube:26.11.0.134175-community` | `sonarqube:26.11.0.134175-community` | Chainguard | same | sonarqube |
 
 ## Not compared: numbered differently, or no version in the tag (9)

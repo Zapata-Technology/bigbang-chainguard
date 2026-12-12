@@ -16,7 +16,7 @@ Generated for `cgr.dev/zapatatechnology.com`: for another org, regenerate it wit
 | anchore-enterprise | ironbank/anchore/enterprise/enterprise:6.3.0 | Iron Bank | Iron Bank | Anchore Enterprise is proprietary; vendor image only |
 | anchore-enterprise | ironbank/anchore/enterpriseui/enterpriseui:6.3.0 | Iron Bank | Iron Bank | Anchore Enterprise is proprietary; vendor image only |
 | anchore-enterprise | ironbank/big-bang/base:2.1.0 | ghcr.io/zapata-technology/bigbang-base:2.1.0-kubectl1.36.7 | ghcr.io/zapata-technology/bigbang-base-fips:2.1.0-kubectl1.36.7 | built FROM the org's images by scripts/bb-build.py base |
-| anchore-enterprise | ironbank/bitnami/analytics/redis-exporter:v1.97.0 | prometheus-redis-exporter-iamguarded:1.97.0 | prometheus-redis-exporter-iamguarded-fips:1.97.0 |  |
+| anchore-enterprise | ironbank/bitnami/analytics/redis-exporter:v1.97.0 | prometheus-redis-exporter-iamguarded:v1.99.0 | prometheus-redis-exporter-iamguarded-fips:v1.99.0 | prometheus-redis-exporter-iamguarded: Iron Bank v1.97.0 is below min_version 1.99; newest release; prometheus-redis-exporter-iamguarded-fips: Iron Bank v1.97.0 is below min_version 1.99; newest release |
 | anchore-enterprise | ironbank/opensource/kubernetes/kubectl:v1.37 | kubectl:1.37-dev | kubectl-fips:1.37-dev |  |
 | anchore-enterprise | ironbank/opensource/redis/redis8-slim:8.10.3 | redis:8.10.3 | redis-fips:8.10.3 |  |
 | argocd | ironbank/afdco/docker/busybox:1.38.0 | busybox:1.38.0 | busybox-fips:1.38.0 |  |
@@ -24,15 +24,15 @@ Generated for `cgr.dev/zapatatechnology.com`: for another org, regenerate it wit
 | argocd | ironbank/big-bang/base:2.1.0 | ghcr.io/zapata-technology/bigbang-base:2.1.0-kubectl1.36.7 | ghcr.io/zapata-technology/bigbang-base-fips:2.1.0-kubectl1.36.7 | built FROM the org's images by scripts/bb-build.py base |
 | argocd | ironbank/big-bang/cypress:16.2.1 | Iron Bank | Iron Bank | Big Bang CI test image (bbtests); built on cypress/included, which Chainguard does not publish |
 | argocd | ironbank/big-bang/devops-tester:1.4 | ghcr.io/zapata-technology/bigbang-devops-tester:1.4-kubectl1.37.3 | ghcr.io/zapata-technology/bigbang-devops-tester-fips:1.4-kubectl1.37.3 | built FROM the org's images by scripts/bb-build.py devops-tester |
-| argocd | ironbank/bitnami/analytics/redis-exporter:v1.86.0 | prometheus-redis-exporter-iamguarded:1.99.0 | prometheus-redis-exporter-iamguarded-fips:1.99.0 | prometheus-redis-exporter-iamguarded: MINOR AHEAD: org has no 1.86.x; using 1.99.0 (Iron Bank v1.86.0); prometheus-redis-exporter-iamguarded-fips: MINOR AHEAD: org has no 1.86.x; using 1.99.0 (Iron Bank v1.86.0) |
-| argocd | ironbank/bitnami/analytics/redis-exporter:v1.98.0 | prometheus-redis-exporter-iamguarded:1.98.0 | prometheus-redis-exporter-iamguarded-fips:1.98.0 |  |
+| argocd | ironbank/bitnami/analytics/redis-exporter:v1.86.0 | prometheus-redis-exporter-iamguarded:v1.99.0 | prometheus-redis-exporter-iamguarded-fips:v1.99.0 | prometheus-redis-exporter-iamguarded: Iron Bank v1.86.0 is below min_version 1.99; newest release; prometheus-redis-exporter-iamguarded-fips: Iron Bank v1.86.0 is below min_version 1.99; newest release |
+| argocd | ironbank/bitnami/analytics/redis-exporter:v1.98.0 | prometheus-redis-exporter-iamguarded:v1.99.0 | prometheus-redis-exporter-iamguarded-fips:v1.99.0 | prometheus-redis-exporter-iamguarded: Iron Bank v1.98.0 is below min_version 1.99; newest release; prometheus-redis-exporter-iamguarded-fips: Iron Bank v1.98.0 is below min_version 1.99; newest release |
 | argocd | ironbank/opensource/dexidp/dex:v2.46.1 | dex:2.46.1 | dex-fips:2.46.1 |  |
 | argocd | ironbank/opensource/haproxy/haproxy-latest:3.3.10 | haproxy:3.3.19 | haproxy:3.3.19 | haproxy: Iron Bank 3.3.10 -> newest 3.3 patch; no FIPS variant; FIPS overlay keeps the standard image |
 | argocd | ironbank/opensource/redis/redis8-slim:8.10.3 | redis:8.10.3 | redis-fips:8.10.3 |  |
 | argocd | ironbank/opensource/redis/redis8-slim:8.8.0 | redis:8.8.4 | redis-fips:8.8.4 | redis: Iron Bank 8.8.0 -> newest 8.8 patch; redis-fips: Iron Bank 8.8.0 -> newest 8.8 patch |
 | argocd | ironbank/opensource/shellcheck/shellcheck:v0.11.0 | Iron Bank | Iron Bank | redis-ha's helm test image (helm test only) |
 | authservice | ironbank/big-bang/base:2.1.0 | ghcr.io/zapata-technology/bigbang-base:2.1.0-kubectl1.36.7 | ghcr.io/zapata-technology/bigbang-base-fips:2.1.0-kubectl1.36.7 | built FROM the org's images by scripts/bb-build.py base |
-| authservice | ironbank/bitnami/analytics/redis-exporter:v1.97.0 | prometheus-redis-exporter-iamguarded:1.97.0 | prometheus-redis-exporter-iamguarded-fips:1.97.0 |  |
+| authservice | ironbank/bitnami/analytics/redis-exporter:v1.97.0 | prometheus-redis-exporter-iamguarded:v1.99.0 | prometheus-redis-exporter-iamguarded-fips:v1.99.0 | prometheus-redis-exporter-iamguarded: Iron Bank v1.97.0 is below min_version 1.99; newest release; prometheus-redis-exporter-iamguarded-fips: Iron Bank v1.97.0 is below min_version 1.99; newest release |
 | authservice | ironbank/istio-ecosystem/authservice:1.1.8 | authservice:1.1.11 | authservice-fips:1.1.11 | authservice: Iron Bank 1.1.8 -> newest 1.1 patch; authservice-fips: Iron Bank 1.1.8 -> newest 1.1 patch |
 | authservice | ironbank/opensource/redis/redis8-slim:8.12.0 | redis:8.12.0 | redis-fips:8.12.0 |  |
 | cert-manager | ironbank/jetstack/cert-manager-cainjector:v1.21.3 | cert-manager-cainjector:1.21.3 | cert-manager-cainjector-fips:1.21.3 |  |
@@ -102,7 +102,7 @@ Generated for `cgr.dev/zapatatechnology.com`: for another org, regenerate it wit
 | grafana | ironbank/opensource/grafana/grafana-image-renderer:v5.12.11 | grafana-image-renderer:5.12.12 | grafana-image-renderer:5.12.12 | grafana-image-renderer: Iron Bank v5.12.11 -> newest 5.12 patch; no FIPS variant; FIPS overlay keeps the standard image |
 | harbor | ironbank/big-bang/base:2.1.0 | ghcr.io/zapata-technology/bigbang-base:2.1.0-kubectl1.36.7 | ghcr.io/zapata-technology/bigbang-base-fips:2.1.0-kubectl1.36.7 | built FROM the org's images by scripts/bb-build.py base |
 | harbor | ironbank/big-bang/devops-tester:1.4 | ghcr.io/zapata-technology/bigbang-devops-tester:1.4-kubectl1.37.3 | ghcr.io/zapata-technology/bigbang-devops-tester-fips:1.4-kubectl1.37.3 | built FROM the org's images by scripts/bb-build.py devops-tester |
-| harbor | ironbank/bitnami/analytics/redis-exporter:v1.97.0 | prometheus-redis-exporter-iamguarded:1.97.0 | prometheus-redis-exporter-iamguarded-fips:1.97.0 |  |
+| harbor | ironbank/bitnami/analytics/redis-exporter:v1.97.0 | prometheus-redis-exporter-iamguarded:v1.99.0 | prometheus-redis-exporter-iamguarded-fips:v1.99.0 | prometheus-redis-exporter-iamguarded: Iron Bank v1.97.0 is below min_version 1.99; newest release; prometheus-redis-exporter-iamguarded-fips: Iron Bank v1.97.0 is below min_version 1.99; newest release |
 | harbor | ironbank/opensource/goharbor/harbor-core:v2.16.0 | harbor-core:2.16.0 | harbor-core-fips:2.16.0 |  |
 | harbor | ironbank/opensource/goharbor/harbor-exporter:v2.16.0 | harbor-exporter:2.16.0 | harbor-exporter-fips:2.16.0 |  |
 | harbor | ironbank/opensource/goharbor/harbor-jobservice:v2.16.0 | harbor-jobservice:2.16.0 | harbor-jobservice-fips:2.16.0 |  |
@@ -211,13 +211,13 @@ Generated for `cgr.dev/zapatatechnology.com`: for another org, regenerate it wit
 | twistlock | ironbank/opensource/kubernetes/kubectl:v1.37 | kubectl:1.37-dev | kubectl-fips:1.37-dev |  |
 | twistlock | ironbank/twistlock/console/console:34.05.168 | Iron Bank | Iron Bank | Prisma Cloud (Twistlock) is proprietary; vendor image only |
 | twistlock | ironbank/twistlock/defender/defender:34.05.168 | Iron Bank | Iron Bank | Prisma Cloud (Twistlock) is proprietary; vendor image only |
-| vault | ironbank/hashicorp/vault-csi-provider:v1.7.4 | vault-csi-provider:1.7.4 | vault-csi-provider-fips:1.7.4 |  |
-| vault | ironbank/hashicorp/vault/vault-k8s:v1.7.7 | vault-k8s:1.7.7 | vault-k8s-fips:1.7.7 |  |
+| vault | ironbank/hashicorp/vault-csi-provider:v1.7.4 | vault-csi-provider:v1.8.0 | vault-csi-provider-fips:v1.8.0 | vault-csi-provider: Iron Bank v1.7.4 is below min_version 1.8; newest release; vault-csi-provider-fips: Iron Bank v1.7.4 is below min_version 1.8; newest release |
+| vault | ironbank/hashicorp/vault/vault-k8s:v1.7.7 | vault-k8s:v1.8.0 | vault-k8s-fips:v1.8.0 | vault-k8s: Iron Bank v1.7.7 is below min_version 1.8; newest release; vault-k8s-fips: Iron Bank v1.7.7 is below min_version 1.8; newest release |
 | vault | ironbank/hashicorp/vault:1.21.4 | ghcr.io/zapata-technology/bigbang-vault:v2.2.2 | ghcr.io/zapata-technology/bigbang-vault-fips:v2.2.2 | built FROM the org's images by scripts/bb-build.py vault; VERSION DIFFERS from Big Bang's 1.21.4 |
 | velero | ironbank/big-bang/base:2.1.0 | ghcr.io/zapata-technology/bigbang-base:2.1.0-kubectl1.36.7 | ghcr.io/zapata-technology/bigbang-base-fips:2.1.0-kubectl1.36.7 | built FROM the org's images by scripts/bb-build.py base |
 | velero | ironbank/big-bang/devops-tester:1.4 | ghcr.io/zapata-technology/bigbang-devops-tester:1.4-kubectl1.37.3 | ghcr.io/zapata-technology/bigbang-devops-tester-fips:1.4-kubectl1.37.3 | built FROM the org's images by scripts/bb-build.py devops-tester |
-| velero | ironbank/opensource/velero/velero-plugin-for-aws:v1.14.4 | velero-plugin-for-aws:1.14.4 | velero-plugin-for-aws-fips:1.14.4 |  |
-| velero | ironbank/opensource/velero/velero:v1.18.4 | velero:1.18.4 | velero-fips:1.18.4 |  |
+| velero | ironbank/opensource/velero/velero-plugin-for-aws:v1.14.4 | velero-plugin-for-aws:v1.15.0 | velero-plugin-for-aws-fips:v1.15.0 | velero-plugin-for-aws: Iron Bank v1.14.4 is below min_version 1.15; newest release; velero-plugin-for-aws-fips: Iron Bank v1.14.4 is below min_version 1.15; newest release |
+| velero | ironbank/opensource/velero/velero:v1.18.4 | velero:v1.19.0 | velero-fips:v1.19.0 | velero: Iron Bank v1.18.4 is below min_version 1.19; newest release; velero-fips: Iron Bank v1.18.4 is below min_version 1.19; newest release |
 | ztunnel | ironbank/opensource/istio/ztunnel:1.32.0 | ztunnel:1.32.0 | ztunnel-fips:1.32.0 |  |
 
 ## Stays on Iron Bank (17)
@@ -243,14 +243,13 @@ image and tag, so an image pinned at two tags (Cypress) is two rows there and on
 - `ironbank/twistlock/console/console`: Prisma Cloud (Twistlock) is proprietary; vendor image only
 - `ironbank/twistlock/defender/defender`: Prisma Cloud (Twistlock) is proprietary; vendor image only
 
-## Version differences (7)
+## Version differences (6)
 
 Big Bang tests each package with the Iron Bank version it pins. These images run a
 different version because the org has nothing on that MAJOR.MINOR line (the org syncs
 Chainguard's current release lines). Test these packages before production, or run
 `bb-convert.py --strict-versions` to refuse them.
 
-- argocd: `ironbank/bitnami/analytics/redis-exporter:v1.86.0` -> `prometheus-redis-exporter-iamguarded:1.99.0` (newer minor)
 - fortify: `ironbank/afdco/prometheus/mysqld_exporter:0.18.0` -> `prometheus-mysqld-exporter-iamguarded:0.21.0` (newer minor)
 - neuvector: `ironbank/neuvector/neuvector/prometheus-exporter:1-1.0.16` -> `neuvector-prometheus-exporter:1.1.0.0` (newer minor)
 - renovate: `ironbank/container-hardening-tools/renovate/renovate:44.226.2` -> `renovate:44.263.5` (newer minor)

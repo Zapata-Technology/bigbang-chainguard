@@ -5,8 +5,8 @@
 ironbank:
   image: ironbank/opensource/grafana/tempo-query:3.1.1
   source: https://repo1.dso.mil/dsop/opensource/grafana/tempo-query
-  commit: 15077ab41a2d6d74140f11294ff0ab6678513801
-  upstream: 3.1.1
+  commit: 5a34711d4efb58d7e8eadc9ad9fdb894488c5bc5
+  upstream: 3.1.2
   binary: /tempo-query
   user: tempo-query:tempo-query
   uid: 10001:10001

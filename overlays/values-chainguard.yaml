@@ -56,7 +56,7 @@ packages:
         images:
         - digest: sha256:a53a99e26dcb3b1103d7b1f5b67bf0af38262fd2a37afcaed5e70008f8666249
           name: cgr.dev/zapatatechnology.com/kubectl
-        - digest: sha256:ead4c9ae4e70d301efdc499c1e5dd5c0ce4c15e7900d3165e072fe040baaca04
+        - digest: sha256:2ab21edfc0a58cf2c6aaf674393102b23d3a65b6e3dbc9fa78aa790c24599a16
           name: cgr.dev/zapatatechnology.com/prometheus-redis-exporter-iamguarded
         - digest: sha256:240d3f7aba4d00b6e875604a91d73a43569b5141d1887d2b3c604907a6fcbbfe
           name: cgr.dev/zapatatechnology.com/redis
@@ -75,7 +75,7 @@ packages:
             image:
               registry: cgr.dev/zapatatechnology.com
               repository: prometheus-redis-exporter-iamguarded
-              tag: 1.97.0
+              tag: v1.99.0
       upstream:
         kubectlImage: cgr.dev/zapatatechnology.com/kubectl:1.37-dev
       waitJob:
@@ -118,7 +118,7 @@ packages:
             image:
               registry: cgr.dev/zapatatechnology.com
               repository: prometheus-redis-exporter-iamguarded
-              tag: 1.98.0
+              tag: v1.99.0
       upgradeJob:
         image:
           repository: ghcr.io/zapata-technology/bigbang-base
@@ -132,14 +132,14 @@ packages:
           exporter:
             image:
               repository: cgr.dev/zapatatechnology.com/prometheus-redis-exporter-iamguarded
-              tag: 1.98.0
+              tag: v1.99.0
           image:
             repository: cgr.dev/zapatatechnology.com/redis
             tag: 8.10.3
         redis-ha:
           exporter:
             image: cgr.dev/zapatatechnology.com/prometheus-redis-exporter-iamguarded
-            tag: 1.99.0
+            tag: v1.99.0
           haproxy:
             image:
               repository: cgr.dev/zapatatechnology.com/haproxy
@@ -157,7 +157,7 @@ packages:
         images:
         - digest: sha256:f32bd759128907c5a2ae484d012eb20a4cd9321099f63495ae3285b8f899c764
           name: cgr.dev/zapatatechnology.com/authservice
-        - digest: sha256:ead4c9ae4e70d301efdc499c1e5dd5c0ce4c15e7900d3165e072fe040baaca04
+        - digest: sha256:2ab21edfc0a58cf2c6aaf674393102b23d3a65b6e3dbc9fa78aa790c24599a16
           name: cgr.dev/zapatatechnology.com/prometheus-redis-exporter-iamguarded
         - digest: sha256:546e218d77ba6e538712c13492c2b7c4415fe5eb48291fb6a6bf5cf7258b1083
           name: cgr.dev/zapatatechnology.com/redis
@@ -179,7 +179,7 @@ packages:
             image:
               registry: cgr.dev/zapatatechnology.com
               repository: prometheus-redis-exporter-iamguarded
-              tag: 1.97.0
+              tag: v1.99.0
   certManager:
     postRenderers:
     - kustomize:
@@ -694,7 +694,7 @@ packages:
           name: cgr.dev/zapatatechnology.com/nginx
         - digest: sha256:95b236265aee30f8ada876dc548aa44a5c5b22fbc77e7a06a7fa770af7fa14aa
           name: cgr.dev/zapatatechnology.com/postgres
-        - digest: sha256:ead4c9ae4e70d301efdc499c1e5dd5c0ce4c15e7900d3165e072fe040baaca04
+        - digest: sha256:2ab21edfc0a58cf2c6aaf674393102b23d3a65b6e3dbc9fa78aa790c24599a16
           name: cgr.dev/zapatatechnology.com/prometheus-redis-exporter-iamguarded
         - digest: sha256:546e218d77ba6e538712c13492c2b7c4415fe5eb48291fb6a6bf5cf7258b1083
           name: cgr.dev/zapatatechnology.com/redis
@@ -723,7 +723,7 @@ packages:
             image:
               registry: cgr.dev/zapatatechnology.com
               repository: prometheus-redis-exporter-iamguarded
-              tag: 1.97.0
+              tag: v1.99.0
       upstream:
         core:
           image:
@@ -1586,9 +1586,9 @@ packages:
     postRenderers:
     - kustomize:
         images:
-        - digest: sha256:c27459c2019245646c5caba4356a89a2eedcac5be2be6612ae25d85c394e9d48
+        - digest: sha256:d22c92c75454c86f7c908186aa34ec97ccf440cd411b251775993f49a89fc033
           name: cgr.dev/zapatatechnology.com/vault-csi-provider
-        - digest: sha256:20919ff679fffce354267969156b05bc9d1b657bf0897e92d379c43b7f82f575
+        - digest: sha256:fb1a85b93afa3ef16e514d7984edf47d257f639990a8083751c6dd8fbf578a12
           name: cgr.dev/zapatatechnology.com/vault-k8s
         - digest: sha256:d5149c6c575b98b2625ab1d4d3ad0867500a6586f6f6f2e9ae3b4ab7b783590b
           name: ghcr.io/zapata-technology/bigbang-vault
@@ -1604,14 +1604,14 @@ packages:
               tag: v2.2.2
           image:
             repository: cgr.dev/zapatatechnology.com/vault-csi-provider
-            tag: 1.7.4
+            tag: v1.8.0
         injector:
           agentImage:
             repository: ghcr.io/zapata-technology/bigbang-vault
             tag: v2.2.2
           image:
             repository: cgr.dev/zapatatechnology.com/vault-k8s
-            tag: 1.7.7
+            tag: v1.8.0
         server:
           image:
             repository: ghcr.io/zapata-technology/bigbang-vault
@@ -1620,9 +1620,9 @@ packages:
     postRenderers:
     - kustomize:
         images:
-        - digest: sha256:11814cce525b42599aea348aadbec69861beb405da0a537d649a538b1b18458e
+        - digest: sha256:c7a382988916fec07dae5b0370ff7e4fb6c0320a980b621df8a681195a287e0d
           name: cgr.dev/zapatatechnology.com/velero
-        - digest: sha256:7235c8265bb6c23d464a6f2c61d82a034867473244853420e62686ba5cdf571b
+        - digest: sha256:91d5bc1fcffcd7be852c0c037b6014743f4634c1cdaa374c4bece96519bf51a5
           name: cgr.dev/zapatatechnology.com/velero-plugin-for-aws
         - digest: sha256:e06e8fbba19cfc4648df10dc757ef0b3156c13422dd4b8dbcbd30ab9ef662c91
           name: ghcr.io/zapata-technology/bigbang-base
@@ -1635,9 +1635,9 @@ packages:
       upstream:
         image:
           repository: cgr.dev/zapatatechnology.com/velero
-          tag: 1.18.4
+          tag: v1.19.0
         initContainers:
-        - image: cgr.dev/zapatatechnology.com/velero-plugin-for-aws:1.14.4
+        - image: cgr.dev/zapatatechnology.com/velero-plugin-for-aws:v1.15.0
           imagePullPolicy: Always
           name: velero-plugin-for-aws
           resources:
