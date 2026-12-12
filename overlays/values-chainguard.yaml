@@ -96,7 +96,7 @@ packages:
           name: cgr.dev/zapatatechnology.com/haproxy
         - digest: sha256:5e7699b59b0127d1352a6a0772c0c9c34880d89a8678861c0f7c2c6ce9b1f986
           name: ghcr.io/zapata-technology/bigbang-base
-        - digest: sha256:3c34d705848ed1da92fb775379311e74270fa6b5cc4964367d3b4f3d228f8b63
+        - digest: sha256:126ca76844e80203a5e808c3b9741f7362208216321953ae8841a207e4ddb239
           name: ghcr.io/zapata-technology/bigbang-devops-tester
     values:
       bbtests:
@@ -476,7 +476,7 @@ packages:
           name: cgr.dev/zapatatechnology.com/nginx
         - digest: sha256:5e7699b59b0127d1352a6a0772c0c9c34880d89a8678861c0f7c2c6ce9b1f986
           name: ghcr.io/zapata-technology/bigbang-base
-        - digest: sha256:3c34d705848ed1da92fb775379311e74270fa6b5cc4964367d3b4f3d228f8b63
+        - digest: sha256:126ca76844e80203a5e808c3b9741f7362208216321953ae8841a207e4ddb239
           name: ghcr.io/zapata-technology/bigbang-devops-tester
         patches:
         - patch: '[{"op": "add", "path": "/spec/progressDeadlineSeconds", "value": 2400}]'
@@ -625,7 +625,7 @@ packages:
           name: cgr.dev/zapatatechnology.com/k8s-sidecar
         - digest: sha256:5e7699b59b0127d1352a6a0772c0c9c34880d89a8678861c0f7c2c6ce9b1f986
           name: ghcr.io/zapata-technology/bigbang-base
-        - digest: sha256:a5ba0e4498f10b9e14a3157252806e445a65017c4bf237ce6f71668740a1ebc0
+        - digest: sha256:ef4b87792a07fa660c9870400574db86b2487efeb8ee1175d94deac86abcc102
           name: ghcr.io/zapata-technology/bigbang-grafana-plugins
     values:
       autoRollingUpgrade:
@@ -700,7 +700,7 @@ packages:
           name: cgr.dev/zapatatechnology.com/redis
         - digest: sha256:5e7699b59b0127d1352a6a0772c0c9c34880d89a8678861c0f7c2c6ce9b1f986
           name: ghcr.io/zapata-technology/bigbang-base
-        - digest: sha256:3c34d705848ed1da92fb775379311e74270fa6b5cc4964367d3b4f3d228f8b63
+        - digest: sha256:126ca76844e80203a5e808c3b9741f7362208216321953ae8841a207e4ddb239
           name: ghcr.io/zapata-technology/bigbang-devops-tester
     values:
       bbtests:
@@ -988,7 +988,7 @@ packages:
         images:
         - digest: sha256:a53a99e26dcb3b1103d7b1f5b67bf0af38262fd2a37afcaed5e70008f8666249
           name: cgr.dev/zapatatechnology.com/kubectl
-        - digest: sha256:3c34d705848ed1da92fb775379311e74270fa6b5cc4964367d3b4f3d228f8b63
+        - digest: sha256:126ca76844e80203a5e808c3b9741f7362208216321953ae8841a207e4ddb239
           name: ghcr.io/zapata-technology/bigbang-devops-tester
         patches:
         - patch: '[{"op": "replace", "path": "/spec/template/spec/containers/0/command", "value": ["/bin/bash", "-c", "if
@@ -1136,7 +1136,7 @@ packages:
     postRenderers:
     - kustomize:
         images:
-        - digest: sha256:e02b0744c543c5581c0c236e82bb31660d720e47c65fc8c21b19234a6a1cb632
+        - digest: sha256:cc1dead4fdfb8a50f251cc59aa7624299ca16ce3199412b5db922050a4deeae0
           name: ghcr.io/zapata-technology/bigbang-mattermost-operator
     values:
       image:
@@ -1212,7 +1212,7 @@ packages:
           name: cgr.dev/zapatatechnology.com/kubectl
         - digest: sha256:5e7699b59b0127d1352a6a0772c0c9c34880d89a8678861c0f7c2c6ce9b1f986
           name: ghcr.io/zapata-technology/bigbang-base
-        - digest: sha256:3c34d705848ed1da92fb775379311e74270fa6b5cc4964367d3b4f3d228f8b63
+        - digest: sha256:126ca76844e80203a5e808c3b9741f7362208216321953ae8841a207e4ddb239
           name: ghcr.io/zapata-technology/bigbang-devops-tester
     values:
       bbtests:
@@ -1232,9 +1232,9 @@ packages:
         images:
         - digest: sha256:5e7699b59b0127d1352a6a0772c0c9c34880d89a8678861c0f7c2c6ce9b1f986
           name: ghcr.io/zapata-technology/bigbang-base
-        - digest: sha256:64435c02d2e3c9bace4c514aacbb130a5878686cbc947d959eec5dc2af48d023
+        - digest: sha256:91f22b95760abf1ddc5a66043dc1180eecddec5a01299bf118067a9d6af176c3
           name: ghcr.io/zapata-technology/bigbang-minio-operator
-        - digest: sha256:067589dcb2ae657705b2d69e394584f2cb2f67d995f477ba62cc692ef3c4f644
+        - digest: sha256:b7b68d89c76e9e5398a822b313f740e6846ea8e50456da7a63dc3c19a3d83016
           name: ghcr.io/zapata-technology/bigbang-minio-operator-sidecar
     values:
       tenantPatchJob:
@@ -1285,7 +1285,7 @@ packages:
           name: cgr.dev/zapatatechnology.com/thanos
         - digest: sha256:5e7699b59b0127d1352a6a0772c0c9c34880d89a8678861c0f7c2c6ce9b1f986
           name: ghcr.io/zapata-technology/bigbang-base
-        - digest: sha256:a5ba0e4498f10b9e14a3157252806e445a65017c4bf237ce6f71668740a1ebc0
+        - digest: sha256:ef4b87792a07fa660c9870400574db86b2487efeb8ee1175d94deac86abcc102
           name: ghcr.io/zapata-technology/bigbang-grafana-plugins
     values:
       bbtests:
@@ -1475,7 +1475,7 @@ packages:
           name: cgr.dev/zapatatechnology.com/kubectl
         - digest: sha256:c0f08060d3b7e912bfee33846810d2881412799952b4f654c1c1fb9ed45d458d
           name: cgr.dev/zapatatechnology.com/renovate
-        - digest: sha256:3c34d705848ed1da92fb775379311e74270fa6b5cc4964367d3b4f3d228f8b63
+        - digest: sha256:126ca76844e80203a5e808c3b9741f7362208216321953ae8841a207e4ddb239
           name: ghcr.io/zapata-technology/bigbang-devops-tester
     values:
       bbtests:
@@ -1498,7 +1498,7 @@ packages:
           name: cgr.dev/zapatatechnology.com/sonarqube
         - digest: sha256:5e7699b59b0127d1352a6a0772c0c9c34880d89a8678861c0f7c2c6ce9b1f986
           name: ghcr.io/zapata-technology/bigbang-base
-        - digest: sha256:15c245d1b678354ed19c5714dc600ffa869571a88438bcb1016f617894c3f9e8
+        - digest: sha256:43a0ed2cb8a53affaddc33ca7ebed7335ce6c07a2a0504806b5b723e6809af8f
           name: ghcr.io/zapata-technology/bigbang-jmx-exporter
     values:
       curlContainerImage: ghcr.io/zapata-technology/bigbang-base:2.1.0-kubectl1.36.7
@@ -1522,7 +1522,7 @@ packages:
           name: cgr.dev/zapatatechnology.com/tempo
         - digest: sha256:5e7699b59b0127d1352a6a0772c0c9c34880d89a8678861c0f7c2c6ce9b1f986
           name: ghcr.io/zapata-technology/bigbang-base
-        - digest: sha256:683d10d4bff8458bb0b8a849c01402085ba20137e83c241616a4f9d16483b7f2
+        - digest: sha256:a2963551e3cc6de50f888ebba8c00b3e5c1f7f0e58c8d26be2b6c95e0922c20a
           name: ghcr.io/zapata-technology/bigbang-tempo-query
     values:
       bbtests:
@@ -1590,7 +1590,7 @@ packages:
           name: cgr.dev/zapatatechnology.com/vault-csi-provider
         - digest: sha256:fb1a85b93afa3ef16e514d7984edf47d257f639990a8083751c6dd8fbf578a12
           name: cgr.dev/zapatatechnology.com/vault-k8s
-        - digest: sha256:cf4c8e239986c4536217c0534974c4211ab441d1ebfaaa1280a6358043942460
+        - digest: sha256:2969f58648426e321fbf4ec484faa499c5f74d60e24534d78833c7353e58a036
           name: ghcr.io/zapata-technology/bigbang-vault
     values:
       bbtests:
@@ -1626,7 +1626,7 @@ packages:
           name: cgr.dev/zapatatechnology.com/velero-plugin-for-aws
         - digest: sha256:5e7699b59b0127d1352a6a0772c0c9c34880d89a8678861c0f7c2c6ce9b1f986
           name: ghcr.io/zapata-technology/bigbang-base
-        - digest: sha256:3c34d705848ed1da92fb775379311e74270fa6b5cc4964367d3b4f3d228f8b63
+        - digest: sha256:126ca76844e80203a5e808c3b9741f7362208216321953ae8841a207e4ddb239
           name: ghcr.io/zapata-technology/bigbang-devops-tester
     values:
       bbtests:
