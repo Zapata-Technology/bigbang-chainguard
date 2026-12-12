@@ -56,7 +56,7 @@ packages:
         images:
         - digest: sha256:35752b081ab0ff71ed2b64a062d9110c8fdb772fa6dc2f054a0b39c313875c4f
           name: cgr.dev/zapatatechnology.com/kubectl-fips
-        - digest: sha256:45767b7d68bc7326cb18da11cc77b430fce082760d54d555c5daa0bd39c0705e
+        - digest: sha256:b66aba36261bdef223c378f35b8277cf9fb2d7d45f7e9ced4c223ea6ce6cfb38
           name: cgr.dev/zapatatechnology.com/prometheus-redis-exporter-iamguarded-fips
         - digest: sha256:7ab0909816e62412aa6513ed4c6d4e573e752517392125289b1906453df04746
           name: cgr.dev/zapatatechnology.com/redis-fips
@@ -75,7 +75,7 @@ packages:
             image:
               registry: cgr.dev/zapatatechnology.com
               repository: prometheus-redis-exporter-iamguarded-fips
-              tag: 1.97.0
+              tag: v1.99.0
       upstream:
         kubectlImage: cgr.dev/zapatatechnology.com/kubectl-fips:1.37-dev
       waitJob:
@@ -118,7 +118,7 @@ packages:
             image:
               registry: cgr.dev/zapatatechnology.com
               repository: prometheus-redis-exporter-iamguarded-fips
-              tag: 1.98.0
+              tag: v1.99.0
       upgradeJob:
         image:
           repository: ghcr.io/zapata-technology/bigbang-base-fips
@@ -132,14 +132,14 @@ packages:
           exporter:
             image:
               repository: cgr.dev/zapatatechnology.com/prometheus-redis-exporter-iamguarded-fips
-              tag: 1.98.0
+              tag: v1.99.0
           image:
             repository: cgr.dev/zapatatechnology.com/redis-fips
             tag: 8.10.3
         redis-ha:
           exporter:
             image: cgr.dev/zapatatechnology.com/prometheus-redis-exporter-iamguarded-fips
-            tag: 1.99.0
+            tag: v1.99.0
           haproxy:
             image:
               repository: cgr.dev/zapatatechnology.com/haproxy
@@ -157,7 +157,7 @@ packages:
         images:
         - digest: sha256:bbeedb7cd624c9dede8b74c549c2cffbf1f6a3c1472e7af3a29dc4a521086cf3
           name: cgr.dev/zapatatechnology.com/authservice-fips
-        - digest: sha256:45767b7d68bc7326cb18da11cc77b430fce082760d54d555c5daa0bd39c0705e
+        - digest: sha256:b66aba36261bdef223c378f35b8277cf9fb2d7d45f7e9ced4c223ea6ce6cfb38
           name: cgr.dev/zapatatechnology.com/prometheus-redis-exporter-iamguarded-fips
         - digest: sha256:52a819431de563d5bf7575c4cd898c0b8757ee3bd9f3fabf2bbe6944e0c7f801
           name: cgr.dev/zapatatechnology.com/redis-fips
@@ -179,7 +179,7 @@ packages:
             image:
               registry: cgr.dev/zapatatechnology.com
               repository: prometheus-redis-exporter-iamguarded-fips
-              tag: 1.97.0
+              tag: v1.99.0
   certManager:
     postRenderers:
     - kustomize:
@@ -686,7 +686,7 @@ packages:
           name: cgr.dev/zapatatechnology.com/nginx-fips
         - digest: sha256:9e9ee7d401c858f5ca0fed982961e21d224dde33078f66793bfce2e28caa9953
           name: cgr.dev/zapatatechnology.com/postgres-fips
-        - digest: sha256:45767b7d68bc7326cb18da11cc77b430fce082760d54d555c5daa0bd39c0705e
+        - digest: sha256:b66aba36261bdef223c378f35b8277cf9fb2d7d45f7e9ced4c223ea6ce6cfb38
           name: cgr.dev/zapatatechnology.com/prometheus-redis-exporter-iamguarded-fips
         - digest: sha256:52a819431de563d5bf7575c4cd898c0b8757ee3bd9f3fabf2bbe6944e0c7f801
           name: cgr.dev/zapatatechnology.com/redis-fips
@@ -715,7 +715,7 @@ packages:
             image:
               registry: cgr.dev/zapatatechnology.com
               repository: prometheus-redis-exporter-iamguarded-fips
-              tag: 1.97.0
+              tag: v1.99.0
       upstream:
         core:
           image:
@@ -1257,7 +1257,7 @@ packages:
           name: cgr.dev/zapatatechnology.com/prometheus-blackbox-exporter-fips
         - digest: sha256:f6d0314291d6013a33007c3b81ca9e5881b98729991d807024f612ce52cfca19
           name: cgr.dev/zapatatechnology.com/prometheus-config-reloader-fips
-        - digest: sha256:7db891f2e02c035eada60402c4155c528a405a941a056b4dea825f21a48cdd3b
+        - digest: sha256:32908326806699c85d487b1bfd03b9cbae46d0232557c47e6e45cf2b02d834a0
           name: cgr.dev/zapatatechnology.com/prometheus-fips
         - digest: sha256:6464c12806c6e0605110ffb1a469f60067a481e03559cad799532f527252f89c
           name: cgr.dev/zapatatechnology.com/prometheus-node-exporter-fips
@@ -1350,7 +1350,7 @@ packages:
             image:
               registry: cgr.dev/zapatatechnology.com
               repository: prometheus-fips
-              sha: 7db891f2e02c035eada60402c4155c528a405a941a056b4dea825f21a48cdd3b
+              sha: 32908326806699c85d487b1bfd03b9cbae46d0232557c47e6e45cf2b02d834a0
               tag: 3.16.0
         prometheus-node-exporter:
           image:
@@ -1570,9 +1570,9 @@ packages:
     postRenderers:
     - kustomize:
         images:
-        - digest: sha256:b261674cd142affede3f678bc694cbf322d9ce54765519aaee7aecec47520fee
+        - digest: sha256:74f68c4b4460a662f0316c242d8b3b00a38f9d545a10b3a6825292e0da4d7393
           name: cgr.dev/zapatatechnology.com/vault-csi-provider-fips
-        - digest: sha256:2b2bc3c5f5fe6ced9ebd7f82335153df3a054dab54d855d24cc75c4bacafda3a
+        - digest: sha256:62e509b110c89ef77b019e00cdba39f2b61fbc7304244816b7b28ed8c09a30ed
           name: cgr.dev/zapatatechnology.com/vault-k8s-fips
         - digest: sha256:1dd7b929120da2af87a53712322c965c73184bd23ddd885ae740c75e0740f45c
           name: ghcr.io/zapata-technology/bigbang-vault-fips
@@ -1588,14 +1588,14 @@ packages:
               tag: v2.2.2
           image:
             repository: cgr.dev/zapatatechnology.com/vault-csi-provider-fips
-            tag: 1.7.4
+            tag: v1.8.0
         injector:
           agentImage:
             repository: ghcr.io/zapata-technology/bigbang-vault-fips
             tag: v2.2.2
           image:
             repository: cgr.dev/zapatatechnology.com/vault-k8s-fips
-            tag: 1.7.7
+            tag: v1.8.0
         server:
           image:
             repository: ghcr.io/zapata-technology/bigbang-vault-fips
@@ -1604,9 +1604,9 @@ packages:
     postRenderers:
     - kustomize:
         images:
-        - digest: sha256:af0f6aa7e51e0f1680f710515a26db6eda29e8f3284ed7a9de9d8d0b05d164d8
+        - digest: sha256:b0b5ba6a8d6fa3bb205fc79f86e07211498a816544aeea5870fc3faadf066126
           name: cgr.dev/zapatatechnology.com/velero-fips
-        - digest: sha256:331a6762285bd7c2c64c93d5e7e07252cecd0871820ce751ebb657a7c4fa0953
+        - digest: sha256:f390a11fd40b3f6c4a82288f64de6f57b312a99def43e57d90b3bf79bf2ee928
           name: cgr.dev/zapatatechnology.com/velero-plugin-for-aws-fips
         - digest: sha256:98b0213d3fde4c1b32ec29e610dcfd5447fb5546652a86aef3b5f743326c8d67
           name: ghcr.io/zapata-technology/bigbang-base-fips
@@ -1619,9 +1619,9 @@ packages:
       upstream:
         image:
           repository: cgr.dev/zapatatechnology.com/velero-fips
-          tag: 1.18.4
+          tag: v1.19.0
         initContainers:
-        - image: cgr.dev/zapatatechnology.com/velero-plugin-for-aws-fips:1.14.4
+        - image: cgr.dev/zapatatechnology.com/velero-plugin-for-aws-fips:v1.15.0
           imagePullPolicy: Always
           name: velero-plugin-for-aws
           resources:
