@@ -5,12 +5,12 @@
 ironbank:
   image: ironbank/big-bang/base:2.1.0
   source: https://repo1.dso.mil/dsop/big-bang/base
-  commit: 364e988ffc4b2c61c73f05c03f7e6115476986ff
+  commit: 94ad1413572e177301b9215e7aa4338f927b3c56
   manifest_tags:
   - 2.1.0
   - latest
   kubectl: 1.36.0
-  yq: 4.54.3
+  yq: 4.55.1
   microdnf:
   - jq
   - pinentry
@@ -35,7 +35,7 @@ packages:
 - jq
 - pinentry
 - sed
-- yq~4.54
+- yq~4.55
 user:
   name: base
   id: 1000
