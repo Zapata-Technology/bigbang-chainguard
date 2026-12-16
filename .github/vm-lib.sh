@@ -8,7 +8,7 @@
 # once the next ships (9.8's went 404 under both VM workflows, 2026-12-06). A minor reaches the
 # vault only when it is superseded, so a bump goes to the newest one there.
 IMAGE=AlmaLinux-9-GenericCloud-9.8-20261005.x86_64.qcow2
-IMAGE_URL=https://vault.almalinux.org/almalinux/9.8/cloud/x86_64/images/$IMAGE
+IMAGE_URL=https://vault.almalinux.org/9.8/cloud/x86_64/images/$IMAGE
 IMAGE_SHA256=25942b554efaac077e2f60d6bb27bd3332c171454cc21bbd33e5f79244d7570f
 
 # fips-vm.sh reads vm_start's boot id with $(...), where bash drops `set -e` unless told not to:
