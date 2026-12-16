@@ -175,8 +175,96 @@ jobs:
           path: work/bigbang
           key: ${{ steps.m.outputs.bigbang-key }}
 
-  test:
+  # Every image Big Bang deploys has an org tag, before any cluster starts. Each test converts
+  # the whole mapping, so one image the org lacks fails all of them the same way: the 4.3.0
+  # release PR spent ~490 runner minutes on 104 such jobs (2026-12-16), again on each rebuild.
+  images:
     needs: plan
+    if: needs.plan.outputs.count != '0'
+    name: every image has an org tag
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CHAINGUARD_ORG: ${{ vars.CHAINGUARD_ORG }}
+      BUILD_REGISTRY: ${{ vars.BUILD_REGISTRY }}
+      GITHUB_TOKEN: ${{ github.token }}   # fluxrelease.py, api.github.com's rate limit
+      BIGBANG_REF: ${{ inputs.bigbang_ref }}
+    permissions:
+      contents: read
+      id-token: write   # Log into Chainguard
+      packages: read    # the digests of the images this repo builds
+    steps:
+      # ci.yml's list, less what only its scans use.
+      - name: Harden the runner (block unlisted outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: block
+          allowed-endpoints: >
+            *.blob.core.windows.net:443
+            *.cgr.dev:443
+            *.r2.cloudflarestorage.com:443
+            api.github.com:443
+            cgr.dev:443
+            codeload.github.com:443
+            console-api.enforce.dev:443
+            dl.enforce.dev:443
+            files.pythonhosted.org:443
+            fulcio.sigstore.dev:443
+            ghcr.io:443
+            github.com:443
+            issuer.enforce.dev:443
+            objects.githubusercontent.com:443
+            pipelines.actions.githubusercontent.com:443
+            pkg-containers.githubusercontent.com:443
+            pypi.org:443
+            raw.githubusercontent.com:443
+            registry1.dso.mil:443
+            rekor.sigstore.dev:443
+            release-assets.githubusercontent.com:443
+            repo1.dso.mil:443
+            results-receiver.actions.githubusercontent.com:443
+            token.actions.githubusercontent.com:443
+            tuf-repo-cdn.sigstore.dev:443
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false   # no git push here: keep the token out of .git/config
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Log into Chainguard
+        uses: chainguard-dev/setup-chainctl@bfe7503a12660737d9d66d02d2610a399d804316  # v0.6.0
+        with:
+          # Pinned: `latest` changes under every run. Same version in every workflow
+          # (tests/test_repo_rules.py); raise it on purpose (AGENTS.md, "chainctl").
+          version: 0.2.403
+          identity: ${{ secrets.CGR_ACTIONS_ID }}
+
+      # A Big Bang ref (bigbang-preview.yml): its images, as the test jobs use them.
+      - name: Big Bang's ref (from the plan job's cache)
+        if: env.BIGBANG_REF != ''
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: work/bigbang
+          key: ${{ needs.plan.outputs.bigbang-key }}
+          fail-on-cache-miss: true
+      - name: Big Bang ref in place of BIGBANG_VERSION
+        if: env.BIGBANG_REF != ''
+        run: |
+          cp work/bigbang/.ref-images.json discovery/images.json
+          printf '%s\n' "$BIGBANG_REF" > BIGBANG_VERSION
+
+      # --missing: fails on an unmapped image or one without a usable tag, never on drift.
+      - name: Every image has an org tag
+        run: |
+          python3 -m pip install --quiet -r requirements.txt
+          python3 scripts/bb-convert.py --missing
+
+  test:
+    needs: [plan, images]
     # A pull request whose change reaches no kind test (docs, unit tests) runs none.
     if: needs.plan.outputs.count != '0'
     runs-on: ubuntu-latest
@@ -488,7 +576,7 @@ jobs:
   # A scheduled run has no pull request to fail on: keep one `ci-scheduled-failure` issue
   # for this workflow current (scripts/ci-alert.py), closed by the next scheduled success.
   alert:
-    needs: [plan, test, results]
+    needs: [plan, images, test, results]
     if: always() && github.event_name == 'schedule' && inputs.bigbang_ref == ''
     runs-on: ubuntu-latest
     timeout-minutes: 5

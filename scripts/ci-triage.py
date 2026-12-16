@@ -65,8 +65,11 @@ BLOCKED = re.compile(r'"https?://(?P<host>[A-Za-z0-9.-]+)[^"]*": dial tcp [\d.]+
 # Lines worth showing from a kind test's compat.log.
 EVIDENCE = re.compile(r"^(RESULT|PROBLEM|EXITED|CHECK FAILED|FORBIDDEN LOG|IMAGE POLICY|NOT EXERCISED)"
                       r"|^\d\d:\d\d:\d\d LIVE |^\d\d:\d\d:\d\d source: ")
+# bb-compat.py's RESULT when an image the test builds didn't build: the cause is further up.
+BUILD_FAILED = re.compile(r"^RESULT: building \S+ failed \(see above\)")
 # Lines worth showing from any other job's log.
 ERROR = re.compile(r"##\[error\]|^(ERROR|FAIL|FAILED|Error:)\b|Traceback|AssertionError|^E +"
+                   r"|^curl: \(\d+\) "   # the reason behind a bare "exit code 22" (a pinned image gone, 404)
                    # bb-convert / bb-verify findings (CI's "Overlays are current", "Verify ...")
                    r"|^Images not in mapping|^Images with no usable org tag|^ {2}FAIL |is out of date"
                    r"|^ {2}\S+: \S+ -> .*(no .* tag|UNRESOLVED)|^ {2}[\w.-]+/[\w./-]+$", re.I)
@@ -92,8 +95,11 @@ def evidence(text, limit=25):
     """The lines that say why a kind test failed. A test that stopped before deploying
     (cloning the release to upgrade from while repo1.dso.mil refused the runner) prints no
     PROBLEM or RESULT line: then its error and flake lines, so a repo1 outage reads as a
-    FLAKE (automerge re-runs only those) instead of a failure with no evidence."""
+    FLAKE (automerge re-runs only those) instead of a failure with no evidence. A failed trial
+    build's RESULT line only says "see above", so what it points at comes with it."""
     found = [ln for ln in text.splitlines() if EVIDENCE.search(ln)][-limit:]
+    if found and all(BUILD_FAILED.match(ln) for ln in found):
+        return errors(text, limit) + found
     return found or errors(text, limit)
 
 

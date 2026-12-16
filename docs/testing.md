@@ -624,6 +624,11 @@ These are kind-on-GitHub-Actions limits, not image problems:
   them from the runner (`git http-backend` on the kind network's gateway). An upgrade
   test's older release is fetched into the mirror, with retries, before it is installed. A
   repository the mirror can't get stays on repo1. `bb-compat.py --no-git-mirror` turns it off.
+- **So do Flux's own manifests.** `kubectl apply -k` fetched `base/flux` from repo1 in every
+  test (all 106 jobs of a run failed there, 2026-12-06); `bb-compat.py` `local_flux` points the
+  test's copy at the cached Big Bang clone. The installer tests still fetch it, as a site does.
+- **No cluster without every image.** compat.yml's `images` job runs `bb-convert.py --missing`
+  first: an image the org has no tag for would fail every test the same way.
 - **Known flakes are retried.** A kind test reruns once when repo1.dso.mil refuses the
   runner (a source that can't fetch for 10 minutes ends the first try; the retry waits up to
   10 minutes for repo1 to answer, and a test that still can't fetch is recorded as `error`,

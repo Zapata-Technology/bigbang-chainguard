@@ -4,11 +4,12 @@ import ast
 import glob
 import os
 import re
+import subprocess
 
 import pytest
 import yaml
 
-from conftest import ROOT
+from conftest import ROOT, require_bash
 
 import bbcommon
 
@@ -236,6 +237,22 @@ def test_blocking_vm_workflows_allow_the_hosts_their_scripts_download_from():
                 ok = f"{host}:443" in allowed or any(
                     a.startswith("*.") and host.endswith(a[1:].rsplit(":", 1)[0]) for a in allowed)
                 assert ok, f"{os.path.basename(wf)} blocks {host}, which {script} downloads from"
+
+
+def test_vm_scripts_stop_at_a_failed_download(tmp_path):
+    # vm_start runs in $(...), where bash drops `set -e`: a 404 went on to a 10-minute boot wait.
+    bash = require_bash()
+    (tmp_path / "bin").mkdir()
+    curl = tmp_path / "bin" / "curl"
+    curl.write_text("#!/bin/sh\nexit 22\n", newline="\n")
+    curl.chmod(0o755)
+    lib = open(os.path.join(GITHUB_DIR, "vm-lib.sh"), encoding="utf-8").read().replace("[ -w /dev/kvm ]", "true")
+    (tmp_path / "vm-lib.sh").write_text(lib, encoding="utf-8", newline="\n")
+    (tmp_path / "t.sh").write_text('set -euo pipefail\nPATH="$PWD/bin:$PATH"\nVM_NAME=t VM_DIR="$PWD/vm"\n. ./vm-lib.sh\n'
+                                   "wait_boot() { echo WAITED >&2; }\nid=$(vm_start)\necho BOOTED\n", newline="\n")
+    p = subprocess.run([bash, "t.sh"], cwd=tmp_path, capture_output=True, text=True, timeout=60)
+    assert p.returncode == 22, p.stderr
+    assert "WAITED" not in p.stderr and "BOOTED" not in p.stdout
 
 
 # --- scripts explain themselves ---

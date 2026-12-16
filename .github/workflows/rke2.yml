@@ -118,13 +118,13 @@ jobs:
             registry1.dso.mil:443
             rekor.sigstore.dev:443
             release-assets.githubusercontent.com:443
-            repo.almalinux.org:443
             repo1.dso.mil:443
             results-receiver.actions.githubusercontent.com:443
             security.ubuntu.com:80
             storage.googleapis.com:443
             token.actions.githubusercontent.com:443
             tuf-repo-cdn.sigstore.dev:443
+            vault.almalinux.org:443
 
       # Without RKE2_RUNNER the job lands on ubuntu-latest, which can't hold Big Bang's default
       # packages (the results below): two hours of a run that can't pass. Say so at once. A
@@ -438,6 +438,8 @@ jobs:
     if: always() && (inputs.neuvector_report || inputs.report_from_run || github.event_name == 'schedule')
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    outputs:
+      report: ${{ steps.have.outputs.yes }}   # empty: the RKE2 jobs left nothing to report
     env:
       CHAINGUARD_ORG: ${{ vars.CHAINGUARD_ORG }}
       BUILD_REGISTRY: ${{ vars.BUILD_REGISTRY }}
@@ -595,7 +597,10 @@ jobs:
   # (summary.md) changed: a 2 MB PDF a week would grow every clone.
   publish-report:
     needs: [security-report]
-    if: always() && needs.security-report.result == 'success' && (github.event_name == 'schedule' || inputs.publish_report)
+    # Not without a report: after a VM that never booted, this job failed too (a missing artifact).
+    if: >-
+      always() && needs.security-report.result == 'success' && needs.security-report.outputs.report == 'true' &&
+      (github.event_name == 'schedule' || inputs.publish_report)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

@@ -4,9 +4,16 @@
 
 # AlmaLinux 9 GenericCloud, pinned by build and checksum (from CHECKSUM beside the image).
 # RHEL 9 is what most Big Bang sites run their nodes on, and AlmaLinux ships the same kernel.
+# From vault.almalinux.org, which keeps every release: repo.almalinux.org drops a minor's images
+# once the next ships (9.8's went 404 under both VM workflows, 2026-12-06). A minor reaches the
+# vault only when it is superseded, so a bump goes to the newest one there.
 IMAGE=AlmaLinux-9-GenericCloud-9.8-20261005.x86_64.qcow2
-IMAGE_URL=https://repo.almalinux.org/almalinux/9.8/cloud/x86_64/images/$IMAGE
+IMAGE_URL=https://vault.almalinux.org/9.8/cloud/x86_64/images/$IMAGE
 IMAGE_SHA256=25942b554efaac077e2f60d6bb27bd3332c171454cc21bbd33e5f79244d7570f
+
+# fips-vm.sh reads vm_start's boot id with $(...), where bash drops `set -e` unless told not to:
+# a 404 on the image went on to a 10-minute wait for a VM that had no disk.
+shopt -s inherit_errexit
 
 VM_DIR=${VM_DIR:-${RUNNER_TEMP:-/tmp}/$VM_NAME}
 # The runner has 2 CPUs and 7 GB; leave the runner itself (kubectl, the harness) about 1.5 GB.
