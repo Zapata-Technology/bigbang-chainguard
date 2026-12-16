@@ -199,7 +199,7 @@ jobs:
           python-version: '3.12'
 
       - name: Python packages
-        run: python -m pip install --quiet -r requirements.txt
+        run: python -m pip install --quiet --require-hashes -r requirements.txt
 
       # Before the VM: its storage provisioner is the org's image (.github/rke2-vm.sh).
       - name: Log into Chainguard
@@ -563,7 +563,7 @@ jobs:
           TMPDIR: /mnt/scan
         run: |
           set -o pipefail
-          python3 -m pip install --quiet -r requirements.txt
+          python3 -m pip install --quiet --require-hashes -r requirements.txt
           export PATH="$(dirname "$GRYPE_DIR"):$PATH"
           grype db update
           nv=()

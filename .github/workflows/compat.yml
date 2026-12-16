@@ -148,7 +148,7 @@ jobs:
       - name: Fetch Big Bang's ref and discover its images (cache miss only)
         if: steps.cache.outputs.cache-hit != 'true' && env.BIGBANG_REF != ''
         run: |
-          python3 -m pip install --quiet -r requirements.txt
+          python3 -m pip install --quiet --require-hashes -r requirements.txt
           python3 scripts/bb-fetch.py --version "$BIGBANG_REF" --dir work
           python3 scripts/bb-images.py --bigbang work/bigbang --pkgs work/pkgs \
             --values discovery/render-inputs.yaml -o work/bigbang/.ref-images.json
@@ -166,7 +166,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 25
         run: |
-          python3 -m pip install --quiet -r requirements.txt
+          python3 -m pip install --quiet --require-hashes -r requirements.txt
           python3 scripts/bbmirror.py fetch --bigbang work/bigbang --dest work/bigbang/.git-mirror
 
       - if: steps.cache.outputs.cache-hit != 'true'
@@ -260,7 +260,7 @@ jobs:
       # --missing: fails on an unmapped image or one without a usable tag, never on drift.
       - name: Every image has an org tag
         run: |
-          python3 -m pip install --quiet -r requirements.txt
+          python3 -m pip install --quiet --require-hashes -r requirements.txt
           python3 scripts/bb-convert.py --missing
 
   test:
@@ -360,7 +360,7 @@ jobs:
 
       - name: Python packages
         run: |
-          python3 -m pip install --quiet -r requirements.txt
+          python3 -m pip install --quiet --require-hashes -r requirements.txt
           test -d work/bigbang/chart
 
       # A Big Bang ref (bigbang-preview.yml): this job's checkout deploys it in place of

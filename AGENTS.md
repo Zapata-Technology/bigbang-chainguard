@@ -48,8 +48,8 @@ org-neutral.
    host to `allowed-endpoints` when a new tool needs it). A VM test's downloads are pinned by
    SHA256 and its hosts allowed (`tests/test_repo_rules.py`).
 8. **Every `bb-scan.py` finding is reviewed** in `mapping.yaml` `scan_reviewed`.
-9. Python: standard library + PyYAML only (pinned in `requirements.txt`; pytest and ruff,
-   for CI only, in `requirements-dev.txt`); each script starts with a docstring saying what
+9. Python: standard library + PyYAML only (pinned with hashes in `requirements.txt`; pytest and
+   ruff, for CI only, in `requirements-dev.txt`; CI installs with `--require-hashes`); each script starts with a docstring saying what
    it does and how to run it; match the surrounding style (short functions, comments that
    say *why*). `ruff check .` must pass (`pyproject.toml`: unused or undefined names,
    statement errors; no formatter).

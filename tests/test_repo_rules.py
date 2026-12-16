@@ -206,6 +206,23 @@ def test_every_workflow_pins_the_same_chainctl():
     assert re.fullmatch(r"\d+\.\d+\.\d+", v), f"an exact chainctl release, not {v!r}"
 
 
+# --- CI's Python packages: exact versions and hashes (release.yml installs them with signing rights) ---
+
+@pytest.mark.parametrize("path", WORKFLOWS, ids=os.path.basename)
+def test_every_pip_install_requires_hashes(path):
+    for line in open(path, encoding="utf-8"):
+        if re.search(r"\bpip3? install\b", line) and not line.lstrip().startswith("#"):
+            assert "--require-hashes -r requirements" in line, line.strip()
+
+
+@pytest.mark.parametrize("name", ["requirements.txt", "requirements-dev.txt"])
+def test_every_requirement_is_exact_and_hashed(name):
+    text = open(os.path.join(ROOT, name), encoding="utf-8").read().replace("\\\n", " ")
+    for line in text.splitlines():
+        if line.strip() and not line.startswith(("#", "-r ")):
+            assert re.match(r"[\w-]+==[\d.]+ ", line) and re.search(r"--hash=sha256:[0-9a-f]{64}", line), line[:80]
+
+
 # --- the VM tests (fips-kernel.yml, rke2.yml): every download pinned, every host allowed ---
 
 GITHUB_DIR = os.path.join(ROOT, ".github")

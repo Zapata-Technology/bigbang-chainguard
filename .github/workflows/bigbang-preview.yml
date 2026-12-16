@@ -162,7 +162,7 @@ jobs:
         env:
           REF: ${{ matrix.ref }}
         run: |
-          python3 -m pip install --quiet -r requirements.txt
+          python3 -m pip install --quiet --require-hashes -r requirements.txt
           set +e
           python3 scripts/bb-preview.py --ref "$REF" \
             --dir "$RUNNER_TEMP/preview" -o "$RUNNER_TEMP/report.md"
@@ -267,7 +267,7 @@ jobs:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -euo pipefail
-          python3 -m pip install --quiet -r requirements.txt
+          python3 -m pip install --quiet --require-hashes -r requirements.txt
           gh run download "$GITHUB_RUN_ID" --pattern 'compat-result-*' -D "$RUNNER_TEMP/kind" \
             || echo "no kind results to download"
           title="Big Bang's next release: what would break ($REF)"

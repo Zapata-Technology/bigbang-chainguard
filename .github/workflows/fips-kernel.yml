@@ -148,7 +148,7 @@ jobs:
 
       - name: Python packages
         run: |
-          python3 -m pip install --quiet -r requirements.txt
+          python3 -m pip install --quiet --require-hashes -r requirements.txt
           test -d work/bigbang/chart
 
       - name: Deploy and check (FIPS overlay)

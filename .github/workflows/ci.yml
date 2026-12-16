@@ -99,7 +99,7 @@ jobs:
 
       - name: Unit tests
         run: |
-          python3 -m pip install --quiet -r requirements-dev.txt
+          python3 -m pip install --quiet --require-hashes -r requirements-dev.txt
           python3 -m pytest -q tests
 
       - name: Lint (ruff; rules in pyproject.toml)
@@ -134,7 +134,7 @@ jobs:
 
       - name: Fetch Big Bang and its packages
         run: |
-          python3 -m pip install --quiet -r requirements.txt
+          python3 -m pip install --quiet --require-hashes -r requirements.txt
           if [ "${{ steps.work-cache.outputs.cache-hit }}" != true ]; then python3 scripts/bb-fetch.py; fi
 
       - if: steps.work-cache.outputs.cache-hit != 'true'
