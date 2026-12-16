@@ -94,7 +94,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
         run: |
-          python3 -m pip install --quiet -r requirements.txt
+          python3 -m pip install --quiet --require-hashes -r requirements.txt
           if [ "$EVENT" = workflow_run ]; then
             python3 scripts/release.py --after-ci
           else

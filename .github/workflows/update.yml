@@ -269,7 +269,7 @@ jobs:
           BUILDS_BRANCH: ${{ matrix.builds_branch }}
           DROP_RELEASE: ${{ matrix.drop_release }}
         run: |
-          python3 -m pip install --quiet -r requirements.txt
+          python3 -m pip install --quiet --require-hashes -r requirements.txt
           python3 scripts/bb-fetch.py
           python3 scripts/bb-images.py --bigbang work/bigbang --pkgs work/pkgs \
             --values discovery/render-inputs.yaml -o discovery/images.json
