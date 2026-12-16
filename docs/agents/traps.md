@@ -187,6 +187,15 @@ The five that stop the expensive mistakes are at the bottom of [AGENTS.md](../..
   kind run, whose `record-release` dispatched update.yml, whose push cancelled the next
   (Big Bang 4.2.0, 13 force-pushes in three hours, no run finished). Use `!cancelled()`
   and require the needed job's `success` or `failure`.
+- **A pinned download needs a URL that keeps old files.** `repo.almalinux.org` deletes a
+  minor's cloud images when the next one ships, so the VM tests' pin 404ed (9.8, 2026-12-06).
+  `.github/vm-lib.sh` takes them from `vault.almalinux.org`, which holds superseded minors.
+- **`set -e` stops at `$(...)`.** Bash drops it inside a command substitution unless
+  `shopt -s inherit_errexit` is set: a failed download in `boot1=$(vm_start)` went on.
+- **`every image has an org tag` red in compat.yml** means no kind test ran, on purpose: the
+  org lacks a version this Big Bang pins, and every test would fail converting the mapping.
+  Wait for Chainguard (the nightly run rebuilds the release PR) or pin `version` in
+  `mapping.yaml` for an image that may stay a minor behind.
 - **YAML parsing:** use `bbcommon.safe_load` / `SAFE_LOADER` / `BASE_LOADER` (libyaml when
   PyYAML has it): the pure-Python parser was most of `bb-images`' 75 s.
 

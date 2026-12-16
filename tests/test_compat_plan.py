@@ -1,5 +1,9 @@
 """compat-plan.py: which kind tests a compat.yml run deploys."""
-from conftest import load_script
+import os
+
+import yaml
+
+from conftest import ROOT, load_script
 
 plan_mod = load_script("compat-plan")
 
@@ -369,3 +373,12 @@ def test_a_bad_or_unknown_ref_stops_the_plan(tmp_path):
             plan_mod.bigbang_source(bad, str(tmp_path), ls_remote=lambda ref: "")
     with pytest.raises(SystemExit):
         plan_mod.bigbang_source("release-9.9.9", str(tmp_path), ls_remote=lambda ref: "")
+
+
+def test_no_cluster_starts_until_every_image_has_an_org_tag():
+    # One image the org lacked failed all 104 kind jobs of the 4.3.0 release PR.
+    wf = yaml.safe_load(open(os.path.join(ROOT, ".github", "workflows", "compat.yml"), encoding="utf-8"))["jobs"]
+    assert "images" in wf["test"]["needs"] and "if" in wf["images"]
+    assert wf["images"]["steps"][-1]["run"].rstrip().endswith("bb-convert.py --missing")
+    # record-release must not dispatch update.yml after it: that rebuilds the PR, which runs this again.
+    assert "needs.test.result == 'failure'" in wf["record-release"]["if"] and wf["record-release"]["needs"] == "test"

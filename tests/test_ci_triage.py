@@ -190,3 +190,28 @@ def test_a_kind_test_that_stopped_before_deploying_on_repo1_is_a_flake():
     lines = triage.evidence(log)
     assert any("repo1.dso.mil" in ln for ln in lines)
     assert triage.classify(lines) == "repo1.dso.mil refused the runner"
+
+
+def test_a_trial_build_that_timed_out_shows_why_and_is_a_flake():
+    # The weekly run's minio-operator (fips), 2026-12-13: only the RESULT line was kept.
+    log = "\n".join(["== build minio-operator", "Traceback (most recent call last):",
+                     "urllib.error.URLError: <urlopen error timed out>", "",
+                     "RESULT: building minio-operator failed (see above); nothing was deployed"])
+    lines = triage.evidence(log)
+    assert "urllib.error.URLError: <urlopen error timed out>" in lines and lines[-1].startswith("RESULT: building")
+    assert triage.classify(lines) == "a network timeout"
+
+
+def test_a_trial_build_that_does_not_compile_is_real():
+    lines = triage.evidence("ERROR: failed to build: failed to solve\n"
+                            "RESULT: building minio-operator failed (see above); nothing was deployed\n")
+    assert "ERROR: failed to build: failed to solve" in lines
+    assert triage.classify(lines) is None
+
+
+def test_a_download_that_is_gone_is_named_and_real():
+    # AlmaLinux removed the VM image: triage said only "exit code 22".
+    lines = triage.errors("2026-12-13T11:12:00.0Z curl: (22) The requested URL returned error: 404\n"
+                          "2026-12-13T11:12:00.1Z ##[error]Process completed with exit code 22.\n")
+    assert lines[0] == "curl: (22) The requested URL returned error: 404"
+    assert triage.classify(lines) is None

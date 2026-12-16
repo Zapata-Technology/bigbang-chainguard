@@ -556,3 +556,28 @@ def test_a_timeout_kills_what_the_command_started_too():
     # The grandchild holds stdout open; killing only the shell would leave communicate() waiting.
     p = compat.shell("sleep 60 & wait", dict(os.environ), capture=True, timeout=1)
     assert p.returncode == 124 and time.monotonic() - started < 30
+
+
+def _flux(root, ref):
+    for name in ("flux", "flux-fips"):
+        (root / name).mkdir(parents=True)
+        (root / name / "kustomization.yaml").write_text(yaml.safe_dump({
+            "kind": "Kustomization", "images": [{"name": "a", "digest": "sha256:" + "a" * 64}],
+            "resources": [f"{compat.BIGBANG_GIT}//base/flux?ref={ref}", "https://example.com/other.yaml"]}))
+
+
+def test_flux_comes_from_the_big_bang_clone_not_repo1(tmp_path):
+    (tmp_path / "bigbang" / "base" / "flux").mkdir(parents=True)
+    _flux(tmp_path / "out", "4.2.0")
+    compat.local_flux(str(tmp_path / "out"), str(tmp_path / "bigbang"))
+    for name in ("flux", "flux-fips"):
+        k = yaml.safe_load((tmp_path / "out" / name / "kustomization.yaml").read_text())
+        assert k["resources"] == ["../../bigbang/base/flux", "https://example.com/other.yaml"]
+        assert k["images"][0]["digest"] == "sha256:" + "a" * 64
+
+
+def test_flux_stays_on_repo1_when_the_clone_lacks_it(tmp_path):
+    _flux(tmp_path / "out", "4.2.0")
+    compat.local_flux(str(tmp_path / "out"), str(tmp_path / "bigbang"))
+    k = yaml.safe_load((tmp_path / "out" / "flux" / "kustomization.yaml").read_text())
+    assert k["resources"][0] == f"{compat.BIGBANG_GIT}//base/flux?ref=4.2.0"

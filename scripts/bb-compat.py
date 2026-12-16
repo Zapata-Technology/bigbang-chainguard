@@ -233,6 +233,27 @@ def release_start(start, ls_remote, head, bigbang):
 BIGBANG_GIT = "https://repo1.dso.mil/big-bang/bigbang.git"
 
 
+def local_flux(out, bigbang):
+    """Point the flux/ and flux-fips/ kustomizations in `out` at the Big Bang clone `bigbang`
+    instead of the same files on repo1.dso.mil, which every test fetched again with
+    `kubectl apply -k`: an unreachable repo1 failed all 106 jobs of a run there (2026-12-06).
+    Only the kind tests' own copies; the installer tests fetch it as a site does."""
+    for name in ("flux", "flux-fips"):
+        path = os.path.join(out, name, "kustomization.yaml")
+        if not os.path.exists(path):
+            continue
+        k = yaml.safe_load(open(path, encoding="utf-8"))
+        for i, r in enumerate(k.get("resources", [])):
+            m = re.fullmatch(re.escape(BIGBANG_GIT) + r"//([\w./-]+)\?ref=.+", r)
+            base = m and os.path.join(bigbang, *m[1].split("/"))
+            if base and os.path.isdir(base):
+                # kustomize refuses an absolute base, and resolves links before comparing paths.
+                k["resources"][i] = os.path.relpath(os.path.realpath(base),
+                                                    os.path.realpath(os.path.dirname(path))).replace(os.sep, "/")
+        with open(path, "w", encoding="utf-8") as f:
+            yaml.safe_dump(k, f)
+
+
 def fetch_release(dest, start="previous"):
     """Extract the previous release's overlays, Flux kustomizations and BIGBANG_VERSION
     into `dest` (git archive of its tag; works in a shallow checkout). `start`: previous
@@ -603,6 +624,9 @@ def main():
             json.dump(dockercfg, open(dcj, "w"))
 
             print("\n== flux", flush=True)
+            local_flux(out, a.bigbang)
+            if first:   # the starting release's own Big Bang, when it isn't this tree's
+                local_flux(first, os.path.dirname(first_chart) if first_chart else a.bigbang)
             kubectl("create", "namespace", "flux-system", check=False)
             secret = kubectl("-n", "flux-system", "create", "secret", "generic", "private-registry",
                              "--type=kubernetes.io/dockerconfigjson", f"--from-file=.dockerconfigjson={dcj}",
