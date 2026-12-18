@@ -5,8 +5,8 @@
 ironbank:
   image: ironbank/opensource/mattermost/mattermost-operator:v1.25.9
   source: https://repo1.dso.mil/dsop/opensource/mattermost/mattermost-operator
-  commit: f25af5924b5b0907494996b40473ffc7613b5ae6
-  upstream: v1.25.9
+  commit: e520742e5ce273bf3c9baec175217d5232f6c51d
+  upstream: v1.25.10
   binary: /mattermost-operator
   user: nonroot:nonroot
 image:
