@@ -18,8 +18,8 @@ image:
   fips:
     name: bigbang-grafana-plugins-fips
     tag: 13.3.3
-    base: cgr.dev/zapatatechnology.com/grafana-fips:13.3.3@sha256:b0e8ecfec7bbd9b3aa3d2b5e85783a0bea101662af7251c5c149d1bfbc8ede89
-    dev: cgr.dev/zapatatechnology.com/grafana-fips:13.3.3-dev@sha256:7db1a925afd3e887736a724d25c6d2e7f37650d494df7de91830d077a23e247e
+    base: cgr.dev/zapatatechnology.com/grafana-fips:13.3.3@sha256:77967252a92c3f91dcb40568b1669c43fbf4ea694807c4546054d8097385bcf8
+    dev: cgr.dev/zapatatechnology.com/grafana-fips:13.3.3-dev@sha256:15d5fa0222d7922f14a69cd6207ed534de7ca7a3a6b7449fc2aa68a051a39a4e
 plugins:
 - id: grafana-polystat-panel
   url: https://github.com/grafana/grafana-polystat-panel/releases/download/v2.1.16/grafana-polystat-panel-2.1.16.zip
