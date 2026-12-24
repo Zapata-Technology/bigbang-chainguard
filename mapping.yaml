@@ -684,3 +684,4 @@ scan_reviewed:
   packages.kyvernoPolicies/chart/wait/wait.sh: bash_wait_jobs (wait job runs the script with bash)
   packages.alloy/chart/templates/bigbang/upgrade/post-upgradeJob.yaml: runs on bigbang-base, whose sh is bash
   packages.fortify/chart/templates/keystore-job.yaml: bash_commands (secret-creator runs /bin/bash)
+  packages.sonarqube/chart/charts/sonarqube-2026.6.1000.tgz!sonarqube/templates/gvisor.yaml: runs on the node (the here-strings are in install-gvisor.sh, `#!/usr/bin/env bash`, run by `chroot /host /bin/bash`; the installer DaemonSet is off by default)
