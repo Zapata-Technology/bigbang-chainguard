@@ -449,7 +449,7 @@ jobs:
         if: >-
           steps.hold.outputs.bigbang-update != 'true' && steps.hold.outputs.bigbang-release != 'true' &&
           steps.ahead.outputs.stale != 'true'
-        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1  # v8.1.3
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03  # v8.1.4
         with:
           token: ${{ steps.app.outputs.token || secrets.RELEASE_PAT }}
           base: main
@@ -490,7 +490,7 @@ jobs:
         if: >-
           steps.run.outputs.held != '' && steps.ahead.outputs.stale != 'true' &&
           steps.hold.outputs.builds-update != 'true' && steps.hold.outputs.builds-release != 'true'
-        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1  # v8.1.3
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03  # v8.1.4
         with:
           token: ${{ steps.app.outputs.token || secrets.RELEASE_PAT }}
           base: main
