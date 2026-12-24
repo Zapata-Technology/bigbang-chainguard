@@ -562,3 +562,14 @@ def test_update_workflow_regenerates_every_recipe_in_parallel():
     # ... so it runs after them, before bb-convert.
     wf = workflow("update.yml")
     assert wf.index("wait") < wf.index("python3 scripts/bb-build.py installer") < wf.index("bb-convert.py")
+
+
+def test_a_build_for_an_image_big_bang_dropped_is_skipped_not_failed(monkeypatch, capsys):
+    # Big Bang 4.4.0 no longer deploys MinIO's operator: update.yml must not fail on its builders.
+    monkeypatch.setenv("CHAINGUARD_ORG", "example.org")
+    bbb = bb_build
+    def gone(*a, **k):
+        raise bbbuild.NotDeployed("Big Bang does not deploy ironbank/opensource/minio/operator")
+    monkeypatch.setattr(bbb, "generate", gone)
+    bbb.run_build("minio-operator", bbb.parse_args(["minio-operator", "--build"]))
+    assert "skipped: Big Bang does not deploy" in capsys.readouterr().out

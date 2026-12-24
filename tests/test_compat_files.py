@@ -1,5 +1,6 @@
 """compat/*.yaml are well formed, so a typo fails here and not after a kind run."""
 import glob
+import json
 import os
 import re
 import shlex
@@ -110,7 +111,12 @@ def test_every_package_in_the_overlays_has_a_kind_test_or_a_reason_it_has_none()
     assert not missing, f"no compat/*.yaml enables {missing}: add a kind test, or a reason in mapping.yaml untested"
     # An entry for a package a test now enables, or one the overlays no longer have, is stale.
     assert not listed & enabled, f"mapping.yaml untested lists tested packages {sorted(listed & enabled)}"
-    assert listed <= packages, f"mapping.yaml untested lists packages not in the overlays {sorted(listed - packages)}"
+    # A release can drop a package (Big Bang 4.4.0 has no minio): the entry then waits for
+    # main to move to it. Only a package Big Bang still has but the overlays don't is stale.
+    discovered = json.load(open(os.path.join(ROOT, "discovery", "images.json"), encoding="utf-8"))["packages"]
+    bigbang_has = {info["key"].split(".")[-1] for info in discovered.values()}
+    stale = sorted((listed - packages) & bigbang_has)
+    assert not stale, f"mapping.yaml untested lists packages not in the overlays {stale}"
 
 
 @pytest.mark.parametrize("bad", [{"untested": {"packages.x": ""}}, {"untested": {"x": "licensed"}}])

@@ -907,7 +907,7 @@ STORAGE_FILES = ("overlays/values-object-storage.yaml", "seaweedfs/kustomization
                  "seaweedfs-fips/kustomization.yaml", "seaweedfs-fips/seaweedfs.yaml")
 
 
-def object_storage_files(kind, endpoint, c, tags, version, files):
+def object_storage_files(kind, endpoint, c, tags, version, files, discovered=None):
     """OBJECT_STORAGE=seaweedfs: the object-storage overlay and seaweedfs(-fips)/ (and a
     section in docs/images.md and docs/required-images.md). minio: none of them (None
     removes a file left from before)."""
@@ -918,7 +918,8 @@ def object_storage_files(kind, endpoint, c, tags, version, files):
         return {rel: None for rel in STORAGE_FILES}
     spec = objstore.load_spec()
     t = objstore.tokens(endpoint, "us-east-1", "bigbang")
-    overlay, _, buckets, chosen = objstore.build(spec, t, set())
+    known = {i["key"].split(".")[-1] for i in (discovered or {}).get("packages", {}).values()} or None
+    overlay, _, buckets, chosen = objstore.build(spec, t, set(), known)
     out = {"overlays/values-object-storage.yaml": objstore.overlay_text(
         overlay, t, chosen, "scripts/bb-convert.py (OBJECT_STORAGE=seaweedfs)")}
     refs = {}
@@ -1271,7 +1272,8 @@ def main():
                             builds or None)
         files["docs/required-images.md"] = required_images(discovered, yaml.safe_load(open(a.mapping)), version)
         files.update(object_storage_files(objstore.kind(a.object_storage),
-                                          objstore.endpoint(a.object_storage_endpoint), c, tags, version, files))
+                                          objstore.endpoint(a.object_storage_endpoint), c, tags, version, files,
+                                          discovered))
         return files, c
     prefetch(tags, mapping, lambda: run_on_copies(run, discovered, mapping))
     files, c = run()

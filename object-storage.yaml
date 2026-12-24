@@ -16,7 +16,8 @@
 # key / secret under `credentials`; the site file sets them (`--credentials-template`
 # writes a skeleton).
 
-# Always applied: Big Bang's own MinIO packages stay off.
+# Always applied: Big Bang's own MinIO packages stay off (a package the Big Bang release no longer has
+# is skipped: 4.4.0 dropped minio and minioOperator, and its schema rejects `enabled: false` for them).
 disable:
   packages.minio.enabled: false
   packages.minioOperator.enabled: false

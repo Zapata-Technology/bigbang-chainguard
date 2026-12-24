@@ -81,10 +81,15 @@ def load_spec(path=None):
     return yaml.safe_load(open(path or os.path.join(ROOT, "object-storage.yaml")))
 
 
-def build(spec, t, extra):
-    """(overlay, credential value paths, buckets, packages) for the chosen packages."""
+def build(spec, t, extra, known=None):
+    """(overlay, credential value paths, buckets, packages) for the chosen packages.
+    `known`: the package names this Big Bang release has. A `disable` entry for another
+    package is left out: Big Bang 4.4.0 dropped its minio packages, and its schema rejects
+    `packages.minio.enabled: false` for a package it no longer has."""
     overlay, creds, buckets, chosen = {}, [], [], []
     for dotted, v in spec.get("disable", {}).items():
+        if known is not None and package_of(dotted) not in known:
+            continue
         set_dotted(overlay, dotted, v)
     for name, pkg in spec["packages"].items():
         if pkg.get("optional") and name not in extra:
