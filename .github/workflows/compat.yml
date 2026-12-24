@@ -196,7 +196,7 @@ jobs:
     steps:
       # ci.yml's list, less what only its scans use.
       - name: Harden the runner (block unlisted outbound calls)
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c  # v2.24.1
         with:
           egress-policy: block
           allowed-endpoints: >
@@ -289,7 +289,7 @@ jobs:
       # from whichever registries that test touches; a blocked pull would look like the
       # image failure these tests exist to find. ci/builds/update run in block mode.
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c  # v2.24.1
         with:
           egress-policy: audit
 
@@ -520,7 +520,7 @@ jobs:
       contents: read
     steps:
       - name: Harden the runner (block unlisted outbound calls)
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c  # v2.24.1
         with:
           egress-policy: block
           allowed-endpoints: >
@@ -585,7 +585,7 @@ jobs:
       issues: write
     steps:
       - name: Harden the runner (block unlisted outbound calls)
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c  # v2.24.1
         with:
           egress-policy: block
           allowed-endpoints: >
