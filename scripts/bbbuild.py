@@ -230,13 +230,17 @@ def go_build_problems(image, binary, variant, image_spec, go_get, cgo=False):
     return failed
 
 
+class NotDeployed(SystemExit):
+    """Big Bang no longer deploys the image a recipe copies (4.4.0 dropped MinIO's operator)."""
+
+
 def bigbang_tag(ib_image):
     """The tag of an Iron Bank image Big Bang deploys (the newest, if packages differ)."""
     discovered = json.load(open(os.path.join(ROOT, "discovery", "images.json")))
     tags = {tag for info in discovered["packages"].values() for repo, tag in ironbank_refs(info)
             if repo == ib_image and tag}
     if not tags:
-        raise SystemExit(f"Big Bang does not deploy {ib_image} (discovery/images.json)")
+        raise NotDeployed(f"Big Bang does not deploy {ib_image} (discovery/images.json)")
     return max(tags, key=lambda t: [int(x) for x in re.findall(r"\d+", t)])
 
 

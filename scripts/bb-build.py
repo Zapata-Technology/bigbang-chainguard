@@ -149,7 +149,12 @@ def run_build(name, a):
                                                                for v in load_mapping(org)["images"].values()):
         print(f"skipped: the mapping for {org} doesn't use builds/{name} (mapping.yaml or orgs/{org}.yaml)")
         return
-    spec = yaml.safe_load(open(spec_file)) if no_generate else generate(r, a)
+    try:
+        spec = yaml.safe_load(open(spec_file)) if no_generate else generate(r, a)
+    except bbbuild.NotDeployed as e:
+        # Not a failure: a release that dropped the package leaves the build with nothing to do.
+        print(f"skipped: {e}")
+        return
     if not building:
         return
     registry = build_registry(a.build_registry)

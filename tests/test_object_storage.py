@@ -160,3 +160,15 @@ esac
         p = subprocess.run(["sh", "-c", script], env=env, capture_output=True, text=True)
         assert p.returncode == 0, p.stdout + p.stderr
     assert db.read_text(encoding="utf-8").split() == ["bigbang-tempo", "bigbang-velero"]
+
+
+def test_disable_skips_packages_the_release_no_longer_has():
+    # Big Bang 4.4.0 dropped its minio packages and its schema rejects `enabled: false` for them.
+    import objstore
+    t = objstore.tokens(objstore.DEFAULT_ENDPOINT, "us-east-1", "bigbang")
+    spec = objstore.load_spec()
+    old, _, _, _ = objstore.build(spec, t, set(), {"minio", "minioOperator", "tempo"})
+    new, _, _, _ = objstore.build(spec, t, set(), {"tempo"})
+    assert old["packages"]["minio"] == {"enabled": False} and old["packages"]["minioOperator"] == {"enabled": False}
+    assert "minio" not in new["packages"] and "minioOperator" not in new["packages"]
+    assert objstore.build(spec, t, set())[0]["packages"]["minio"] == {"enabled": False}   # unknown: all applied
