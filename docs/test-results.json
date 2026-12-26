@@ -1570,15 +1570,15 @@
     {
       "test": "rke2-default",
       "mode": "standard",
-      "result": "pass",
-      "bigbang": "4.2.0",
-      "finished": "2026-12-20T11:44:07Z",
-      "run_id": 50617151410,
+      "result": "fail",
+      "bigbang": "4.4.0",
+      "finished": "2026-12-25T04:19:11Z",
+      "run_id": 51720907880,
       "run_attempt": 1,
-      "run_url": "https://github.com/Zapata-Technology/bigbang-chainguard/actions/runs/50617151410",
-      "commit": "762cee37ba41d0479cc850b605de175e0a108243",
-      "event": "schedule",
-      "branch": "main"
+      "run_url": "https://github.com/Zapata-Technology/bigbang-chainguard/actions/runs/51720907880",
+      "commit": "52782b67ea0a7e81fcfc2f56805a45f86d08bc14",
+      "event": "pull_request",
+      "branch": "478/merge"
     },
     {
       "test": "sonarqube",

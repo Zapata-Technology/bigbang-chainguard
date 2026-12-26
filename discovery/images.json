@@ -4,10 +4,10 @@
     "alloy": {
       "key": "packages.alloy",
       "rendered": [
-        "registry1.dso.mil/ironbank/opensource/grafana/alloy-operator:1.14.4",
-        "registry1.dso.mil/ironbank/opensource/grafana/alloy:v1.21.3",
+        "registry1.dso.mil/ironbank/opensource/grafana/alloy-operator:1.17.0",
+        "registry1.dso.mil/ironbank/opensource/grafana/alloy:v1.23.0",
         "registry1.dso.mil/ironbank/opensource/grafana/helm-chart-toolbox-kubectl:1.0",
-        "registry1.dso.mil/ironbank/opensource/prometheus-operator/prometheus-config-reloader:v0.95.1"
+        "registry1.dso.mil/ironbank/opensource/prometheus-operator/prometheus-config-reloader:v0.96.0"
       ],
       "values": [
         {
@@ -49,7 +49,7 @@
           "value": {
             "registry": "registry1.dso.mil",
             "repository": "ironbank/opensource/grafana/alloy",
-            "tag": "v1.21.3"
+            "tag": "v1.23.0"
           }
         },
         {
@@ -64,7 +64,7 @@
           "value": {
             "registry": "registry1.dso.mil",
             "repository": "ironbank/opensource/prometheus-operator/prometheus-config-reloader",
-            "tag": "v0.95.1"
+            "tag": "v0.96.0"
           }
         },
         {
@@ -78,7 +78,7 @@
             "digest": "",
             "registry": "registry1.dso.mil",
             "repository": "ironbank/opensource/grafana/alloy-operator",
-            "tag": "1.14.4"
+            "tag": "1.17.0"
           }
         },
         {
@@ -185,11 +185,11 @@
     "argocd": {
       "key": "packages.argocd",
       "rendered": [
-        "registry1.dso.mil/ironbank/big-bang/argocd:v3.6.2",
+        "registry1.dso.mil/ironbank/big-bang/argocd:v3.6.6",
         "registry1.dso.mil/ironbank/big-bang/base:2.1.0",
-        "registry1.dso.mil/ironbank/bitnami/analytics/redis-exporter:v1.98.0",
+        "registry1.dso.mil/ironbank/bitnami/analytics/redis-exporter:v1.100.0",
         "registry1.dso.mil/ironbank/opensource/dexidp/dex:v2.46.1",
-        "registry1.dso.mil/ironbank/opensource/redis/redis8-slim:8.10.3"
+        "registry1.dso.mil/ironbank/opensource/redis/redis8-slim:8.12.2"
       ],
       "values": [
         {
@@ -200,7 +200,7 @@
           "shape": "repo",
           "value": {
             "repository": "registry1.dso.mil/ironbank/big-bang/argocd",
-            "tag": "v3.6.2"
+            "tag": "v3.6.6"
           }
         },
         {
@@ -221,7 +221,7 @@
             "image"
           ],
           "shape": "string",
-          "value": "registry1.dso.mil/ironbank/big-bang/cypress:16.2.1"
+          "value": "registry1.dso.mil/ironbank/big-bang/cypress:16.5.1"
         },
         {
           "path": [
@@ -252,7 +252,7 @@
             "digest": "",
             "registry": "registry1.dso.mil",
             "repository": "ironbank/opensource/redis/redis8-slim",
-            "tag": "8.10.3"
+            "tag": "8.12.2"
           }
         },
         {
@@ -267,7 +267,7 @@
             "digest": "",
             "registry": "registry1.dso.mil",
             "repository": "ironbank/bitnami/analytics/redis-exporter",
-            "tag": "v1.98.0"
+            "tag": "v1.100.0"
           }
         },
         {
@@ -291,7 +291,7 @@
           "shape": "repo",
           "value": {
             "repository": "registry1.dso.mil/ironbank/opensource/redis/redis8-slim",
-            "tag": "8.10.3"
+            "tag": "8.12.2"
           }
         },
         {
@@ -304,7 +304,7 @@
           "shape": "repo",
           "value": {
             "repository": "registry1.dso.mil/ironbank/bitnami/analytics/redis-exporter",
-            "tag": "v1.98.0"
+            "tag": "v1.100.0"
           }
         },
         {
@@ -375,7 +375,7 @@
     "authservice": {
       "key": "packages.authservice",
       "rendered": [
-        "registry1.dso.mil/ironbank/istio-ecosystem/authservice:1.1.8"
+        "registry1.dso.mil/ironbank/istio-ecosystem/authservice:1.1.11"
       ],
       "values": [
         {
@@ -385,7 +385,7 @@
           "shape": "repo",
           "value": {
             "repository": "registry1.dso.mil/ironbank/istio-ecosystem/authservice",
-            "tag": "1.1.8"
+            "tag": "1.1.11"
           }
         },
         {
@@ -408,7 +408,7 @@
             "digest": "",
             "registry": "registry1.dso.mil",
             "repository": "ironbank/opensource/redis/redis8-slim",
-            "tag": "8.12.0"
+            "tag": "8.12.2"
           }
         },
         {
@@ -423,7 +423,7 @@
             "digest": "",
             "registry": "registry1.dso.mil",
             "repository": "ironbank/bitnami/analytics/redis-exporter",
-            "tag": "v1.97.0"
+            "tag": "v1.99.0"
           }
         }
       ]
@@ -511,7 +511,7 @@
     "eck-operator": {
       "key": "packages.eckOperator",
       "rendered": [
-        "registry1.dso.mil/ironbank/elastic/eck-operator/eck-operator:3.5.0"
+        "registry1.dso.mil/ironbank/elastic/eck-operator/eck-operator:3.6.0"
       ],
       "values": [
         {
@@ -533,7 +533,7 @@
           "shape": "repo",
           "value": {
             "repository": "registry1.dso.mil/ironbank/elastic/eck-operator/eck-operator",
-            "tag": "3.5.0"
+            "tag": "3.6.0"
           }
         }
       ]
@@ -659,7 +659,7 @@
     "fluentbit": {
       "key": "packages.fluentbit",
       "rendered": [
-        "registry1.dso.mil/ironbank/opensource/fluent/fluent-bit:v5.2.0"
+        "registry1.dso.mil/ironbank/opensource/fluent/fluent-bit:v5.2.2"
       ],
       "values": [
         {
@@ -679,7 +679,7 @@
           "shape": "repo",
           "value": {
             "repository": "registry1.dso.mil/ironbank/opensource/fluent/fluent-bit",
-            "tag": "v5.2.0"
+            "tag": "v5.2.2"
           }
         },
         {
@@ -709,10 +709,10 @@
     "fortify": {
       "key": "packages.fortify",
       "rendered": [
-        "registry1.dso.mil/ironbank/microfocus/fortify/ssc:26.2.2.0004",
+        "registry1.dso.mil/ironbank/microfocus/fortify/ssc:26.4.0.0156",
         "registry1.dso.mil/ironbank/opensource/kubernetes/kubectl:v1.37",
         "registry1.dso.mil/ironbank/opensource/mysql/mysql8:8.4.13",
-        "registry1.dso.mil/ironbank/redhat/ubi/ubi9:9.8"
+        "registry1.dso.mil/ironbank/redhat/ubi/ubi9:9.9"
       ],
       "values": [
         {
@@ -723,7 +723,7 @@
           "shape": "repo",
           "value": {
             "repository": "registry1.dso.mil/ironbank/microfocus/fortify/ssc",
-            "tag": "26.2.2.0004"
+            "tag": "26.4.0.0156"
           }
         },
         {
@@ -750,7 +750,7 @@
             "digest": "",
             "registry": "registry1.dso.mil/ironbank",
             "repository": "redhat/ubi/ubi9-minimal",
-            "tag": "9.8"
+            "tag": "9.9"
           }
         },
         {
@@ -774,7 +774,7 @@
           "shape": "name",
           "value": {
             "image": "registry1.dso.mil/ironbank/redhat/ubi/ubi9",
-            "tag": "9.8"
+            "tag": "9.9"
           }
         }
       ]
@@ -784,7 +784,7 @@
       "rendered": [
         "registry1.dso.mil/ironbank/big-bang/base:2.1.0",
         "registry1.dso.mil/ironbank/opensource/kubernetes/kubectl:v1.37",
-        "registry1.dso.mil/ironbank/opensource/openpolicyagent/gatekeeper:v3.23.1"
+        "registry1.dso.mil/ironbank/opensource/openpolicyagent/gatekeeper:v3.24.0"
       ],
       "values": [
         {
@@ -794,7 +794,7 @@
           ],
           "shape": "repo",
           "value": {
-            "release": "v3.23.1",
+            "release": "v3.24.0",
             "repository": "registry1.dso.mil/ironbank/opensource/openpolicyagent/gatekeeper"
           }
         },
@@ -901,18 +901,18 @@
     "gitlab": {
       "key": "packages.gitlab",
       "rendered": [
-        "registry1.dso.mil/gitlab/gitlab-org/build/cng/certificates:v19.6.1-ubi",
-        "registry1.dso.mil/gitlab/gitlab-org/build/cng/cfssl-self-sign:v19.6.1-ubi",
-        "registry1.dso.mil/gitlab/gitlab-org/build/cng/gitaly:v19.6.1-ubi",
-        "registry1.dso.mil/gitlab/gitlab-org/build/cng/gitlab-base:v19.6.1-ubi",
+        "registry1.dso.mil/gitlab/gitlab-org/build/cng/certificates:v19.6.4-ubi",
+        "registry1.dso.mil/gitlab/gitlab-org/build/cng/cfssl-self-sign:v19.6.4-ubi",
+        "registry1.dso.mil/gitlab/gitlab-org/build/cng/gitaly:v19.6.4-ubi",
+        "registry1.dso.mil/gitlab/gitlab-org/build/cng/gitlab-base:v19.6.4-ubi",
         "registry1.dso.mil/gitlab/gitlab-org/build/cng/gitlab-container-registry:v4.43.0-gitlab-ubi",
         "registry1.dso.mil/gitlab/gitlab-org/build/cng/gitlab-exporter:18.0.0-ubi",
         "registry1.dso.mil/gitlab/gitlab-org/build/cng/gitlab-shell:v14.61.0-ubi",
-        "registry1.dso.mil/gitlab/gitlab-org/build/cng/gitlab-sidekiq-ee:v19.6.1-ubi",
-        "registry1.dso.mil/gitlab/gitlab-org/build/cng/gitlab-toolbox-ee:v19.6.1-ubi",
-        "registry1.dso.mil/gitlab/gitlab-org/build/cng/gitlab-webservice-ee:v19.6.1-ubi",
-        "registry1.dso.mil/gitlab/gitlab-org/build/cng/gitlab-workhorse-ee:v19.6.1-ubi",
-        "registry1.dso.mil/gitlab/gitlab-org/build/cng/kubectl:v19.6.1-ubi",
+        "registry1.dso.mil/gitlab/gitlab-org/build/cng/gitlab-sidekiq-ee:v19.6.4-ubi",
+        "registry1.dso.mil/gitlab/gitlab-org/build/cng/gitlab-toolbox-ee:v19.6.4-ubi",
+        "registry1.dso.mil/gitlab/gitlab-org/build/cng/gitlab-webservice-ee:v19.6.4-ubi",
+        "registry1.dso.mil/gitlab/gitlab-org/build/cng/gitlab-workhorse-ee:v19.6.4-ubi",
+        "registry1.dso.mil/gitlab/gitlab-org/build/cng/kubectl:v19.6.4-ubi",
         "registry1.dso.mil/ironbank/redhat/ubi/ubi9:9.9"
       ],
       "values": [
@@ -925,7 +925,7 @@
           "shape": "repo",
           "value": {
             "repository": "registry1.dso.mil/gitlab/gitlab-org/build/cng/certificates",
-            "tag": "v19.6.1-ubi"
+            "tag": "v19.6.4-ubi"
           }
         },
         {
@@ -937,7 +937,7 @@
           "shape": "repo",
           "value": {
             "repository": "registry1.dso.mil/gitlab/gitlab-org/build/cng/kubectl",
-            "tag": "v19.6.1-ubi"
+            "tag": "v19.6.4-ubi"
           }
         },
         {
@@ -949,7 +949,7 @@
           "shape": "repo",
           "value": {
             "repository": "registry1.dso.mil/gitlab/gitlab-org/build/cng/gitlab-base",
-            "tag": "v19.6.1-ubi"
+            "tag": "v19.6.4-ubi"
           }
         },
         {
@@ -974,61 +974,7 @@
           "shape": "repo",
           "value": {
             "repository": "registry1.dso.mil/gitlab/gitlab-org/build/cng/cfssl-self-sign",
-            "tag": "v19.6.1-ubi"
-          }
-        },
-        {
-          "path": [
-            "upstream",
-            "gitlab",
-            "toolbox",
-            "image"
-          ],
-          "shape": "repo",
-          "value": {
-            "repository": "registry1.dso.mil/gitlab/gitlab-org/build/cng/gitlab-toolbox-ee",
-            "tag": "v19.6.1-ubi"
-          }
-        },
-        {
-          "path": [
-            "upstream",
-            "gitlab",
-            "gitaly",
-            "image"
-          ],
-          "shape": "repo",
-          "value": {
-            "repository": "registry1.dso.mil/gitlab/gitlab-org/build/cng/gitaly",
-            "tag": "v19.6.1-ubi"
-          }
-        },
-        {
-          "path": [
-            "upstream",
-            "gitlab",
-            "gitaly",
-            "cgroups",
-            "initContainer",
-            "image"
-          ],
-          "shape": "repo",
-          "value": {
-            "repository": "registry1.dso.mil/gitlab/gitlab-org/build/cng/gitaly-init-cgroups",
-            "tag": "v19.6.1-ubi"
-          }
-        },
-        {
-          "path": [
-            "upstream",
-            "gitlab",
-            "gitlab-exporter",
-            "image"
-          ],
-          "shape": "repo",
-          "value": {
-            "repository": "registry1.dso.mil/gitlab/gitlab-org/build/cng/gitlab-exporter",
-            "tag": "18.0.0-ubi"
+            "tag": "v19.6.4-ubi"
           }
         },
         {
@@ -1041,7 +987,7 @@
           "shape": "repo",
           "value": {
             "repository": "registry1.dso.mil/gitlab/gitlab-org/build/cng/gitlab-pages",
-            "tag": "v19.6.1-ubi"
+            "tag": "v19.6.4-ubi"
           }
         },
         {
@@ -1067,72 +1013,7 @@
           "shape": "repo",
           "value": {
             "repository": "registry1.dso.mil/gitlab/gitlab-org/build/cng/gitlab-kas",
-            "tag": "v19.6.1-ubi"
-          }
-        },
-        {
-          "path": [
-            "upstream",
-            "gitlab",
-            "migrations",
-            "image"
-          ],
-          "shape": "repo",
-          "value": {
-            "repository": "registry1.dso.mil/gitlab/gitlab-org/build/cng/gitlab-toolbox-ee",
-            "tag": "v19.6.1-ubi"
-          }
-        },
-        {
-          "path": [
-            "upstream",
-            "gitlab",
-            "praefect",
-            "image"
-          ],
-          "shape": "repo",
-          "value": {
-            "repository": "registry1.dso.mil/gitlab/gitlab-org/build/cng/gitaly",
-            "tag": "v19.6.1-ubi"
-          }
-        },
-        {
-          "path": [
-            "upstream",
-            "gitlab",
-            "webservice",
-            "image"
-          ],
-          "shape": "repo",
-          "value": {
-            "repository": "registry1.dso.mil/gitlab/gitlab-org/build/cng/gitlab-webservice-ee",
-            "tag": "v19.6.1-ubi"
-          }
-        },
-        {
-          "path": [
-            "upstream",
-            "gitlab",
-            "webservice",
-            "workhorse"
-          ],
-          "shape": "name",
-          "value": {
-            "image": "registry1.dso.mil/gitlab/gitlab-org/build/cng/gitlab-workhorse-ee",
-            "tag": "v19.6.1-ubi"
-          }
-        },
-        {
-          "path": [
-            "upstream",
-            "gitlab",
-            "geo-logcursor",
-            "image"
-          ],
-          "shape": "repo",
-          "value": {
-            "repository": "registry1.dso.mil/gitlab/gitlab-org/build/cng/gitlab-geo-logcursor",
-            "tag": "v19.6.1-ubi"
+            "tag": "v19.6.4-ubi"
           }
         },
         {
@@ -1145,7 +1026,113 @@
           "shape": "repo",
           "value": {
             "repository": "registry1.dso.mil/gitlab/gitlab-org/build/cng/gitlab-mailroom",
-            "tag": "v19.6.1-ubi"
+            "tag": "v19.6.4-ubi"
+          }
+        },
+        {
+          "path": [
+            "upstream",
+            "gitlab",
+            "praefect",
+            "image"
+          ],
+          "shape": "repo",
+          "value": {
+            "repository": "registry1.dso.mil/gitlab/gitlab-org/build/cng/gitaly",
+            "tag": "v19.6.4-ubi"
+          }
+        },
+        {
+          "path": [
+            "upstream",
+            "gitlab",
+            "toolbox",
+            "image"
+          ],
+          "shape": "repo",
+          "value": {
+            "repository": "registry1.dso.mil/gitlab/gitlab-org/build/cng/gitlab-toolbox-ee",
+            "tag": "v19.6.4-ubi"
+          }
+        },
+        {
+          "path": [
+            "upstream",
+            "gitlab",
+            "webservice",
+            "image"
+          ],
+          "shape": "repo",
+          "value": {
+            "repository": "registry1.dso.mil/gitlab/gitlab-org/build/cng/gitlab-webservice-ee",
+            "tag": "v19.6.4-ubi"
+          }
+        },
+        {
+          "path": [
+            "upstream",
+            "gitlab",
+            "webservice",
+            "workhorse"
+          ],
+          "shape": "name",
+          "value": {
+            "image": "registry1.dso.mil/gitlab/gitlab-org/build/cng/gitlab-workhorse-ee",
+            "tag": "v19.6.4-ubi"
+          }
+        },
+        {
+          "path": [
+            "upstream",
+            "gitlab",
+            "geo-logcursor",
+            "image"
+          ],
+          "shape": "repo",
+          "value": {
+            "repository": "registry1.dso.mil/gitlab/gitlab-org/build/cng/gitlab-geo-logcursor",
+            "tag": "v19.6.4-ubi"
+          }
+        },
+        {
+          "path": [
+            "upstream",
+            "gitlab",
+            "gitaly",
+            "image"
+          ],
+          "shape": "repo",
+          "value": {
+            "repository": "registry1.dso.mil/gitlab/gitlab-org/build/cng/gitaly",
+            "tag": "v19.6.4-ubi"
+          }
+        },
+        {
+          "path": [
+            "upstream",
+            "gitlab",
+            "gitaly",
+            "cgroups",
+            "initContainer",
+            "image"
+          ],
+          "shape": "repo",
+          "value": {
+            "repository": "registry1.dso.mil/gitlab/gitlab-org/build/cng/gitaly-init-cgroups",
+            "tag": "v19.6.4-ubi"
+          }
+        },
+        {
+          "path": [
+            "upstream",
+            "gitlab",
+            "migrations",
+            "image"
+          ],
+          "shape": "repo",
+          "value": {
+            "repository": "registry1.dso.mil/gitlab/gitlab-org/build/cng/gitlab-toolbox-ee",
+            "tag": "v19.6.4-ubi"
           }
         },
         {
@@ -1158,7 +1145,20 @@
           "shape": "repo",
           "value": {
             "repository": "registry1.dso.mil/gitlab/gitlab-org/build/cng/gitlab-sidekiq-ee",
-            "tag": "v19.6.1-ubi"
+            "tag": "v19.6.4-ubi"
+          }
+        },
+        {
+          "path": [
+            "upstream",
+            "gitlab",
+            "gitlab-exporter",
+            "image"
+          ],
+          "shape": "repo",
+          "value": {
+            "repository": "registry1.dso.mil/gitlab/gitlab-org/build/cng/gitlab-exporter",
+            "tag": "18.0.0-ubi"
           }
         },
         {
@@ -1197,7 +1197,7 @@
           "shape": "repo",
           "value": {
             "repository": "registry1.dso.mil/ironbank/opensource/nginx/nginx",
-            "tag": "1.31.9"
+            "tag": "1.31.11"
           }
         },
         {
@@ -1244,7 +1244,7 @@
           "shape": "repo",
           "value": {
             "repository": "registry1.dso.mil/ironbank/opensource/nginx/nginx",
-            "tag": "1.31.9"
+            "tag": "1.31.11"
           }
         },
         {
@@ -1273,7 +1273,7 @@
     "gitlab-runner": {
       "key": "packages.gitlabRunner",
       "rendered": [
-        "registry1.dso.mil/gitlab/gitlab-org/gitlab-runner:ubi-fips-v19.6.0"
+        "registry1.dso.mil/gitlab/gitlab-org/gitlab-runner:ubi-fips-v19.6.2"
       ],
       "values": [
         {
@@ -1286,7 +1286,7 @@
             "image": "gitlab/gitlab-org/gitlab-runner",
             "registry": "registry1.dso.mil",
             "repository": "gitlab-org/gitlab-runner",
-            "tag": "ubi-fips-v19.6.0"
+            "tag": "ubi-fips-v19.6.2"
           }
         },
         {
@@ -1312,7 +1312,7 @@
           "value": {
             "registry": "registry1.dso.mil",
             "repository": "gitlab/gitlab-org/gitlab-runner/gitlab-runner-helper",
-            "tag": "ubi-fips-x86_64-v19.6.0"
+            "tag": "ubi-fips-x86_64-v19.6.2"
           }
         }
       ]
@@ -1320,8 +1320,8 @@
     "grafana": {
       "key": "packages.grafana",
       "rendered": [
-        "registry1.dso.mil/ironbank/big-bang/grafana/grafana-plugins:13.3.1",
-        "registry1.dso.mil/ironbank/kiwigrid/k8s-sidecar:2.14.3"
+        "registry1.dso.mil/ironbank/big-bang/grafana/grafana-plugins:13.4.0",
+        "registry1.dso.mil/ironbank/kiwigrid/k8s-sidecar:2.18.0"
       ],
       "values": [
         {
@@ -1352,7 +1352,7 @@
           "value": {
             "registry": "registry1.dso.mil",
             "repository": "ironbank/big-bang/grafana/grafana-plugins",
-            "tag": "13.3.1"
+            "tag": "13.4.0"
           }
         },
         {
@@ -1403,7 +1403,7 @@
           "value": {
             "registry": "registry1.dso.mil",
             "repository": "ironbank/kiwigrid/k8s-sidecar",
-            "tag": "2.14.3"
+            "tag": "2.18.0"
           }
         },
         {
@@ -1416,7 +1416,7 @@
           "value": {
             "registry": "registry1.dso.mil",
             "repository": "ironbank/opensource/grafana/grafana-image-renderer",
-            "tag": "v5.12.11"
+            "tag": "v5.12.15"
           }
         }
       ]
@@ -1432,7 +1432,7 @@
         "registry1.dso.mil/ironbank/opensource/goharbor/registry:v2.16.0",
         "registry1.dso.mil/ironbank/opensource/goharbor/trivy-adapter:v2.16.0",
         "registry1.dso.mil/ironbank/opensource/postgres/postgresql:18.7",
-        "registry1.dso.mil/ironbank/opensource/redis/redis8-slim:8.12.0"
+        "registry1.dso.mil/ironbank/opensource/redis/redis8-slim:8.12.2"
       ],
       "values": [
         {
@@ -1477,7 +1477,7 @@
             "digest": "",
             "registry": "registry1.dso.mil",
             "repository": "ironbank/opensource/redis/redis8-slim",
-            "tag": "8.12.0"
+            "tag": "8.12.2"
           }
         },
         {
@@ -1492,7 +1492,7 @@
             "digest": "",
             "registry": "registry1.dso.mil",
             "repository": "ironbank/bitnami/analytics/redis-exporter",
-            "tag": "v1.97.0"
+            "tag": "v1.99.0"
           }
         },
         {
@@ -1504,7 +1504,7 @@
           "shape": "repo",
           "value": {
             "repository": "registry1.dso.mil/ironbank/opensource/nginx/nginx",
-            "tag": "1.31.9"
+            "tag": "1.31.11"
           }
         },
         {
@@ -1627,7 +1627,7 @@
     "istio-cni": {
       "key": "packages.istioCNI",
       "rendered": [
-        "registry1.dso.mil/ironbank/opensource/istio/install-cni:1.32.0"
+        "registry1.dso.mil/ironbank/opensource/istio/install-cni:1.32.1"
       ],
       "values": [
         {
@@ -1638,7 +1638,7 @@
           "shape": "hub",
           "value": {
             "hub": "registry1.dso.mil/ironbank/opensource/istio",
-            "tag": "1.32.0"
+            "tag": "1.32.1"
           }
         }
       ]
@@ -1666,7 +1666,7 @@
     "istiod": {
       "key": "packages.istiod",
       "rendered": [
-        "registry1.dso.mil/ironbank/opensource/istio/pilot:1.32.0"
+        "registry1.dso.mil/ironbank/opensource/istio/pilot:1.32.1"
       ],
       "values": [
         {
@@ -1677,7 +1677,7 @@
           "shape": "hub",
           "value": {
             "hub": "registry1.dso.mil/ironbank/opensource/istio",
-            "tag": "1.32.0"
+            "tag": "1.32.1"
           }
         }
       ]
@@ -1685,7 +1685,7 @@
     "keycloak": {
       "key": "packages.keycloak",
       "rendered": [
-        "registry1.dso.mil/ironbank/opensource/keycloak/keycloak:26.8.2",
+        "registry1.dso.mil/ironbank/opensource/keycloak/keycloak:26.8.3",
         "registry1.dso.mil/ironbank/opensource/postgres/postgresql:18.7"
       ],
       "values": [
@@ -1706,7 +1706,7 @@
           "value": {
             "digest": "",
             "repository": "registry1.dso.mil/ironbank/opensource/keycloak/keycloak",
-            "tag": "26.8.2"
+            "tag": "26.8.3"
           }
         },
         {
@@ -1727,8 +1727,8 @@
     "kiali": {
       "key": "packages.kiali",
       "rendered": [
-        "registry1.dso.mil/ironbank/opensource/kiali/kiali-operator:v2.35.0",
-        "registry1.dso.mil/ironbank/opensource/kiali/kiali:v2.35.0",
+        "registry1.dso.mil/ironbank/opensource/kiali/kiali-operator:v2.36.1",
+        "registry1.dso.mil/ironbank/opensource/kiali/kiali:v2.36.1",
         "registry1.dso.mil/ironbank/opensource/kubernetes/kubectl:v1.37"
       ],
       "values": [
@@ -1747,7 +1747,7 @@
             "repo"
           ],
           "shape": "string",
-          "tag": "v2.35.0",
+          "tag": "v2.36.1",
           "tag_key": "tag",
           "value": "registry1.dso.mil/ironbank/opensource/kiali/kiali-operator"
         },
@@ -1760,7 +1760,7 @@
             "image_name"
           ],
           "shape": "string",
-          "tag": "v2.35.0",
+          "tag": "v2.36.1",
           "tag_key": "image_version",
           "value": "registry1.dso.mil/ironbank/opensource/kiali/kiali"
         }
@@ -2079,7 +2079,7 @@
     "logging-loki": {
       "key": "packages.loki",
       "rendered": [
-        "registry1.dso.mil/ironbank/opensource/grafana/loki:3.7.10"
+        "registry1.dso.mil/ironbank/opensource/grafana/loki:3.7.11"
       ],
       "values": [
         {
@@ -2091,7 +2091,7 @@
           "value": {
             "registry": "registry1.dso.mil",
             "repository": "ironbank/opensource/grafana/loki",
-            "tag": "3.7.10"
+            "tag": "3.7.11"
           }
         },
         {
@@ -2103,7 +2103,7 @@
           "value": {
             "registry": "registry1.dso.mil",
             "repository": "ironbank/grafana/grafana-enterprise-logs",
-            "tag": "v3.6.20"
+            "tag": "v3.6.21"
           }
         },
         {
@@ -2116,7 +2116,7 @@
           "value": {
             "registry": "registry1.dso.mil",
             "repository": "ironbank/ironbank/opensource/grafana/enterprise-logs-provisioner",
-            "tag": "3.6.20"
+            "tag": "3.6.21"
           }
         },
         {
@@ -2151,7 +2151,7 @@
           "value": {
             "registry": "registry1.dso.mil",
             "repository": "ironbank/bigbang/grafana/loki-canary",
-            "tag": "3.7.10"
+            "tag": "3.7.11"
           }
         },
         {
@@ -2163,7 +2163,7 @@
           "value": {
             "registry": "registry1.dso.mil",
             "repository": "ironbank/opensource/nginx/nginx",
-            "tag": "1.31.9"
+            "tag": "1.31.11"
           }
         },
         {
@@ -2174,7 +2174,7 @@
           "shape": "repo",
           "value": {
             "repository": "registry1.dso.mil/ironbank/opensource/memcached/memcached",
-            "tag": "1.6.45"
+            "tag": "1.6.47"
           }
         },
         {
@@ -2197,7 +2197,7 @@
           "value": {
             "registry": "registry1.dso.mil",
             "repository": "ironbank/opensource/grafana/rollout-operator",
-            "tag": "v0.42.1"
+            "tag": "v0.43.0"
           }
         },
         {
@@ -2209,7 +2209,7 @@
           "value": {
             "registry": "registry1.dso.mil",
             "repository": "ironbank/kiwigrid/k8s-sidecar",
-            "tag": "2.14.3"
+            "tag": "2.18.0"
           }
         }
       ]
@@ -2228,7 +2228,7 @@
             "name"
           ],
           "shape": "string",
-          "tag": "12.1.0",
+          "tag": "12.2.1",
           "tag_key": "tag",
           "value": "registry1.dso.mil/ironbank/opensource/mattermost/mattermost"
         },
@@ -2313,9 +2313,9 @@
     "mimir": {
       "key": "packages.mimir",
       "rendered": [
-        "registry1.dso.mil/ironbank/opensource/grafana/mimir:3.2.6",
-        "registry1.dso.mil/ironbank/opensource/grafana/rollout-operator:v0.42.1",
-        "registry1.dso.mil/ironbank/opensource/nginx/nginx:1.31.9"
+        "registry1.dso.mil/ironbank/opensource/grafana/mimir:3.2.7",
+        "registry1.dso.mil/ironbank/opensource/grafana/rollout-operator:v0.43.0",
+        "registry1.dso.mil/ironbank/opensource/nginx/nginx:1.31.11"
       ],
       "values": [
         {
@@ -2337,7 +2337,7 @@
           "shape": "repo",
           "value": {
             "repository": "registry1.dso.mil/ironbank/opensource/grafana/mimir",
-            "tag": "3.2.6"
+            "tag": "3.2.7"
           }
         },
         {
@@ -2349,7 +2349,7 @@
           "shape": "repo",
           "value": {
             "repository": "registry1.dso.mil/ironbank/opensource/memcached/memcached",
-            "tag": "1.6.45"
+            "tag": "1.6.47"
           }
         },
         {
@@ -2374,7 +2374,7 @@
           "value": {
             "registry": "registry1.dso.mil",
             "repository": "ironbank/opensource/grafana/rollout-operator",
-            "tag": "v0.42.1"
+            "tag": "v0.43.0"
           }
         },
         {
@@ -2401,111 +2401,7 @@
           "value": {
             "registry": "registry1.dso.mil",
             "repository": "ironbank/opensource/nginx/nginx",
-            "tag": "1.31.9"
-          }
-        }
-      ]
-    },
-    "minio": {
-      "key": "packages.minio",
-      "rendered": [
-        "registry1.dso.mil/ironbank/opensource/kubernetes/kubectl:v1.37",
-        "registry1.dso.mil/ironbank/opensource/minio/minio:RELEASE.2025-10-15T17-29-55Z"
-      ],
-      "values": [
-        {
-          "path": [
-            "upstream",
-            "tenant",
-            "image"
-          ],
-          "shape": "repo",
-          "value": {
-            "repository": "registry1.dso.mil/ironbank/opensource/minio/minio",
-            "tag": "RELEASE.2025-10-15T17-29-55Z"
-          }
-        },
-        {
-          "path": [
-            "bbtests",
-            "scripts",
-            "image"
-          ],
-          "shape": "string",
-          "value": "registry1.dso.mil/ironbank/big-bang/devops-tester:1.4"
-        },
-        {
-          "path": [
-            "bucketInit",
-            "image"
-          ],
-          "shape": "repo",
-          "value": {
-            "repository": "registry1.dso.mil/ironbank/big-bang/base",
-            "tag": "2.1.0"
-          }
-        },
-        {
-          "path": [
-            "waitJob",
-            "image"
-          ],
-          "shape": "string",
-          "value": "registry1.dso.mil/ironbank/opensource/kubernetes/kubectl:v1.37"
-        }
-      ]
-    },
-    "minio-operator": {
-      "key": "packages.minioOperator",
-      "rendered": [
-        "registry1.dso.mil/ironbank/opensource/minio/operator:v7.1.1"
-      ],
-      "values": [
-        {
-          "path": [
-            "tenantPatchJob",
-            "image"
-          ],
-          "shape": "repo",
-          "value": {
-            "repository": "registry1.dso.mil/ironbank/big-bang/base",
-            "tag": "2.1.0"
-          }
-        },
-        {
-          "path": [
-            "tenantWaitJob",
-            "image"
-          ],
-          "shape": "repo",
-          "value": {
-            "repository": "registry1.dso.mil/ironbank/big-bang/base",
-            "tag": "2.1.0"
-          }
-        },
-        {
-          "path": [
-            "upstream",
-            "operator",
-            "image"
-          ],
-          "shape": "repo",
-          "value": {
-            "repository": "registry1.dso.mil/ironbank/opensource/minio/operator",
-            "tag": "v7.1.1"
-          }
-        },
-        {
-          "path": [
-            "upstream",
-            "operator",
-            "sidecarImage"
-          ],
-          "shape": "repo",
-          "value": {
-            "digest": "",
-            "repository": "registry1.dso.mil/ironbank/opensource/minio/operator-sidecar",
-            "tag": "v7.1.0"
+            "tag": "1.31.11"
           }
         }
       ]
@@ -2513,13 +2409,13 @@
     "monitoring": {
       "key": "packages.monitoring",
       "rendered": [
-        "registry1.dso.mil/ironbank/opensource/kubernetes/kube-state-metrics:v2.20.0",
-        "registry1.dso.mil/ironbank/opensource/prometheus-operator/prometheus-config-reloader:v0.95.2",
-        "registry1.dso.mil/ironbank/opensource/prometheus-operator/prometheus-operator:v0.95.2",
-        "registry1.dso.mil/ironbank/opensource/prometheus/alertmanager:v0.35.0",
-        "registry1.dso.mil/ironbank/opensource/prometheus/blackbox_exporter:v0.29.1",
+        "registry1.dso.mil/ironbank/opensource/kubernetes/kube-state-metrics:v2.21.0",
+        "registry1.dso.mil/ironbank/opensource/prometheus-operator/prometheus-config-reloader:v0.96.0",
+        "registry1.dso.mil/ironbank/opensource/prometheus-operator/prometheus-operator:v0.96.0",
+        "registry1.dso.mil/ironbank/opensource/prometheus/alertmanager:v0.35.1",
+        "registry1.dso.mil/ironbank/opensource/prometheus/blackbox_exporter:v0.30.0",
         "registry1.dso.mil/ironbank/opensource/prometheus/node-exporter:v1.13.1",
-        "registry1.dso.mil/ironbank/opensource/prometheus/prometheus:v3.16.0",
+        "registry1.dso.mil/ironbank/opensource/prometheus/prometheus:v3.17.0",
         "registry1.dso.mil/ironbank/opensource/thanos/thanos:v0.42.5"
       ],
       "values": [
@@ -2549,7 +2445,7 @@
           "value": {
             "registry": "registry1.dso.mil",
             "repository": "ironbank/opensource/prometheus/alertmanager",
-            "tag": "v0.35.0"
+            "tag": "v0.35.1"
           }
         },
         {
@@ -2562,7 +2458,7 @@
           "value": {
             "registry": "registry1.dso.mil",
             "repository": "ironbank/big-bang/grafana/grafana-plugins",
-            "tag": "13.3.1"
+            "tag": "13.4.0"
           }
         },
         {
@@ -2616,7 +2512,7 @@
           "value": {
             "registry": "registry1.dso.mil",
             "repository": "ironbank/kiwigrid/k8s-sidecar",
-            "tag": "2.14.3"
+            "tag": "2.18.0"
           }
         },
         {
@@ -2629,7 +2525,7 @@
           "value": {
             "registry": "registry1.dso.mil",
             "repository": "ironbank/opensource/kubernetes/kube-state-metrics",
-            "tag": "v2.20.0"
+            "tag": "v2.21.0"
           }
         },
         {
@@ -2671,7 +2567,7 @@
           "value": {
             "registry": "registry1.dso.mil",
             "repository": "ironbank/opensource/prometheus-operator/prometheus-operator",
-            "tag": "v0.95.2"
+            "tag": "v0.96.0"
           }
         },
         {
@@ -2685,7 +2581,7 @@
           "value": {
             "registry": "registry1.dso.mil",
             "repository": "ironbank/opensource/prometheus-operator/prometheus-config-reloader",
-            "tag": "v0.95.2"
+            "tag": "v0.96.0"
           }
         },
         {
@@ -2712,7 +2608,7 @@
           "value": {
             "registry": "registry1.dso.mil",
             "repository": "ironbank/opensource/prometheus/prometheus",
-            "tag": "v3.16.0"
+            "tag": "v3.17.0"
           }
         },
         {
@@ -2753,19 +2649,6 @@
         {
           "path": [
             "blackboxExporter",
-            "image"
-          ],
-          "shape": "repo",
-          "value": {
-            "digest": "",
-            "registry": "registry1.dso.mil",
-            "repository": "ironbank/opensource/prometheus/blackbox_exporter",
-            "tag": "v0.29.1"
-          }
-        },
-        {
-          "path": [
-            "blackboxExporter",
             "configReloader",
             "image"
           ],
@@ -2774,7 +2657,20 @@
             "digest": "",
             "registry": "registry1.dso.mil",
             "repository": "ironbank/opensource/prometheus-operator/prometheus-config-reloader",
-            "tag": "v0.95.2"
+            "tag": "v0.96.0"
+          }
+        },
+        {
+          "path": [
+            "blackboxExporter",
+            "image"
+          ],
+          "shape": "repo",
+          "value": {
+            "digest": "",
+            "registry": "registry1.dso.mil",
+            "repository": "ironbank/opensource/prometheus/blackbox_exporter",
+            "tag": "v0.30.0"
           }
         },
         {
@@ -2806,7 +2702,7 @@
           "shape": "repo",
           "value": {
             "repository": "registry1.dso.mil/ironbank/opensource/prometheus-operator/prometheus-config-reloader",
-            "tag": "v0.95.2"
+            "tag": "v0.96.0"
           }
         }
       ]
@@ -2815,10 +2711,10 @@
       "key": "packages.neuvector",
       "rendered": [
         "registry1.dso.mil/ironbank/big-bang/base:2.1.0",
-        "registry1.dso.mil/ironbank/neuvector/neuvector/controller:5.6.4",
-        "registry1.dso.mil/ironbank/neuvector/neuvector/enforcer:5.6.4",
-        "registry1.dso.mil/ironbank/neuvector/neuvector/manager:5.6.4",
-        "registry1.dso.mil/ironbank/neuvector/neuvector/prometheus-exporter:1-1.0.16",
+        "registry1.dso.mil/ironbank/neuvector/neuvector/controller:5.7.0",
+        "registry1.dso.mil/ironbank/neuvector/neuvector/enforcer:5.7.0",
+        "registry1.dso.mil/ironbank/neuvector/neuvector/manager:5.7.0",
+        "registry1.dso.mil/ironbank/neuvector/neuvector/prometheus-exporter:1-1.0.22",
         "registry1.dso.mil/ironbank/neuvector/neuvector/scanner:6"
       ],
       "values": [
@@ -2829,7 +2725,7 @@
             "image"
           ],
           "shape": "string",
-          "value": "registry1.dso.mil/ironbank/big-bang/cypress:16.2.1"
+          "value": "registry1.dso.mil/ironbank/big-bang/cypress:16.5.1"
         },
         {
           "path": [
@@ -2892,7 +2788,7 @@
           "value": {
             "registry": "registry1.dso.mil",
             "repository": "ironbank/opensource/neuvector/registry-adapter",
-            "tag": "v0.2.13"
+            "tag": "v0.2.14"
           }
         },
         {
@@ -2941,7 +2837,7 @@
           "value": {
             "registry": "registry1.dso.mil",
             "repository": "ironbank/neuvector/neuvector/prometheus-exporter",
-            "tag": "1-1.0.16"
+            "tag": "1-1.0.22"
           }
         }
       ]
@@ -3019,7 +2915,7 @@
       "rendered": [
         "registry1.dso.mil/ironbank/big-bang/base:2.1.0",
         "registry1.dso.mil/ironbank/opensource/prometheus/jmx-exporter:1.7.0",
-        "registry1.dso.mil/ironbank/sonarsource/sonarqube/sonarqube-community-build:26.11.0.134175-community"
+        "registry1.dso.mil/ironbank/sonarsource/sonarqube/sonarqube-community-build:26.12.0.136340-community"
       ],
       "values": [
         {
@@ -3030,7 +2926,7 @@
           "shape": "repo",
           "value": {
             "repository": "registry1.dso.mil/ironbank/sonarsource/sonarqube/sonarqube-community-build",
-            "tag": "26.11.0.134175-community"
+            "tag": "26.12.0.136340-community"
           }
         },
         {
@@ -3058,7 +2954,7 @@
             "image"
           ],
           "shape": "string",
-          "value": "registry1.dso.mil/ironbank/sonarsource/sonarqube/sonarqube-community-build:26.11.0.134175-community"
+          "value": "registry1.dso.mil/ironbank/sonarsource/sonarqube/sonarqube-community-build:26.12.0.136340-community"
         },
         {
           "path": [
@@ -3072,7 +2968,7 @@
     "tempo": {
       "key": "packages.tempo",
       "rendered": [
-        "registry1.dso.mil/ironbank/opensource/grafana/tempo:3.1.1"
+        "registry1.dso.mil/ironbank/opensource/grafana/tempo:3.1.2"
       ],
       "values": [
         {
@@ -3104,7 +3000,7 @@
           "value": {
             "registry": "registry1.dso.mil",
             "repository": "ironbank/opensource/grafana/tempo",
-            "tag": "3.1.1"
+            "tag": "3.1.2"
           }
         },
         {
@@ -3115,7 +3011,7 @@
           "shape": "repo",
           "value": {
             "repository": "registry1.dso.mil/ironbank/opensource/grafana/tempo-query",
-            "tag": "3.1.1"
+            "tag": "3.1.2"
           }
         }
       ]
@@ -3229,7 +3125,7 @@
     "vault": {
       "key": "packages.vault",
       "rendered": [
-        "registry1.dso.mil/ironbank/hashicorp/vault/vault-k8s:v1.7.7",
+        "registry1.dso.mil/ironbank/hashicorp/vault/vault-k8s:v1.8.0",
         "registry1.dso.mil/ironbank/hashicorp/vault:1.21.4"
       ],
       "values": [
@@ -3251,7 +3147,7 @@
           "shape": "repo",
           "value": {
             "repository": "registry1.dso.mil/ironbank/hashicorp/vault/vault-k8s",
-            "tag": "v1.7.7"
+            "tag": "v1.8.0"
           }
         },
         {
@@ -3287,7 +3183,7 @@
           "shape": "repo",
           "value": {
             "repository": "registry1.dso.mil/ironbank/hashicorp/vault-csi-provider",
-            "tag": "v1.7.4"
+            "tag": "v1.8.0"
           }
         },
         {
@@ -3308,8 +3204,8 @@
     "velero": {
       "key": "packages.velero",
       "rendered": [
-        "registry1.dso.mil/ironbank/opensource/velero/velero-plugin-for-aws:v1.14.4",
-        "registry1.dso.mil/ironbank/opensource/velero/velero:v1.18.4"
+        "registry1.dso.mil/ironbank/opensource/velero/velero-plugin-for-aws:v1.15.0",
+        "registry1.dso.mil/ironbank/opensource/velero/velero:v1.19.0"
       ],
       "values": [
         {
@@ -3320,7 +3216,7 @@
           "shape": "repo",
           "value": {
             "repository": "registry1.dso.mil/ironbank/opensource/velero/velero",
-            "tag": "v1.18.4"
+            "tag": "v1.19.0"
           }
         },
         {
@@ -3330,7 +3226,7 @@
           ],
           "list_value": [
             {
-              "image": "registry1.dso.mil/ironbank/opensource/velero/velero-plugin-for-aws:v1.14.4",
+              "image": "registry1.dso.mil/ironbank/opensource/velero/velero-plugin-for-aws:v1.15.0",
               "imagePullPolicy": "Always",
               "name": "velero-plugin-for-aws",
               "resources": {
@@ -3365,7 +3261,7 @@
             "image"
           ],
           "shape": "string",
-          "value": "registry1.dso.mil/ironbank/opensource/velero/velero-plugin-for-aws:v1.14.4"
+          "value": "registry1.dso.mil/ironbank/opensource/velero/velero-plugin-for-aws:v1.15.0"
         },
         {
           "path": [
@@ -3393,7 +3289,7 @@
     "ztunnel": {
       "key": "packages.ztunnel",
       "rendered": [
-        "registry1.dso.mil/ironbank/opensource/istio/ztunnel:1.32.0"
+        "registry1.dso.mil/ironbank/opensource/istio/ztunnel:1.32.1"
       ],
       "values": [
         {
@@ -3403,7 +3299,7 @@
           "shape": "hub",
           "value": {
             "hub": "registry1.dso.mil/ironbank/opensource/istio",
-            "tag": "1.32.0"
+            "tag": "1.32.1"
           }
         }
       ]
