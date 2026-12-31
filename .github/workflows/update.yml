@@ -93,7 +93,7 @@ jobs:
       defer: ${{ steps.defer.outputs.defer }}
     steps:
       - name: Harden the runner (block unlisted outbound calls)
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c  # v2.24.1
         with:
           egress-policy: block
           allowed-endpoints: >
@@ -184,7 +184,7 @@ jobs:
       # and what this workflow's tools download). A blocked call fails the step and
       # shows up in the job's annotations: add the host here if it is expected.
       - name: Harden the runner (block unlisted outbound calls)
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c  # v2.24.1
         with:
           egress-policy: block
           allowed-endpoints: >
@@ -377,7 +377,7 @@ jobs:
       - name: Bot token (GitHub App)
         id: app
         if: vars.BOT_APP_CLIENT_ID != ''
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc  # v3.4.0
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e  # v3.5.0
         with:
           client-id: ${{ vars.BOT_APP_CLIENT_ID }}
           private-key: ${{ secrets.BOT_APP_PRIVATE_KEY }}
@@ -449,7 +449,7 @@ jobs:
         if: >-
           steps.hold.outputs.bigbang-update != 'true' && steps.hold.outputs.bigbang-release != 'true' &&
           steps.ahead.outputs.stale != 'true'
-        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03  # v8.1.4
+        uses: peter-evans/create-pull-request@e5b5aa8e18f676760a46ca8f5678522165749f77  # v8.1.5
         with:
           token: ${{ steps.app.outputs.token || secrets.RELEASE_PAT }}
           base: main
@@ -490,7 +490,7 @@ jobs:
         if: >-
           steps.run.outputs.held != '' && steps.ahead.outputs.stale != 'true' &&
           steps.hold.outputs.builds-update != 'true' && steps.hold.outputs.builds-release != 'true'
-        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03  # v8.1.4
+        uses: peter-evans/create-pull-request@e5b5aa8e18f676760a46ca8f5678522165749f77  # v8.1.5
         with:
           token: ${{ steps.app.outputs.token || secrets.RELEASE_PAT }}
           base: main
@@ -536,7 +536,7 @@ jobs:
       issues: write
     steps:
       - name: Harden the runner (block unlisted outbound calls)
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c  # v2.24.1
         with:
           egress-policy: block
           allowed-endpoints: >
