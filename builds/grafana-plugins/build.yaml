@@ -5,9 +5,9 @@
 ironbank:
   image: ironbank/big-bang/grafana/grafana-plugins:13.3.1
   source: https://repo1.dso.mil/dsop/big-bang/grafana/grafana-plugins
-  commit: 9c6fd086f30db3bfff8f3dda55d360940cd2af83
+  commit: e5fd932530998823e3ba4809233a893f2dd2a0b5
   manifest_tags:
-  - 13.4.0
+  - 13.4.1
   - latest
 image:
   standard:
@@ -18,8 +18,8 @@ image:
   fips:
     name: bigbang-grafana-plugins-fips
     tag: 13.3.4
-    base: cgr.dev/zapatatechnology.com/grafana-fips:13.3.4@sha256:da9d55006d53a689c943801ae4ef1c283c57710aabaaa2073621b5975ce5af75
-    dev: cgr.dev/zapatatechnology.com/grafana-fips:13.3.4-dev@sha256:0d45c5b726e16d8e761b546b9abef6bef39ef366a98334b3101dca8d8ccdc1f7
+    base: cgr.dev/zapatatechnology.com/grafana-fips:13.3.4@sha256:9ad22902a85898e81642421f522da3641177123410afc97ad5a3eb6f10a0f9fa
+    dev: cgr.dev/zapatatechnology.com/grafana-fips:13.3.4-dev@sha256:c2adc289c67be836683ed655cc75ba97a24edb177c23f61029035dc918d2979e
 plugins:
 - id: grafana-polystat-panel
   url: https://github.com/grafana/grafana-polystat-panel/releases/download/v2.1.16/grafana-polystat-panel-2.1.16.zip

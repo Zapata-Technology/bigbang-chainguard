@@ -5,10 +5,10 @@
 ironbank:
   image: ironbank/big-bang/devops-tester:1.4
   source: https://repo1.dso.mil/dsop/big-bang/devops-tester
-  commit: 4f7981eef9d4538d50c5bdbb9e799226dc455bd3
+  commit: 160155a536d4033bdfecd19d60eaca95e1f89169
   versions:
     velero: 1.18.4
-    kyverno: 1.19.2
+    kyverno: 1.20.0
     kubectl: 1.37.2
     chainsaw: 0.2.15
   chainsaw: ghcr.io/kyverno/chainsaw@sha256:1b60c420cd93a3a36d2877427ab6f154bc87de8612e3235167ac05666a795626
@@ -18,13 +18,13 @@ image:
     tag: 1.4-kubectl1.37.3
     dev: cgr.dev/zapatatechnology.com/kubectl:1.37.3-dev@sha256:a53a99e26dcb3b1103d7b1f5b67bf0af38262fd2a37afcaed5e70008f8666249
     velero: cgr.dev/zapatatechnology.com/velero:1.18.4@sha256:11814cce525b42599aea348aadbec69861beb405da0a537d649a538b1b18458e
-    kyverno: cgr.dev/zapatatechnology.com/kyverno-cli:1.19.2@sha256:81d38394ccdbf3e25c63550ee38013b73e169f5c0c23aa907bb0684f359c1a6c
+    kyverno: cgr.dev/zapatatechnology.com/kyverno-cli:1.20.0@sha256:a38dfaf97fdfda46206654fda8e9d81f11d3be33bf93ab918c69b4b05b793798
   fips:
     name: bigbang-devops-tester-fips
     tag: 1.4-kubectl1.37.3
     dev: cgr.dev/zapatatechnology.com/kubectl-fips:1.37.3-dev@sha256:35752b081ab0ff71ed2b64a062d9110c8fdb772fa6dc2f054a0b39c313875c4f
     velero: cgr.dev/zapatatechnology.com/velero-fips:1.18.4@sha256:af0f6aa7e51e0f1680f710515a26db6eda29e8f3284ed7a9de9d8d0b05d164d8
-    kyverno: cgr.dev/zapatatechnology.com/kyverno-cli-fips:1.19.2@sha256:fa6d5838916297b1529009677259f727064f1b2fc31479c1de000db8b30f6ac6
+    kyverno: cgr.dev/zapatatechnology.com/kyverno-cli-fips:1.20.0@sha256:9ac5a368fec37b99228cd1121778ad375366408bb9349efb85e6534a8c979673
 chainsaw:
   version: 0.2.15
   source: https://codeload.github.com/kyverno/chainsaw/tar.gz/refs/tags/v0.2.15
