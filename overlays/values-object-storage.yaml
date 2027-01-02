@@ -52,10 +52,6 @@ packages:
       upstream:
         minio:
           enabled: false
-  minio:
-    enabled: false
-  minioOperator:
-    enabled: false
   tempo:
     objectStorage:
       bucket: bigbang-tempo
