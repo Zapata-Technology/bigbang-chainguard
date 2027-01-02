@@ -3,7 +3,7 @@
 # Big Bang's tempo-query built from grafana/tempo's source FROM the
 # Chainguard org's images, following Iron Bank's recipe at `ironbank.commit`.
 ironbank:
-  image: ironbank/opensource/grafana/tempo-query:3.1.1
+  image: ironbank/opensource/grafana/tempo-query:3.1.2
   source: https://repo1.dso.mil/dsop/opensource/grafana/tempo-query
   commit: 4f09b5561c218c41ff138b542c0328c0c60e60f0
   upstream: 3.1.2
@@ -13,32 +13,32 @@ ironbank:
 image:
   standard:
     name: bigbang-tempo-query
-    tag: 3.1.1
+    tag: 3.1.2
     dev: cgr.dev/zapatatechnology.com/go:1.27.4-dev@sha256:5143b00d8e2025b5ce271f6de42400d306371428bf0032e54c220989ff24a309
     base: cgr.dev/zapatatechnology.com/glibc-openssl:v16.2.0@sha256:6ad4e859387fa499661e535a9d9f593ac0715bbbef191a4f2f84616770f493c7
     go_package: ''
   fips:
     name: bigbang-tempo-query-fips
-    tag: 3.1.1
+    tag: 3.1.2
     dev: cgr.dev/zapatatechnology.com/go-fips:1.27.4-dev@sha256:89fee8fd64ccc2b549109344e94c20c381a77f41d7112c585084365ade29616b
     base: cgr.dev/zapatatechnology.com/glibc-openssl-fips:v16.2.0@sha256:62a4506bac28b4c8de191daa4e31bc27997632ddaee885bf69d5086c45bda7e9
     go_package: ''
     fips: toolchain
 tempo:
-  tag: 3.1.1
-  source: https://codeload.github.com/grafana/tempo/tar.gz/refs/tags/v3.1.1
-  sha256: c39b5ae755523f784e3a5c17864052ab05cb48604468644264a60ebc405e7a0b
-  go: 1.27.3
-  commit: 9db7df79d2af105a90d96484e6403e1fda0d011e
+  tag: 3.1.2
+  source: https://codeload.github.com/grafana/tempo/tar.gz/refs/tags/v3.1.2
+  sha256: 4e8bebaca9f083c75cd5fd47f9089cffe75333296db05b83f47b78b0b09089d3
+  go: 1.27.4
+  commit: 91520114b4bf77bb168c53c2e9f02ec4f3462035
   package: ./cmd/tempo-query
   go_get:
-  - golang.org/x/net@v0.63.0
-  - golang.org/x/text@v0.44.0
-  - google.golang.org/grpc@v1.85.0
+  - golang.org/x/net@v0.65.0
+  - golang.org/x/text@v0.45.0
+  - google.golang.org/grpc@v1.86.0
   - github.com/apache/thrift@v0.25.0
 user: 10001:10001
 notes:
-- built from grafana/tempo 3.1.1's source (./cmd/tempo-query; Chainguard has no tempo-query image) with `tempo.go_get` raised; Iron Bank copies upstream's binary (2.x) or builds it (3.x) onto its jaeger-query
+- built from grafana/tempo 3.1.2's source (./cmd/tempo-query; Chainguard has no tempo-query image) with `tempo.go_get` raised; Iron Bank copies upstream's binary (2.x) or builds it (3.x) onto its jaeger-query
   image, whose query service the /tempo-query entrypoint never starts
 - 'Tempo is AGPL-3.0: the image carries its LICENSE in /licenses; the source is the tarball above'
 - 'image.fips.fips: toolchain = cgo with the org''s go-fips; native = the org has no go-fips image, so Wolfi''s Go builds it against Go''s own FIPS 140-3 module (GOFIPS140, fips140=on by default)'
